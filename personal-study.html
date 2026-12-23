@@ -71,7 +71,7 @@ html.rdm-android-device[data-rdm-journal-boot] body{visibility:hidden!important;
   }, {once:true});
 })();
 </script>
-<meta name="iron-preview-build" content="v139-v212-release-69">
+<meta name="iron-preview-build" content="v140-v212-release-70">
 <script src="web-scripture-v65.js"></script>
 <script>
 /* If an interrupted update cannot load the new asset, the previous offline
@@ -9686,19 +9686,10 @@ const verseCounts = {"Genesis":[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,
 
   function entryReaderMode(entry) {
     const notes = entry?.notes || {};
-    const hasGuidedAnswers = guidedNotesHaveContent(notes);
-    const hasFreewriteAnswer = !!scrubPromptOnlyText(notes.freewrite || "").trim();
-    // Guided structure wins when any guided field has saved content. This preserves
-    // older entries that were accidentally marked as freewrite while using Guided Study.
-    if (hasGuidedAnswers) return "guided";
-    // Android mobile: a title-only or prompt-only entry is not a historical
-    // guided study. Keep genuine archived guided responses unchanged.
-    if (document.documentElement.classList.contains("rdm-android-device")
-        && document.body.classList.contains("rdm-dj-mobile-shell")) return "freewrite";
-    if (entry?.mode === "guided") return "guided";
-    if (entry?.mode === "freewrite" && hasFreewriteAnswer) return "freewrite";
-    if (hasFreewriteAnswer && !hasGuidedAnswers) return "freewrite";
-    return "guided";
+    // Only real saved responses identify a historical Guided Study. A new
+    // freewrite entry may be title-only, favorite-only, or prompt-only.
+    // Never bring back the empty guided questionnaire on any device.
+    return guidedNotesHaveContent(notes) ? "guided" : "freewrite";
   }
 
   function setJournalMode(mode) {
