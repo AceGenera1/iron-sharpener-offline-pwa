@@ -10,7 +10,7 @@ html body .verse .rdm-web-note{display:inline-block!important;font:800 .75em/1 G
 html body.dark .verse .rdm-web-note,html body #rdmLiveSingleScreenRoot.dark .verse .rdm-web-note{color:#D4A2B3!important;-webkit-text-fill-color:#D4A2B3!important}
 html body .verse .rdm-web-note:before{content:"†"!important}
 html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!important;outline-offset:2px;border-radius:4px}
-#rdmWebFootnoteOverlay{position:fixed!important;inset:0!important;z-index:2147483647!important;display:grid!important;place-items:center!important;padding:18px!important;background:rgba(28,26,24,.35)!important;--f-paper:#DCC49F;--f-ink:#1C1A18;--f-edge:#947651;--f-button:#634633;--f-button-ink:#E8D5B4;isolation:isolate}
+#rdmWebFootnoteOverlay{position:fixed!important;inset:0!important;z-index:2147483647!important;display:grid!important;place-items:center!important;padding:18px!important;background:rgba(28,26,24,.35)!important;--f-paper:#D2B68E;--f-ink:#1C1A18;--f-edge:#947651;--f-button:#634633;--f-button-ink:#E8D5B4;isolation:isolate}
 #rdmWebFootnoteOverlay.dark{background:rgba(5,15,22,.58)!important;--f-paper:#183347;--f-ink:#C99B68;--f-edge:#826749;--f-button:#B98559;--f-button-ink:#0C2232}
 #rdmWebFootnoteOverlay .rdm-web-footnote-card{position:relative!important;width:min(100%,540px)!important;max-height:75vh!important;overflow:auto!important;background:var(--f-paper)!important;color:var(--f-ink)!important;border:1px solid var(--f-edge)!important;border-radius:12px!important;padding:20px!important;box-shadow:0 12px 35px #0004!important;text-align:left!important;font:650 16px/1.5 system-ui,sans-serif!important}
 #rdmWebFootnoteOverlay .rdm-web-footnote-card h2{font:750 21px/1.3 Georgia,serif!important;color:var(--f-ink)!important;-webkit-text-fill-color:var(--f-ink)!important;letter-spacing:0!important;margin:0 0 12px!important;text-transform:none!important}
@@ -32,13 +32,13 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 <style id="rdm-journal-first-paint">
 html[data-rdm-journal-boot="light"] {background:#F3E6D2!important;color-scheme:light}
 html[data-rdm-journal-boot="dark"] {background:#111A28!important;color-scheme:dark}
-html[data-rdm-journal-boot="light"].rdm-journal-desktop {background:#DCC49F!important}
+html[data-rdm-journal-boot="light"].rdm-journal-desktop {background:#D2B68E!important}
 html[data-rdm-journal-boot="dark"].rdm-journal-desktop {background:#101C24!important}
 html[data-rdm-journal-boot]:not(#rdm-journal-first-paint-scope) body {
   opacity:0!important;transition:none!important;pointer-events:none!important;
 }
 @layer rdm-android-v55 {
-html.rdm-android-device[data-rdm-journal-boot="light"]{background:#D7B991!important}
+html.rdm-android-device[data-rdm-journal-boot="light"]{background:#CDAF86!important}
 html.rdm-android-device[data-rdm-journal-boot="dark"]{background:#0B202F!important}
 html.rdm-android-device[data-rdm-journal-boot] body{visibility:hidden!important;opacity:0!important}
 }
@@ -71,7 +71,7 @@ html.rdm-android-device[data-rdm-journal-boot] body{visibility:hidden!important;
   }, {once:true});
 })();
 </script>
-<meta name="iron-preview-build" content="v140-v212-release-70">
+<meta name="iron-preview-build" content="v141-v212-release-71">
 <script src="web-scripture-v65.js"></script>
 <script>
 /* If an interrupted update cannot load the new asset, the previous offline
@@ -10553,7 +10553,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
 /* Matte palette continuity with Teaching; desktop only, no font size or behavior changes. */
 @media (min-width:1181px) {
  body:not(.rdm-dj-mobile-shell):not(.dark), body:not(.rdm-dj-mobile-shell):not(.dark) .shell,
- body:not(.rdm-dj-mobile-shell):not(.dark) .layout {background:#DCC49F !important;}
+ body:not(.rdm-dj-mobile-shell):not(.dark) .layout {background:#D2B68E !important;}
  body:not(.rdm-dj-mobile-shell).dark, body:not(.rdm-dj-mobile-shell).dark .shell,
  body:not(.rdm-dj-mobile-shell).dark .layout {background:#183347 !important;}
  body:not(.rdm-dj-mobile-shell):not(.dark) .hero,
@@ -10566,7 +10566,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
  body:not(.rdm-dj-mobile-shell):not(.dark) .readerSection,
  body:not(.rdm-dj-mobile-shell):not(.dark) .prompt,
  body:not(.rdm-dj-mobile-shell):not(.dark) .verse,
- body:not(.rdm-dj-mobile-shell):not(.dark) .entryItem {background:#D4BB96 !important;color:#1C1A18 !important;box-shadow:none !important;}
+ body:not(.rdm-dj-mobile-shell):not(.dark) .entryItem {background:#CAAC85 !important;color:#1C1A18 !important;box-shadow:none !important;}
  body:not(.rdm-dj-mobile-shell).dark .hero,
  body:not(.rdm-dj-mobile-shell).dark .card,
  body:not(.rdm-dj-mobile-shell).dark .cardHead,
@@ -10579,7 +10579,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
  body:not(.rdm-dj-mobile-shell).dark .verse,
  body:not(.rdm-dj-mobile-shell).dark .entryItem {background:#183347 !important;color:#C99B68 !important;box-shadow:none !important;}
  /* Preserve the decorative mountain artwork; remove the glaring quote-card white. */
- body:not(.rdm-dj-mobile-shell):not(.dark) .verseCard {background:#D4BB96 !important;color:#1C1A18 !important;}
+ body:not(.rdm-dj-mobile-shell):not(.dark) .verseCard {background:#CAAC85 !important;color:#1C1A18 !important;}
  body:not(.rdm-dj-mobile-shell).dark .verseCard {background:#203A4A !important;color:#C99B68 !important;}
  body:not(.rdm-dj-mobile-shell):not(.dark) select,
  body:not(.rdm-dj-mobile-shell):not(.dark) input:not([type="checkbox"]):not([type="radio"]),
@@ -10588,7 +10588,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
  body:not(.rdm-dj-mobile-shell):not(.dark) .primary:not(.markActive),
  body:not(.rdm-dj-mobile-shell):not(.dark) .secondary,
  body:not(.rdm-dj-mobile-shell):not(.dark) .ghost {
-   background:#D4BB96 !important;color:#1C1A18 !important;border:1px solid #99815F !important;
+   background:#CAAC85 !important;color:#1C1A18 !important;border:1px solid #99815F !important;
    box-shadow:none !important;text-shadow:none !important;
  }
  body:not(.rdm-dj-mobile-shell).dark select,
@@ -10601,7 +10601,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
    background:#203A4A !important;color:#C99B68 !important;border:1px solid #786044 !important;
    box-shadow:none !important;text-shadow:none !important;
  }
- body:not(.rdm-dj-mobile-shell):not(.dark) select option {background:#D4BB96 !important;color:#1C1A18 !important;}
+ body:not(.rdm-dj-mobile-shell):not(.dark) select option {background:#CAAC85 !important;color:#1C1A18 !important;}
  body:not(.rdm-dj-mobile-shell).dark select option {background:#203A4A !important;color:#C99B68 !important;}
  body:not(.rdm-dj-mobile-shell):not(.dark) .passage .verse:not(.highlighted):not(.selectedVerse):not(.markHighlight):not([class*="highlight-"]) {background:transparent !important;}
  body:not(.rdm-dj-mobile-shell).dark .passage .verse:not(.highlighted):not(.selectedVerse):not(.markHighlight):not([class*="highlight-"]) {background:transparent !important;}
@@ -10624,7 +10624,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
 }
 @media (max-width:1180px){
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark), html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .shell,
- html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .layout {background:#DCC49F !important;}
+ html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .layout {background:#D2B68E !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark, html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .shell,
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .layout {background:#183347 !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .hero,
@@ -10637,7 +10637,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .readerSection,
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .prompt,
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .verse,
- html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .entryItem {background:#D4BB96 !important;color:#1C1A18 !important;box-shadow:none !important;}
+ html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .entryItem {background:#CAAC85 !important;color:#1C1A18 !important;box-shadow:none !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .hero,
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .card,
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .cardHead,
@@ -10650,7 +10650,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .verse,
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .entryItem {background:#183347 !important;color:#C99B68 !important;box-shadow:none !important;}
  /* Preserve the decorative mountain artwork; remove the glaring quote-card white. */
- html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .verseCard {background:#D4BB96 !important;color:#1C1A18 !important;}
+ html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .verseCard {background:#CAAC85 !important;color:#1C1A18 !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .verseCard {background:#203A4A !important;color:#C99B68 !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) select,
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) input:not([type="checkbox"]):not([type="radio"]),
@@ -10659,7 +10659,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .primary:not(.markActive),
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .secondary,
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .ghost {
-   background:#D4BB96 !important;color:#1C1A18 !important;border:1px solid #99815F !important;
+   background:#CAAC85 !important;color:#1C1A18 !important;border:1px solid #99815F !important;
    box-shadow:none !important;text-shadow:none !important;
  }
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark select,
@@ -10672,7 +10672,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
    background:#203A4A !important;color:#C99B68 !important;border:1px solid #786044 !important;
    box-shadow:none !important;text-shadow:none !important;
  }
- html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) select option {background:#D4BB96 !important;color:#1C1A18 !important;}
+ html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) select option {background:#CAAC85 !important;color:#1C1A18 !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark select option {background:#203A4A !important;color:#C99B68 !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .passage .verse:not(.highlighted):not(.selectedVerse):not(.markHighlight):not([class*="highlight-"]) {background:transparent !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .passage .verse:not(.highlighted):not(.selectedVerse):not(.markHighlight):not([class*="highlight-"]) {background:transparent !important;}
@@ -10702,7 +10702,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
  body:not(.rdm-dj-mobile-shell).dark {background:#0B202F !important;color:#C99B68 !important;}
  body:not(.rdm-dj-mobile-shell):not(.dark) :is(.card,.panel,.readerCard,.prompt) {border-color:#A78A64 !important;box-shadow:0 2px 5px rgba(72,46,25,.08) !important;}
  body:not(.rdm-dj-mobile-shell).dark :is(.card,.panel,.readerCard,.prompt) {border-color:#546476 !important;box-shadow:0 2px 6px rgba(0,0,0,.12) !important;}
- body:not(.rdm-dj-mobile-shell):not(.dark) :is(select,input,textarea) {background:#D1B48D !important;color:#1C1A18 !important;border-color:#9C7D58 !important;}
+ body:not(.rdm-dj-mobile-shell):not(.dark) :is(select,input,textarea) {background:#C4A57E !important;color:#1C1A18 !important;border-color:#9C7D58 !important;}
  body:not(.rdm-dj-mobile-shell).dark :is(select,input,textarea) {background:#102839 !important;color:#C99B68 !important;border-color:#5D6670 !important;}
  body:not(.rdm-dj-mobile-shell):not(.dark) button:not([class*=mark-color]):not(.markActive) {background:#BFA17B !important;color:#1C1A18 !important;border-color:#92714E !important;box-shadow:0 1px 3px rgba(56,37,20,.10) !important;}
  body:not(.rdm-dj-mobile-shell).dark button:not([class*=mark-color]):not(.markActive) {background:#102535 !important;color:#C99B68 !important;border-color:#705B45 !important;box-shadow:0 1px 3px rgba(0,0,0,.14) !important;}
@@ -10712,7 +10712,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark {background:#0B202F !important;color:#C99B68 !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) :is(.card,.panel,.readerCard,.prompt) {border-color:#A78A64 !important;box-shadow:0 2px 5px rgba(72,46,25,.08) !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark :is(.card,.panel,.readerCard,.prompt) {border-color:#546476 !important;box-shadow:0 2px 6px rgba(0,0,0,.12) !important;}
- html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) :is(select,input,textarea) {background:#D1B48D !important;color:#1C1A18 !important;border-color:#9C7D58 !important;}
+ html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) :is(select,input,textarea) {background:#C4A57E !important;color:#1C1A18 !important;border-color:#9C7D58 !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark :is(select,input,textarea) {background:#102839 !important;color:#C99B68 !important;border-color:#5D6670 !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) button:not([class*=mark-color]):not(.markActive) {background:#BFA17B !important;color:#1C1A18 !important;border-color:#92714E !important;box-shadow:0 1px 3px rgba(56,37,20,.10) !important;}
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark button:not([class*=mark-color]):not(.markActive) {background:#102535 !important;color:#C99B68 !important;border-color:#705B45 !important;box-shadow:0 1px 3px rgba(0,0,0,.14) !important;}
@@ -15737,15 +15737,15 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
 <!-- v212 candidate: DESKTOP-ONLY matte theme, font sizes and behavior unchanged -->
 <style id="rdm-v212-journal-matte-desktop-candidate">
 @media (min-width: 1181px) {
-  html.rdm-dj-fit-early, html.rdm-dj-fit-early body { background:#DCC49F !important; }
+  html.rdm-dj-fit-early, html.rdm-dj-fit-early body { background:#D2B68E !important; }
   html.rdm-dj-fit-early.rdm-dj-dark, html.rdm-dj-fit-early.rdm-dj-dark body { background:#101C24 !important; }
   body:not(.dark) {
-    --deep:#1C1A18; --water:#514735; --sky:#DCC49F;
-    --parchment:#DCC49F; --paper:#DCC49F;
+    --deep:#1C1A18; --water:#514735; --sky:#D2B68E;
+    --parchment:#D2B68E; --paper:#D2B68E;
     --ink:#1C1A18; --dust:#443D33;
     --copper:#866039; --soft-copper:#9E7951;
     --line:rgba(28,26,24,.25); --shadow:none;
-    background:#DCC49F !important; color:#1C1A18 !important;
+    background:#D2B68E !important; color:#1C1A18 !important;
   }
   body.dark {
     --deep:#C18F58; --water:#183347; --sky:#C99B68;
@@ -15763,7 +15763,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   body:not(.dark) .resourceResult, body:not(.dark) .quickPromptBtn,
   body:not(.dark) .checkPill, body:not(.dark) .commentary-entry,
   body:not(.dark) .freewriteMetaBox {
-    background:#D4BB96 !important; color:#1C1A18 !important;
+    background:#CAAC85 !important; color:#1C1A18 !important;
     border-color:rgba(28,26,24,.23) !important; box-shadow:none !important;
   }
   body.dark .hero, body.dark .card, body.dark .cardHead,
@@ -15807,7 +15807,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   body:not(.dark) select, body:not(.dark) input, body:not(.dark) textarea,
   body:not(.dark) .secondary, body:not(.dark) .ghost,
   body:not(.dark) .copyMenu, body:not(.dark) .exportMenu {
-    background:#DCC49F !important; color:#1C1A18 !important;
+    background:#D2B68E !important; color:#1C1A18 !important;
     border-color:#99815F !important; box-shadow:none !important;
   }
   body.dark select, body.dark input, body.dark textarea,
@@ -15816,7 +15816,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
     background:#203A4A !important; color:#C99B68 !important;
     border-color:#806345 !important; box-shadow:none !important;
   }
-  body:not(.dark) select option { background:#DCC49F !important; color:#1C1A18 !important; }
+  body:not(.dark) select option { background:#D2B68E !important; color:#1C1A18 !important; }
   body.dark select option { background:#203A4A !important; color:#C99B68 !important; }
   body:not(.dark) button.primary, body:not(.dark) .primary {
     background:#BA9462 !important; color:#1C1A18 !important; box-shadow:none !important;
@@ -15834,7 +15834,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   body:not(.dark) .journalReaderPanel, body:not(.dark) .readerPaper,
   body:not(.dark) .readerBody, body:not(.dark) .readerHead,
   body:not(.dark) .readerFoot, body:not(.dark) .readerSection {
-    background:#D4BB96 !important; color:#1C1A18 !important; box-shadow:none !important;
+    background:#CAAC85 !important; color:#1C1A18 !important; box-shadow:none !important;
   }
   body.dark .studyToolsPanel, body.dark .markToolsPanel,
   body.dark .resourceFloatPanel, body.dark .resource-instance-panel,
@@ -15846,15 +15846,15 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   }
 }
 @media (max-width:1180px){
-  html:where(.rdm-journal-desktop).rdm-dj-fit-early, html:where(.rdm-journal-desktop).rdm-dj-fit-early body { background:#DCC49F !important; }
+  html:where(.rdm-journal-desktop).rdm-dj-fit-early, html:where(.rdm-journal-desktop).rdm-dj-fit-early body { background:#D2B68E !important; }
   html:where(.rdm-journal-desktop).rdm-dj-fit-early.rdm-dj-dark, html:where(.rdm-journal-desktop).rdm-dj-fit-early.rdm-dj-dark body { background:#101C24 !important; }
   html:where(.rdm-journal-desktop) body:not(.dark) {
-    --deep:#1C1A18; --water:#514735; --sky:#DCC49F;
-    --parchment:#DCC49F; --paper:#DCC49F;
+    --deep:#1C1A18; --water:#514735; --sky:#D2B68E;
+    --parchment:#D2B68E; --paper:#D2B68E;
     --ink:#1C1A18; --dust:#443D33;
     --copper:#866039; --soft-copper:#9E7951;
     --line:rgba(28,26,24,.25); --shadow:none;
-    background:#DCC49F !important; color:#1C1A18 !important;
+    background:#D2B68E !important; color:#1C1A18 !important;
   }
   html:where(.rdm-journal-desktop) body.dark {
     --deep:#C18F58; --water:#183347; --sky:#C99B68;
@@ -15872,7 +15872,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   html:where(.rdm-journal-desktop) body:not(.dark) .resourceResult, html:where(.rdm-journal-desktop) body:not(.dark) .quickPromptBtn,
   html:where(.rdm-journal-desktop) body:not(.dark) .checkPill, html:where(.rdm-journal-desktop) body:not(.dark) .commentary-entry,
   html:where(.rdm-journal-desktop) body:not(.dark) .freewriteMetaBox {
-    background:#D4BB96 !important; color:#1C1A18 !important;
+    background:#CAAC85 !important; color:#1C1A18 !important;
     border-color:rgba(28,26,24,.23) !important; box-shadow:none !important;
   }
   html:where(.rdm-journal-desktop) body.dark .hero, html:where(.rdm-journal-desktop) body.dark .card, html:where(.rdm-journal-desktop) body.dark .cardHead,
@@ -15916,7 +15916,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   html:where(.rdm-journal-desktop) body:not(.dark) select, html:where(.rdm-journal-desktop) body:not(.dark) input, html:where(.rdm-journal-desktop) body:not(.dark) textarea,
   html:where(.rdm-journal-desktop) body:not(.dark) .secondary, html:where(.rdm-journal-desktop) body:not(.dark) .ghost,
   html:where(.rdm-journal-desktop) body:not(.dark) .copyMenu, html:where(.rdm-journal-desktop) body:not(.dark) .exportMenu {
-    background:#DCC49F !important; color:#1C1A18 !important;
+    background:#D2B68E !important; color:#1C1A18 !important;
     border-color:#99815F !important; box-shadow:none !important;
   }
   html:where(.rdm-journal-desktop) body.dark select, html:where(.rdm-journal-desktop) body.dark input, html:where(.rdm-journal-desktop) body.dark textarea,
@@ -15925,7 +15925,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
     background:#203A4A !important; color:#C99B68 !important;
     border-color:#806345 !important; box-shadow:none !important;
   }
-  html:where(.rdm-journal-desktop) body:not(.dark) select option { background:#DCC49F !important; color:#1C1A18 !important; }
+  html:where(.rdm-journal-desktop) body:not(.dark) select option { background:#D2B68E !important; color:#1C1A18 !important; }
   html:where(.rdm-journal-desktop) body.dark select option { background:#203A4A !important; color:#C99B68 !important; }
   html:where(.rdm-journal-desktop) body:not(.dark) button.primary, html:where(.rdm-journal-desktop) body:not(.dark) .primary {
     background:#BA9462 !important; color:#1C1A18 !important; box-shadow:none !important;
@@ -15943,7 +15943,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   html:where(.rdm-journal-desktop) body:not(.dark) .journalReaderPanel, html:where(.rdm-journal-desktop) body:not(.dark) .readerPaper,
   html:where(.rdm-journal-desktop) body:not(.dark) .readerBody, html:where(.rdm-journal-desktop) body:not(.dark) .readerHead,
   html:where(.rdm-journal-desktop) body:not(.dark) .readerFoot, html:where(.rdm-journal-desktop) body:not(.dark) .readerSection {
-    background:#D4BB96 !important; color:#1C1A18 !important; box-shadow:none !important;
+    background:#CAAC85 !important; color:#1C1A18 !important; box-shadow:none !important;
   }
   html:where(.rdm-journal-desktop) body.dark .studyToolsPanel, html:where(.rdm-journal-desktop) body.dark .markToolsPanel,
   html:where(.rdm-journal-desktop) body.dark .resourceFloatPanel, html:where(.rdm-journal-desktop) body.dark .resource-instance-panel,
@@ -15961,7 +15961,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
 <style id="rdm-v212-j3-locked-tonal-desktop">
 /* v212 Journal C3: desktop palette continuity only; no layout, font-size, or data changes. */
 @media (min-width:1181px) {
-  body:not(.rdm-dj-mobile-shell):not(.dark) {--deep:#6B4C39;--water:#72563D;--parchment:#DCC49F;--paper:#DCC49F;--ink:#1C1A18;--dust:#665039;--copper:#876444;--soft-copper:#AB8961;--line:rgba(104,78,48,.36);--shadow:none;background:#DCC49F !important;color:#1C1A18 !important;}
+  body:not(.rdm-dj-mobile-shell):not(.dark) {--deep:#6B4C39;--water:#72563D;--parchment:#D2B68E;--paper:#D2B68E;--ink:#1C1A18;--dust:#665039;--copper:#876444;--soft-copper:#AB8961;--line:rgba(104,78,48,.36);--shadow:none;background:#D2B68E !important;color:#1C1A18 !important;}
   body:not(.rdm-dj-mobile-shell).dark {--deep:#183347;--water:#203545;--parchment:#102535;--paper:#183347;--ink:#C99B68;--dust:#B88E64;--copper:#C18F58;--soft-copper:#C99B68;--line:rgba(155,120,82,.40);--shadow:none;background:#102535 !important;color:#C99B68 !important;}
   body:not(.rdm-dj-mobile-shell):not(.dark) .shell,
   body:not(.rdm-dj-mobile-shell):not(.dark) .layout {background:transparent !important;}
@@ -15979,7 +15979,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   body:not(.rdm-dj-mobile-shell):not(.dark) .readerFoot,
   body:not(.rdm-dj-mobile-shell):not(.dark) .readerBody,
   body:not(.rdm-dj-mobile-shell):not(.dark) .readerPaper,
-  body:not(.rdm-dj-mobile-shell):not(.dark) .readerSection {background:#DCC49F !important;color:#1C1A18 !important;border-color:#A88B65 !important;box-shadow:none !important;}
+  body:not(.rdm-dj-mobile-shell):not(.dark) .readerSection {background:#D2B68E !important;color:#1C1A18 !important;border-color:#A88B65 !important;box-shadow:none !important;}
   body:not(.rdm-dj-mobile-shell).dark .card,
   body:not(.rdm-dj-mobile-shell).dark .cardHead,
   body:not(.rdm-dj-mobile-shell).dark .prompt,
@@ -16039,20 +16039,20 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   body:not(.rdm-dj-mobile-shell):not(.dark) .markToolsPanel,
   body:not(.rdm-dj-mobile-shell):not(.dark) .resourceFloatPanel,
   body:not(.rdm-dj-mobile-shell):not(.dark) .resource-instance-panel,
-  body:not(.rdm-dj-mobile-shell):not(.dark) #internalCrossRefsPanel.internal-crossrefs-panel {background:#DCC49F !important;color:#1C1A18 !important;box-shadow:0 10px 20px rgba(90,64,38,.13) !important;}
+  body:not(.rdm-dj-mobile-shell):not(.dark) #internalCrossRefsPanel.internal-crossrefs-panel {background:#D2B68E !important;color:#1C1A18 !important;box-shadow:0 10px 20px rgba(90,64,38,.13) !important;}
   body:not(.rdm-dj-mobile-shell).dark .studyToolsPanel,
   body:not(.rdm-dj-mobile-shell).dark .markToolsPanel,
   body:not(.rdm-dj-mobile-shell).dark .resourceFloatPanel,
   body:not(.rdm-dj-mobile-shell).dark .resource-instance-panel,
   body:not(.rdm-dj-mobile-shell).dark #internalCrossRefsPanel.internal-crossrefs-panel {background:#183347 !important;color:#C99B68 !important;box-shadow:0 10px 20px rgba(0,0,0,.20) !important;}
   body:not(.rdm-dj-mobile-shell):not(.dark) .readerBody,
-  body:not(.rdm-dj-mobile-shell):not(.dark) .readerPaper {background:#DCC49F !important;}
+  body:not(.rdm-dj-mobile-shell):not(.dark) .readerPaper {background:#D2B68E !important;}
   body:not(.rdm-dj-mobile-shell).dark .readerBody,
   body:not(.rdm-dj-mobile-shell).dark .readerPaper {background:#183347 !important;}
   body:not(.rdm-dj-mobile-shell) button:hover {filter:brightness(1.045);}
 }
 @media (max-width:1180px){
-  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) {--deep:#6B4C39;--water:#72563D;--parchment:#DCC49F;--paper:#DCC49F;--ink:#1C1A18;--dust:#665039;--copper:#876444;--soft-copper:#AB8961;--line:rgba(104,78,48,.36);--shadow:none;background:#DCC49F !important;color:#1C1A18 !important;}
+  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) {--deep:#6B4C39;--water:#72563D;--parchment:#D2B68E;--paper:#D2B68E;--ink:#1C1A18;--dust:#665039;--copper:#876444;--soft-copper:#AB8961;--line:rgba(104,78,48,.36);--shadow:none;background:#D2B68E !important;color:#1C1A18 !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark {--deep:#183347;--water:#203545;--parchment:#102535;--paper:#183347;--ink:#C99B68;--dust:#B88E64;--copper:#C18F58;--soft-copper:#C99B68;--line:rgba(155,120,82,.40);--shadow:none;background:#102535 !important;color:#C99B68 !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .shell,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .layout {background:transparent !important;}
@@ -16070,7 +16070,7 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .readerFoot,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .readerBody,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .readerPaper,
-  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .readerSection {background:#DCC49F !important;color:#1C1A18 !important;border-color:#A88B65 !important;box-shadow:none !important;}
+  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .readerSection {background:#D2B68E !important;color:#1C1A18 !important;border-color:#A88B65 !important;box-shadow:none !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .card,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .cardHead,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .prompt,
@@ -16130,14 +16130,14 @@ body.dark .readerAnswer { color: #F8F4EC !important; }
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .markToolsPanel,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .resourceFloatPanel,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .resource-instance-panel,
-  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) #internalCrossRefsPanel.internal-crossrefs-panel {background:#DCC49F !important;color:#1C1A18 !important;box-shadow:0 10px 20px rgba(90,64,38,.13) !important;}
+  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) #internalCrossRefsPanel.internal-crossrefs-panel {background:#D2B68E !important;color:#1C1A18 !important;box-shadow:0 10px 20px rgba(90,64,38,.13) !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .studyToolsPanel,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .markToolsPanel,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .resourceFloatPanel,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .resource-instance-panel,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark #internalCrossRefsPanel.internal-crossrefs-panel {background:#183347 !important;color:#C99B68 !important;box-shadow:0 10px 20px rgba(0,0,0,.20) !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .readerBody,
-  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .readerPaper {background:#DCC49F !important;}
+  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .readerPaper {background:#D2B68E !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .readerBody,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .readerPaper {background:#183347 !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell) button:hover {filter:brightness(1.045);}
@@ -16183,7 +16183,7 @@ html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark :is(.card,.
   body:not(.rdm-dj-mobile-shell):not(.dark) .resourceFloatPanel,
   body:not(.rdm-dj-mobile-shell):not(.dark) .resource-instance-panel,
   body:not(.rdm-dj-mobile-shell):not(.dark) #internalCrossRefsPanel.internal-crossrefs-panel {
-    background:#DCC49F !important; background-image:none !important;
+    background:#D2B68E !important; background-image:none !important;
     color:#1C1A18 !important; border-color:#A88B65 !important;
   }
   body:not(.rdm-dj-mobile-shell).dark .historyCard,
@@ -16253,7 +16253,7 @@ html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark :is(.card,.
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .resourceFloatPanel,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .resource-instance-panel,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) #internalCrossRefsPanel.internal-crossrefs-panel {
-    background:#DCC49F !important; background-image:none !important;
+    background:#D2B68E !important; background-image:none !important;
     color:#1C1A18 !important; border-color:#A88B65 !important;
   }
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .historyCard,
@@ -16467,7 +16467,7 @@ html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark :is(.card,.
   body:not(.rdm-dj-mobile-shell).rdm-open-journal-history-collapsed .historyCard .cardBody {display:none !important;}
   body:not(.rdm-dj-mobile-shell).rdm-open-journal-history-collapsed .historyCard #journalHistoryToggle {width:43px !important; min-height:45px !important; margin:0 !important; padding:6px !important; font-size:21px !important;}
   body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard,
-  body:not(.rdm-dj-mobile-shell):not(.dark) .journalCard {background:#DCC49F !important;}
+  body:not(.rdm-dj-mobile-shell):not(.dark) .journalCard {background:#D2B68E !important;}
   body:not(.rdm-dj-mobile-shell).dark .scriptureCard,
   body:not(.rdm-dj-mobile-shell).dark .journalCard {background:#183347 !important;}
 }
@@ -16530,7 +16530,7 @@ html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark :is(.card,.
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).rdm-open-journal-history-collapsed .historyCard .cardBody {display:none !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).rdm-open-journal-history-collapsed .historyCard #journalHistoryToggle {width:43px !important; min-height:45px !important; margin:0 !important; padding:6px !important; font-size:21px !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard,
-  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .journalCard {background:#DCC49F !important;}
+  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .journalCard {background:#D2B68E !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .scriptureCard,
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .journalCard {background:#183347 !important;}
 }
@@ -17004,7 +17004,7 @@ body.rdm-dj-mobile-shell .rdmPromptDrawer .quickPrompts {grid-template-columns:1
   body:not(.rdm-dj-mobile-shell):not(.dark) .hero {
     background-image:linear-gradient(rgba(201,167,123,.38),rgba(193,157,115,.40)),url('./assets/journal-hero-mountains.png') !important;
     background-blend-mode:multiply,normal !important;
-    background-color:#DCC49F !important;
+    background-color:#D2B68E !important;
     background-size:cover !important;
     background-position:center 48% !important;
     border-color:#A88B65 !important;
@@ -17078,12 +17078,12 @@ body.rdm-dj-mobile-shell .rdmPromptDrawer .quickPrompts {grid-template-columns:1
   /* Reader only: retire its brighter blue/cream paper overlay, retaining the
      scrollable Bible pane and all existing colored verse marks/selection states. */
   body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard #passage {
-    background:#DCC49F !important;
+    background:#D2B68E !important;
     background-image:none !important;
     color:#1C1A18 !important;
     border-color:#A88B65 !important;
     box-shadow:none !important;
-    scrollbar-color:#9B7D57 #DCC49F !important;
+    scrollbar-color:#9B7D57 #D2B68E !important;
   }
   body:not(.rdm-dj-mobile-shell).dark .scriptureCard #passage {
     background:#183347 !important;
@@ -17093,7 +17093,7 @@ body.rdm-dj-mobile-shell .rdmPromptDrawer .quickPrompts {grid-template-columns:1
     box-shadow:none !important;
     scrollbar-color:#786044 #183347 !important;
   }
-  body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard #passage::-webkit-scrollbar-track {background:#DCC49F !important;}
+  body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard #passage::-webkit-scrollbar-track {background:#D2B68E !important;}
   body:not(.rdm-dj-mobile-shell).dark .scriptureCard #passage::-webkit-scrollbar-track {background:#183347 !important;}
   body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard #passage::-webkit-scrollbar-thumb {background:#9B7D57 !important;}
   body:not(.rdm-dj-mobile-shell).dark .scriptureCard #passage::-webkit-scrollbar-thumb {background:#786044 !important;}
@@ -17103,7 +17103,7 @@ body.rdm-dj-mobile-shell .rdmPromptDrawer .quickPrompts {grid-template-columns:1
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .hero {
     background-image:linear-gradient(rgba(201,167,123,.38),rgba(193,157,115,.40)),url('./assets/journal-hero-mountains.png') !important;
     background-blend-mode:multiply,normal !important;
-    background-color:#DCC49F !important;
+    background-color:#D2B68E !important;
     background-size:cover !important;
     background-position:center 48% !important;
     border-color:#A88B65 !important;
@@ -17177,12 +17177,12 @@ body.rdm-dj-mobile-shell .rdmPromptDrawer .quickPrompts {grid-template-columns:1
   /* Reader only: retire its brighter blue/cream paper overlay, retaining the
      scrollable Bible pane and all existing colored verse marks/selection states. */
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard #passage {
-    background:#DCC49F !important;
+    background:#D2B68E !important;
     background-image:none !important;
     color:#1C1A18 !important;
     border-color:#A88B65 !important;
     box-shadow:none !important;
-    scrollbar-color:#9B7D57 #DCC49F !important;
+    scrollbar-color:#9B7D57 #D2B68E !important;
   }
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .scriptureCard #passage {
     background:#183347 !important;
@@ -17192,7 +17192,7 @@ body.rdm-dj-mobile-shell .rdmPromptDrawer .quickPrompts {grid-template-columns:1
     box-shadow:none !important;
     scrollbar-color:#786044 #183347 !important;
   }
-  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard #passage::-webkit-scrollbar-track {background:#DCC49F !important;}
+  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard #passage::-webkit-scrollbar-track {background:#D2B68E !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .scriptureCard #passage::-webkit-scrollbar-track {background:#183347 !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) .scriptureCard #passage::-webkit-scrollbar-thumb {background:#9B7D57 !important;}
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell).dark .scriptureCard #passage::-webkit-scrollbar-thumb {background:#786044 !important;}
@@ -17272,7 +17272,7 @@ body.rdm-dj-mobile-shell .rdmPromptDrawer .quickPrompts {grid-template-columns:1
 /* The entire journal, including the browser/reader, resource flyouts and the
    writing field, uses an unobtrusive matte scrollbar in either theme. */
 html:has(body:not(.dark)),body:not(.dark),body:not(.dark) * {
-  scrollbar-color:#91704D #DCC49F !important;
+  scrollbar-color:#91704D #D2B68E !important;
   scrollbar-width:thin !important;
 }
 html:has(body.dark),body.dark,body.dark * {
@@ -17352,7 +17352,7 @@ body.dark .journalFooter .footerBrand span {
   /* Teaching desktop's actual outer page backgrounds, rather than journal's
      lighter #DCC49F canvas and slightly different dark blue-black canvas. */
   html:not(.obs) body:not(.rdm-dj-mobile-shell):not(.dark) {
-    background:#D7B991 !important;
+    background:#CDAF86 !important;
     background-image:none !important;
     color:#1C1A18 !important;
   }
@@ -17376,7 +17376,7 @@ body.dark .journalFooter .footerBrand span {
   /* Teaching desktop's actual outer page backgrounds, rather than journal's
      lighter #DCC49F canvas and slightly different dark blue-black canvas. */
   html:where(.rdm-journal-desktop):not(.obs) body:not(.rdm-dj-mobile-shell):not(.dark) {
-    background:#D7B991 !important;
+    background:#CDAF86 !important;
     background-image:none !important;
     color:#1C1A18 !important;
   }
@@ -17406,7 +17406,7 @@ body.dark .journalFooter .footerBrand span {
   /* Both Study Tools chooser and every spawned resource detail panel use the
      already-approved same matte surface and ink as the Teaching side. */
   body:not(.rdm-dj-mobile-shell):not(.dark) :is(#studyToolsPanel,#resourceFloatPanel,.resource-instance-panel) {
-    background:#DCC49F !important;
+    background:#D2B68E !important;
     background-image:none !important;
     color:#1C1A18 !important;
     border-color:#A88B65 !important;
@@ -17549,7 +17549,7 @@ body.dark .journalFooter .footerBrand span {
   /* Both Study Tools chooser and every spawned resource detail panel use the
      already-approved same matte surface and ink as the Teaching side. */
   html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) :is(#studyToolsPanel,#resourceFloatPanel,.resource-instance-panel) {
-    background:#DCC49F !important;
+    background:#D2B68E !important;
     background-image:none !important;
     color:#1C1A18 !important;
     border-color:#A88B65 !important;
@@ -17696,7 +17696,7 @@ body.dark .journalFooter .footerBrand span {
    Functional handlers, study data, Scripture, journal and mobile CSS are unchanged. */
 @media (min-width:1181px) {
  body:not(.rdm-dj-mobile-shell):not(.dark) {
-  --c102-resource-paper:#DCC49F;
+  --c102-resource-paper:#D2B68E;
   --c102-resource-subpaper:#D2B58D;
   --c102-resource-ink:#1C1A18;
   --c102-resource-heading:#211B16;
@@ -17971,7 +17971,7 @@ body.dark .journalFooter .footerBrand span {
 }
 @media (max-width:1180px){
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) {
-  --c102-resource-paper:#DCC49F;
+  --c102-resource-paper:#D2B68E;
   --c102-resource-subpaper:#D2B58D;
   --c102-resource-ink:#1C1A18;
   --c102-resource-heading:#211B16;
@@ -18253,7 +18253,7 @@ body.dark .journalFooter .footerBrand span {
    Mobile/tablet remains on its existing protected stylesheet. */
 @media (min-width:1181px) {
  body:not(.rdm-dj-mobile-shell):not(.dark) {
-   --c103-ink:#211B16;--c103-soft:#3B2D20;--c103-panel:#DCC49F;
+   --c103-ink:#211B16;--c103-soft:#3B2D20;--c103-panel:#D2B68E;
    --c103-panel-inset:#D2B58D;--c103-border:#967752;
    --c103-btn:#674936;--c103-btn-text:#FBE4C6;
  }
@@ -18399,7 +18399,7 @@ body.dark .journalFooter .footerBrand span {
 }
 @media (max-width:1180px){
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) {
-   --c103-ink:#211B16;--c103-soft:#3B2D20;--c103-panel:#DCC49F;
+   --c103-ink:#211B16;--c103-soft:#3B2D20;--c103-panel:#D2B68E;
    --c103-panel-inset:#D2B58D;--c103-border:#967752;
    --c103-btn:#674936;--c103-btn-text:#FBE4C6;
  }
@@ -18555,7 +18555,7 @@ body.dark .journalFooter .footerBrand span {
  body:not(.rdm-dj-mobile-shell) {
    --rdm104-ink:#1C1A18;
    --rdm104-fine-ink:#1C1A18;
-   --rdm104-surface:#DCC49F;
+   --rdm104-surface:#D2B68E;
    --rdm104-card:#B79A75;
    --rdm104-inset:#D2B58D;
    --rdm104-border:#A38965;
@@ -18792,7 +18792,7 @@ body.dark .journalFooter .footerBrand span {
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell) {
    --rdm104-ink:#1C1A18;
    --rdm104-fine-ink:#1C1A18;
-   --rdm104-surface:#DCC49F;
+   --rdm104-surface:#D2B68E;
    --rdm104-card:#B79A75;
    --rdm104-inset:#D2B58D;
    --rdm104-border:#A38965;
@@ -19085,7 +19085,7 @@ body.dark .journalFooter .footerBrand span {
    to editing, Scripture loading, storage, notes, journal, mobile overlays or JS. */
 @media (min-width:1181px) {
  body:not(.rdm-dj-mobile-shell) {
-  --c105-paper:#DCC49F;--c105-card:#B79A75;--c105-inset:#D2B58D;
+  --c105-paper:#D2B68E;--c105-card:#B79A75;--c105-inset:#D2B58D;
   --c105-ink:#1C1A18;--c105-reading:#1C1A18;--c105-edge:#A38965;
   --c105-close:#B79A75;--c105-close-text:#1C1A18;
   --c105-chip:#634633;--c105-chip-ink:#E8D5B4;
@@ -19340,7 +19340,7 @@ body.dark .journalFooter .footerBrand span {
 }
 @media (max-width:1180px){
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell) {
-  --c105-paper:#DCC49F;--c105-card:#B79A75;--c105-inset:#D2B58D;
+  --c105-paper:#D2B68E;--c105-card:#B79A75;--c105-inset:#D2B58D;
   --c105-ink:#1C1A18;--c105-reading:#1C1A18;--c105-edge:#A38965;
   --c105-close:#B79A75;--c105-close-text:#1C1A18;
   --c105-chip:#634633;--c105-chip-ink:#E8D5B4;
@@ -19692,7 +19692,7 @@ body.dark .journalFooter .footerBrand span {
 @media (min-width:1181px) {
  html:has(body:not(.rdm-dj-mobile-shell):not(.dark)),
  body:not(.rdm-dj-mobile-shell):not(.dark) {
-   --j25-thumb:#9B7955; --j25-track:#DCC49F;
+   --j25-thumb:#9B7955; --j25-track:#D2B68E;
    --j25-menu:#CBAE86; --j25-fill:#BFA17B; --j25-active:#634633;
    --j25-active-ink:#E8D5B4; --j25-ink:#1C1A18; --j25-border:#927353;
  }
@@ -19729,7 +19729,7 @@ body.dark .journalFooter .footerBrand span {
 @media (max-width:1180px){
  html:where(.rdm-journal-desktop):has(body:not(.rdm-dj-mobile-shell):not(.dark)),
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) {
-   --j25-thumb:#9B7955; --j25-track:#DCC49F;
+   --j25-thumb:#9B7955; --j25-track:#D2B68E;
    --j25-menu:#CBAE86; --j25-fill:#BFA17B; --j25-active:#634633;
    --j25-active-ink:#E8D5B4; --j25-ink:#1C1A18; --j25-border:#927353;
  }
@@ -19855,7 +19855,7 @@ body.dark .journalFooter .footerBrand span {
    passage typography, mobile controls, and Scripture Marking styles intact. */
 @media (min-width:1181px) {
  html body:not(.rdm-dj-mobile-shell):not(.dark) {
-   --j27-input:#D1B48D; --j27-ink:#1C1A18; --j27-edge:#9C7D58;
+   --j27-input:#C4A57E; --j27-ink:#1C1A18; --j27-edge:#9C7D58;
    --j27-option-edge:#99815f; --j27-selected:#C5A781; --j27-accent:#9E805A;
    --j27-scheme:light; --j27-weight:600;
  }
@@ -19892,7 +19892,7 @@ body.dark .journalFooter .footerBrand span {
 }
 @media (max-width:1180px){
  html:where(.rdm-journal-desktop) body:not(.rdm-dj-mobile-shell):not(.dark) {
-   --j27-input:#D1B48D; --j27-ink:#1C1A18; --j27-edge:#9C7D58;
+   --j27-input:#C4A57E; --j27-ink:#1C1A18; --j27-edge:#9C7D58;
    --j27-option-edge:#99815f; --j27-selected:#C5A781; --j27-accent:#9E805A;
    --j27-scheme:light; --j27-weight:600;
  }
@@ -19943,7 +19943,7 @@ body.dark .journalFooter .footerBrand span {
     display:flex !important;align-items:center !important;justify-content:space-between !important;
     width:100% !important;min-height:40px !important;padding:10px 12px !important;
     border-radius:8px !important;box-shadow:none !important;font:800 15px Arial,sans-serif !important;
-    background:#D1B48D !important;color:#1C1A18 !important;border:1px solid #9C7D58 !important;
+    background:#C4A57E !important;color:#1C1A18 !important;border:1px solid #9C7D58 !important;
     text-align:left !important;cursor:pointer;
   }
   html:not(.obs) body:not(.rdm-dj-mobile-shell).dark .scriptureCard .gridControls .rdm-c15-select-trigger:not(#c15x):not(#c15y):not(#c15z) {
@@ -19952,7 +19952,7 @@ body.dark .journalFooter .footerBrand span {
   html:not(.obs) body:not(.rdm-dj-mobile-shell) .scriptureCard .gridControls .rdm-c15-select-list {
     position:absolute;top:calc(100% + 3px);left:0;right:0;
     z-index:9000;max-height:min(52vh,440px);overflow:auto;
-    background:#D1B48D;color:#1C1A18;border:1px solid #9C7D58;
+    background:#C4A57E;color:#1C1A18;border:1px solid #9C7D58;
     border-radius:8px;box-shadow:0 9px 18px rgba(38,26,16,.17);
     padding:3px;overscroll-behavior:contain;
   }
@@ -20006,7 +20006,7 @@ body.dark .journalFooter .footerBrand span {
     display:flex !important;align-items:center !important;justify-content:space-between !important;
     width:100% !important;min-height:40px !important;padding:10px 12px !important;
     border-radius:8px !important;box-shadow:none !important;font:800 15px Arial,sans-serif !important;
-    background:#D1B48D !important;color:#1C1A18 !important;border:1px solid #9C7D58 !important;
+    background:#C4A57E !important;color:#1C1A18 !important;border:1px solid #9C7D58 !important;
     text-align:left !important;cursor:pointer;
   }
   html:where(.rdm-journal-desktop):not(.obs) body:not(.rdm-dj-mobile-shell).dark .scriptureCard .gridControls .rdm-c15-select-trigger:not(#c15x):not(#c15y):not(#c15z) {
@@ -20015,7 +20015,7 @@ body.dark .journalFooter .footerBrand span {
   html:where(.rdm-journal-desktop):not(.obs) body:not(.rdm-dj-mobile-shell) .scriptureCard .gridControls .rdm-c15-select-list {
     position:absolute;top:calc(100% + 3px);left:0;right:0;
     z-index:9000;max-height:min(52vh,440px);overflow:auto;
-    background:#D1B48D;color:#1C1A18;border:1px solid #9C7D58;
+    background:#C4A57E;color:#1C1A18;border:1px solid #9C7D58;
     border-radius:8px;box-shadow:0 9px 18px rgba(38,26,16,.17);
     padding:3px;overscroll-behavior:contain;
   }
@@ -20235,7 +20235,7 @@ html body.dark .journalCard input#entryTitle::placeholder {
 /* v212: Mobile matte color parity. Keep touch layout, font sizes/weight,
    Scripture mark colors, workbook rules, offline and storage code intact. */
 html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark) {
-  --mobile-page: #D7B991; --mobile-paper: #DCC49F; --mobile-card: #D4BB96;
+  --mobile-page: #CDAF86; --mobile-paper: #D2B68E; --mobile-card: #CAAC85;
   --mobile-inset: #D2B58D; --mobile-button: #B99C78; --mobile-edge: #99815F;
   --mobile-ink: #1C1A18; --mobile-muted: #513A26; --mobile-action: #604430;
   --mobile-action-ink: #FFF2D9; --mobile-hero-veil: rgba(220,196,159,.86);
@@ -20923,29 +20923,29 @@ html:not(.obs) body.rdm-mobile-app-shell:not(#rdm-mobile-fit-0):not(#rdm-mobile-
 
 <style id="rdm-v212-mobile-shared-pc-theme">
 /* Values measured on the accepted PC build. Layout and input behavior stay responsive. */
-html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5){background-color:rgb(215, 185, 145) !important;background-image:none !important;}
-html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.hero){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(220, 196, 159) !important;background-image:linear-gradient(90deg, rgba(224, 197, 162, 0.94) 0%, rgba(224, 197, 162, 0.84) 27%, rgba(221, 192, 155, 0.5) 52%, rgba(198, 165, 123, 0.12) 76%, rgba(198, 165, 123, 0.1) 100%), url("./assets/journal-hero-mountains.png") !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5){background-color:rgb(205, 175, 134) !important;background-image:none !important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.hero){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(210, 182, 142) !important;background-image:linear-gradient(90deg, rgba(224, 197, 162, 0.94) 0%, rgba(224, 197, 162, 0.84) 27%, rgba(221, 192, 155, 0.5) 52%, rgba(198, 165, 123, 0.12) 76%, rgba(198, 165, 123, 0.1) 100%), url("./assets/journal-hero-mountains.png") !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.hero h1){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:Georgia, "Times New Roman", serif !important;font-weight:950 !important;font-style:normal !important;letter-spacing:-1.26px !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.hero .eyebrow){color:rgb(32, 26, 21) !important;-webkit-text-fill-color:rgb(32, 26, 21) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:900 !important;font-style:normal !important;letter-spacing:2.28px !important;text-transform:uppercase !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.hero .subtitle){color:rgb(32, 26, 21) !important;-webkit-text-fill-color:rgb(32, 26, 21) !important;font-family:Georgia, "Times New Roman", serif !important;font-weight:700 !important;font-style:italic !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#themeBtn){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(191, 161, 123) !important;background-image:none !important;border-top-color:rgb(135, 108, 78) !important;border-right-color:rgb(135, 108, 78) !important;border-bottom-color:rgb(135, 108, 78) !important;border-left-color:rgb(135, 108, 78) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#studyModeBtn){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(191, 161, 123) !important;background-image:none !important;border-top-color:rgb(135, 108, 78) !important;border-right-color:rgb(135, 108, 78) !important;border-bottom-color:rgb(135, 108, 78) !important;border-left-color:rgb(135, 108, 78) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#copyScriptureBtn){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(183, 154, 117) !important;background-image:none !important;border-top-color:rgb(135, 108, 78) !important;border-right-color:rgb(135, 108, 78) !important;border-bottom-color:rgb(135, 108, 78) !important;border-left-color:rgb(135, 108, 78) !important;}
-html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.scriptureCard){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(220, 196, 159) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.scriptureCard){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(210, 182, 142) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.scriptureCard .cardHead){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgba(0, 0, 0, 0) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgba(104, 78, 48, 0.36) !important;border-left-color:rgb(168, 139, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.scriptureCard .cardHead h2){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:Georgia, "Times New Roman", serif !important;font-weight:700 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
-html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.journalCard){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(220, 196, 159) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.journalCard){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(210, 182, 142) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.journalGuideHead){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgba(0, 0, 0, 0) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgba(104, 78, 48, 0.36) !important;border-left-color:rgb(168, 139, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.journalGuideHead h2){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:Georgia, "Times New Roman", serif !important;font-weight:700 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.journalCard .prompt){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgba(0, 0, 0, 0) !important;background-image:none !important;border-top-color:rgb(28, 26, 24) !important;border-right-color:rgb(28, 26, 24) !important;border-bottom-color:rgba(104, 78, 48, 0.36) !important;border-left-color:rgb(28, 26, 24) !important;}
-html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.historyCard){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(220, 196, 159) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.historyCard){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(210, 182, 142) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.historyCard .cardHead){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(210, 182, 142) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.historyCard .cardHead h3){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:Georgia, "Times New Roman", serif !important;font-weight:700 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#referenceTitle){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:Georgia, "Times New Roman", serif !important;font-weight:900 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.scriptureCard .translation){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:850 !important;font-style:normal !important;letter-spacing:1.3px !important;text-transform:uppercase !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#passage .verse:not(.selectedVerse):not(.highlighted):not(.markHighlight):not([class*="highlight-"])){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:Georgia, "Times New Roman", serif !important;font-weight:600 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.gridControls label){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:900 !important;font-style:normal !important;letter-spacing:0.84px !important;text-transform:uppercase !important;}
-html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.gridControls #book,.gridControls #chapter){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", Arial, sans-serif !important;font-weight:600 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(209, 180, 141) !important;border-top-color:rgb(156, 125, 88) !important;border-right-color:rgb(156, 125, 88) !important;border-bottom-color:rgb(156, 125, 88) !important;border-left-color:rgb(156, 125, 88) !important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.gridControls #book,.gridControls #chapter){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", Arial, sans-serif !important;font-weight:600 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(196, 165, 126) !important;border-top-color:rgb(156, 125, 88) !important;border-right-color:rgb(156, 125, 88) !important;border-bottom-color:rgb(156, 125, 88) !important;border-left-color:rgb(156, 125, 88) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#entryDate){color:rgb(33, 27, 22) !important;-webkit-text-fill-color:rgb(33, 27, 22) !important;font-family:"Segoe UI", Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(203, 174, 134) !important;border-top-color:rgb(155, 125, 87) !important;border-right-color:rgb(155, 125, 87) !important;border-bottom-color:rgb(155, 125, 87) !important;border-left-color:rgb(155, 125, 87) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#loadBtn){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(183, 154, 117) !important;background-image:none !important;border-top-color:rgb(135, 108, 78) !important;border-right-color:rgb(135, 108, 78) !important;border-bottom-color:rgb(135, 108, 78) !important;border-left-color:rgb(135, 108, 78) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#journalTopNewEntryBtn){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(183, 154, 117) !important;background-image:none !important;border-top-color:rgb(135, 108, 78) !important;border-right-color:rgb(135, 108, 78) !important;border-bottom-color:rgb(135, 108, 78) !important;border-left-color:rgb(135, 108, 78) !important;}
@@ -20967,12 +20967,12 @@ html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#refreshHistoryBtn){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(183, 154, 117) !important;background-image:none !important;border-top-color:rgb(135, 108, 78) !important;border-right-color:rgb(135, 108, 78) !important;border-bottom-color:rgb(135, 108, 78) !important;border-left-color:rgb(135, 108, 78) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.filterBtn.active){color:rgb(232, 213, 180) !important;-webkit-text-fill-color:rgb(232, 213, 180) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(107, 76, 57) !important;background-image:none !important;border-top-color:rgb(88, 64, 46) !important;border-right-color:rgb(88, 64, 46) !important;border-bottom-color:rgb(88, 64, 46) !important;border-left-color:rgb(88, 64, 46) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.filterBtn:not(.active)){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(183, 154, 117) !important;background-image:none !important;border-top-color:rgb(135, 108, 78) !important;border-right-color:rgb(135, 108, 78) !important;border-bottom-color:rgb(135, 108, 78) !important;border-left-color:rgb(135, 108, 78) !important;}
-html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.checkPill){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:0.84px !important;text-transform:uppercase !important;background-color:rgb(212, 187, 150) !important;background-image:none !important;border-top-color:rgba(28, 26, 24, 0.23) !important;border-right-color:rgba(28, 26, 24, 0.23) !important;border-bottom-color:rgba(28, 26, 24, 0.23) !important;border-left-color:rgba(28, 26, 24, 0.23) !important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.checkPill){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:0.84px !important;text-transform:uppercase !important;background-color:rgb(202, 172, 133) !important;background-image:none !important;border-top-color:rgba(28, 26, 24, 0.23) !important;border-right-color:rgba(28, 26, 24, 0.23) !important;border-bottom-color:rgba(28, 26, 24, 0.23) !important;border-left-color:rgba(28, 26, 24, 0.23) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#journalPromptDrawer){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgba(0, 0, 0, 0) !important;background-image:none !important;border-top-color:rgba(104, 78, 48, 0.36) !important;border-right-color:rgb(28, 26, 24) !important;border-bottom-color:rgb(28, 26, 24) !important;border-left-color:rgb(28, 26, 24) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#journalPromptDrawer summary){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:Georgia, serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgba(0, 0, 0, 0) !important;background-image:none !important;border-top-color:rgb(28, 26, 24) !important;border-right-color:rgb(28, 26, 24) !important;border-bottom-color:rgb(28, 26, 24) !important;border-left-color:rgb(28, 26, 24) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#journalPromptDrawer summary span){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:system-ui, sans-serif !important;font-weight:600 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.quickPromptBtn){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:750 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(183, 154, 117) !important;background-image:none !important;border-top-color:rgb(135, 108, 78) !important;border-right-color:rgb(135, 108, 78) !important;border-bottom-color:rgb(135, 108, 78) !important;border-left-color:rgb(135, 108, 78) !important;}
-html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.saveBar){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(220, 196, 159) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.saveBar){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(210, 182, 142) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#status){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:800 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#markToolsPanel){color:rgb(33, 26, 21) !important;-webkit-text-fill-color:rgb(33, 26, 21) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(216, 191, 155) !important;background-image:none !important;border-top-color:rgb(163, 137, 101) !important;border-right-color:rgb(163, 137, 101) !important;border-bottom-color:rgb(163, 137, 101) !important;border-left-color:rgb(163, 137, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#markToolsPanel .markToolsHead){color:rgb(33, 26, 21) !important;-webkit-text-fill-color:rgb(33, 26, 21) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgba(0, 0, 0, 0) !important;background-image:none !important;border-top-color:rgb(33, 26, 21) !important;border-right-color:rgb(33, 26, 21) !important;border-bottom-color:rgba(183, 128, 35, 0.42) !important;border-left-color:rgb(33, 26, 21) !important;}
@@ -20981,7 +20981,7 @@ html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#studyToolsPanel .resourceCardBtn){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", Arial, sans-serif !important;font-weight:500 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(183, 154, 117) !important;background-image:none !important;border-top-color:rgb(163, 137, 101) !important;border-right-color:rgb(163, 137, 101) !important;border-bottom-color:rgb(163, 137, 101) !important;border-left-color:rgb(163, 137, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#studyToolsPanel .resourceCardBtn strong){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", Arial, sans-serif !important;font-weight:750 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(#studyToolsPanel .resourceCardBtn span){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", Arial, sans-serif !important;font-weight:750 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
-html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.journalFooter){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(220, 196, 159) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.journalFooter){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:400 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;background-color:rgb(210, 182, 142) !important;background-image:none !important;border-top-color:rgb(168, 139, 101) !important;border-right-color:rgb(168, 139, 101) !important;border-bottom-color:rgb(168, 139, 101) !important;border-left-color:rgb(168, 139, 101) !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.footerBrand strong){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:700 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.footerBrand span){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:850 !important;font-style:italic !important;letter-spacing:normal !important;text-transform:none !important;}
 html:not(.obs) body.rdm-dj-mobile-shell:not(.dark):not(#rdm-cascade-1):not(#rdm-cascade-2):not(#rdm-cascade-3):not(#rdm-cascade-4):not(#rdm-cascade-5) :is(.footerPurpose){color:rgb(28, 26, 24) !important;-webkit-text-fill-color:rgb(28, 26, 24) !important;font-family:"Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;font-weight:700 !important;font-style:normal !important;letter-spacing:normal !important;text-transform:none !important;}
@@ -21205,13 +21205,13 @@ html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm-review-0):not(#rdm-review-1):no
 
 <style id="rdm-v212-mobile-control-review">/* Both mobile tools share one picker, using the original selects as their state. */
 html:not(.obs) body:is(.rdm-dj-mobile-shell,.rdm-mobile-app-shell) {
- --rdm-picker-field:#D1B48D;--rdm-picker-edge:#9B7D57;--rdm-picker-ink:#1C1A18;
- --rdm-copy-chip:#B79A75;--rdm-copy-paper:#DCC49F;
+ --rdm-picker-field:#C4A57E;--rdm-picker-edge:#9B7D57;--rdm-picker-ink:#1C1A18;
+ --rdm-copy-chip:#B79A75;--rdm-copy-paper:#D2B68E;
 }
 html:not(.obs) body:is(.rdm-dj-mobile-shell,.rdm-mobile-app-shell).dark {
- --rdm-picker-field:#102535;--rdm-picker-edge:#8D6B50;--rdm-picker-ink:#E1A578;
+ --rdm-picker-field:#102535;--rdm-picker-edge:#8D6B50;--rdm-picker-ink:#C99B68;
  --rdm-copy-chip:#102535;--rdm-copy-paper:#183347;
- --fit-heading:#E1A578;--fit-reading:#D8A57E;
+ --fit-heading:#C99B68;--fit-reading:#C99B68;
 }
 html:not(.obs) body:is(.rdm-dj-mobile-shell,.rdm-mobile-app-shell) select.rdm-picker-native {
  position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;min-width:0!important;
@@ -21371,22 +21371,22 @@ html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(#rdm-pale
 </script>
 
 <style id="rdm-v212-mobile-light-review">
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker{background:#D1B48D!important;border-color:#9C7D58!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) .rdm-picker-trigger{background:#D1B48D!important;border-color:#9C7D58!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-head{background:#D1B48D!important;border-color:#9C7D58!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-close{background:#D1B48D!important;border-color:#9C7D58!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker{background:#C4A57E!important;border-color:#9C7D58!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) .rdm-picker-trigger{background:#C4A57E!important;border-color:#9C7D58!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-head{background:#C4A57E!important;border-color:#9C7D58!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-close{background:#C4A57E!important;border-color:#9C7D58!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
 html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker button[role=option]{background:transparent!important;border-color:transparent!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
 html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker button[role=option][aria-selected=true]{background:#B89A74!important;border-color:#9C7D58!important;color:#1C1A18!important;-webkit-text-fill-color:#1C1A18!important;}
 html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-close{background:#B89A74!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker{background:#102839!important;border-color:#6E5945!important;color:#E1A578!important;-webkit-text-fill-color:#E1A578!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) .rdm-picker-trigger{background:#102839!important;border-color:#6E5945!important;color:#E1A578!important;-webkit-text-fill-color:#E1A578!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-head{background:#102839!important;border-color:#6E5945!important;color:#E1A578!important;-webkit-text-fill-color:#E1A578!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-close{background:#102839!important;border-color:#6E5945!important;color:#E1A578!important;-webkit-text-fill-color:#E1A578!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker button[role=option]{background:transparent!important;border-color:transparent!important;color:#E1A578!important;-webkit-text-fill-color:#E1A578!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker button[role=option][aria-selected=true]{background:#213F52!important;border-color:#6E5945!important;color:#DBAE7A!important;-webkit-text-fill-color:#DBAE7A!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker{background:#102839!important;border-color:#6E5945!important;color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) .rdm-picker-trigger{background:#102839!important;border-color:#6E5945!important;color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-head{background:#102839!important;border-color:#6E5945!important;color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-close{background:#102839!important;border-color:#6E5945!important;color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker button[role=option]{background:transparent!important;border-color:transparent!important;color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker button[role=option][aria-selected=true]{background:#213F52!important;border-color:#6E5945!important;color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;}
 html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #rdmMobilePicker .rdm-picker-close{background:#213F52!important;}
-html:not(.obs) body.rdm-mobile-app-shell:not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #scriptureBox{background:#DCC49F!important;border-color:#A78A64!important;color:#1C1A18!important;box-shadow:none!important;}
-html:not(.obs) body.rdm-mobile-app-shell:not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #scriptureBox .divider::after{color:#96704C!important;-webkit-text-fill-color:#96704C!important;background:#DCC49F!important;}
+html:not(.obs) body.rdm-mobile-app-shell:not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #scriptureBox{background:#D2B68E!important;border-color:#A78A64!important;color:#1C1A18!important;box-shadow:none!important;}
+html:not(.obs) body.rdm-mobile-app-shell:not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #scriptureBox .divider::after{color:#96704C!important;-webkit-text-fill-color:#96704C!important;background:#D2B68E!important;}
 html:not(.obs) body.rdm-mobile-app-shell:not(.dark):not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) #scriptureBox #passage{background:transparent!important;}
 html:not(.obs) body.rdm-mobile-app-shell:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) :is(#teachingMethodPanel,#ironPromptPanel).rdm-fixed-help-header.open{display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:hidden!important;padding:0!important;gap:0!important;scroll-padding:0!important;box-sizing:border-box!important;}
 html:not(.obs) body.rdm-mobile-app-shell:not(#rdm-light-header-0):not(#rdm-light-header-1):not(#rdm-light-header-2):not(#rdm-light-header-3):not(#rdm-light-header-4):not(#rdm-light-header-5):not(#rdm-light-header-6):not(#rdm-light-header-7) :is(#teachingMethodPanel,#ironPromptPanel).rdm-fixed-help-header.open > .floating-panel-head{flex:0 0 auto!important;position:relative!important;inset:auto!important;margin:0!important;justify-self:stretch!important;align-items:center!important;padding:max(12px,env(safe-area-inset-top)) 16px 12px!important;background:var(--rdm-copy-paper)!important;z-index:1!important;}
@@ -21423,8 +21423,8 @@ html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):no
 html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-matte-clean-0):not(#rdm-matte-clean-1):not(#rdm-matte-clean-2):not(#rdm-matte-clean-3):not(#rdm-matte-clean-4):not(#rdm-matte-clean-5):not(#rdm-matte-clean-6):not(#rdm-matte-clean-7):not(#rdm-matte-clean-8) #internalCrossRefsPanel .internal-xrefs-controls button.active-internal-xref-mode:is(:hover,:focus,:active){background:#634633!important;color:#FFF2D9!important;-webkit-text-fill-color:#FFF2D9!important;border:1px solid var(--rdm-picker-edge)!important;box-shadow:none!important;filter:none!important;outline:none!important;}
 html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell):not(.dark):not(#rdm-matte-clean-0):not(#rdm-matte-clean-1):not(#rdm-matte-clean-2):not(#rdm-matte-clean-3):not(#rdm-matte-clean-4):not(#rdm-matte-clean-5):not(#rdm-matte-clean-6):not(#rdm-matte-clean-7):not(#rdm-matte-clean-8) #internalCrossRefsPanel .internal-xrefs-controls button.active-internal-xref-mode:focus-visible{outline:2px solid #FFF2D9!important;outline-offset:-4px!important;}
 html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-matte-clean-0):not(#rdm-matte-clean-1):not(#rdm-matte-clean-2):not(#rdm-matte-clean-3):not(#rdm-matte-clean-4):not(#rdm-matte-clean-5):not(#rdm-matte-clean-6):not(#rdm-matte-clean-7):not(#rdm-matte-clean-8) #internalCrossRefsPanel .internal-xrefs-controls button.active-internal-xref-mode,
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-matte-clean-0):not(#rdm-matte-clean-1):not(#rdm-matte-clean-2):not(#rdm-matte-clean-3):not(#rdm-matte-clean-4):not(#rdm-matte-clean-5):not(#rdm-matte-clean-6):not(#rdm-matte-clean-7):not(#rdm-matte-clean-8) #internalCrossRefsPanel .internal-xrefs-controls button.active-internal-xref-mode:is(:hover,:focus,:active){background:#29485A!important;color:#E1A578!important;-webkit-text-fill-color:#E1A578!important;border:1px solid var(--rdm-picker-edge)!important;box-shadow:none!important;filter:none!important;outline:none!important;}
-html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-matte-clean-0):not(#rdm-matte-clean-1):not(#rdm-matte-clean-2):not(#rdm-matte-clean-3):not(#rdm-matte-clean-4):not(#rdm-matte-clean-5):not(#rdm-matte-clean-6):not(#rdm-matte-clean-7):not(#rdm-matte-clean-8) #internalCrossRefsPanel .internal-xrefs-controls button.active-internal-xref-mode:focus-visible{outline:2px solid #E1A578!important;outline-offset:-4px!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-matte-clean-0):not(#rdm-matte-clean-1):not(#rdm-matte-clean-2):not(#rdm-matte-clean-3):not(#rdm-matte-clean-4):not(#rdm-matte-clean-5):not(#rdm-matte-clean-6):not(#rdm-matte-clean-7):not(#rdm-matte-clean-8) #internalCrossRefsPanel .internal-xrefs-controls button.active-internal-xref-mode:is(:hover,:focus,:active){background:#29485A!important;color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;border:1px solid var(--rdm-picker-edge)!important;box-shadow:none!important;filter:none!important;outline:none!important;}
+html:not(.obs) body:is(.rdm-mobile-app-shell,.rdm-dj-mobile-shell).dark:not(#rdm-matte-clean-0):not(#rdm-matte-clean-1):not(#rdm-matte-clean-2):not(#rdm-matte-clean-3):not(#rdm-matte-clean-4):not(#rdm-matte-clean-5):not(#rdm-matte-clean-6):not(#rdm-matte-clean-7):not(#rdm-matte-clean-8) #internalCrossRefsPanel .internal-xrefs-controls button.active-internal-xref-mode:focus-visible{outline:2px solid #C99B68!important;outline-offset:-4px!important;}
 html:not(.obs) body.rdm-mobile-app-shell:not(.rdm-mobile-notes-open):not(.rdm-mobile-passage-open):not(#rdm-matte-clean-0):not(#rdm-matte-clean-1):not(#rdm-matte-clean-2):not(#rdm-matte-clean-3):not(#rdm-matte-clean-4):not(#rdm-matte-clean-5):not(#rdm-matte-clean-6):not(#rdm-matte-clean-7):not(#rdm-matte-clean-8) .footer{border-top-color:var(--rdm-picker-edge)!important;background-image:none!important;padding-bottom:calc(var(--rdm-mobile-nav-height, 88px) + 12px + env(safe-area-inset-bottom,0px))!important;}
 </style>
 
@@ -22953,4 +22953,41 @@ html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):
  border-color:var(--mobile-edge)!important;box-shadow:none!important;text-shadow:none!important;
 }
 html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #entryList .entryActions .readEntryBtn {background:var(--fit-chip)!important;color:var(--fit-chip-ink)!important;-webkit-text-fill-color:var(--fit-chip-ink)!important;}
+</style>
+
+<style id="rdm-journal-bronze-picker-parity">
+html:not(.obs) body.rdm-dj-mobile-shell.dark #markToolsPanel .markColorBtn:not(.selectedMarkColor):not(.markActive) > small {opacity:1!important}
+</style>
+
+<style id="rdm-journal-resource-reading-weight">
+/* Longer resource explanations only; headings, chips, actions and Scripture retain existing typography. */
+html:not(.obs) body:not(#rdmResourceReadWeight0):not(#rdmResourceReadWeight1):not(#rdmResourceReadWeight2):not(#rdmResourceReadWeight3):not(#rdmResourceReadWeight4):not(#rdmResourceReadWeight5):not(#rdmResourceReadWeight6):not(#rdmResourceReadWeight7):not(#rdmResourceReadWeight8):not(#rdmResourceReadWeight9):not(#rdmResourceReadWeight10):not(#rdmResourceReadWeight11):not(#rdmResourceReadWeight12):not(#rdmResourceReadWeight13):not(#rdmResourceReadWeight14):not(#rdmResourceReadWeight15):not(#rdmResourceReadWeight16):not(#rdmResourceReadWeight17):not(#rdmResourceReadWeight18):not(#rdmResourceReadWeight19):not(#rdmResourceReadWeight20):not(#rdmResourceReadWeight21):not(#rdmResourceReadWeight22):not(#rdmResourceReadWeight23):not(#rdmResourceReadWeight24):not(#rdmResourceReadWeight25):not(#rdmResourceReadWeight26):not(#rdmResourceReadWeight27):not(#rdmResourceReadWeight28):not(#rdmResourceReadWeight29):not(#rdmResourceReadWeight30):not(#rdmResourceReadWeight31):not(#rdmResourceReadWeight32):not(#rdmResourceReadWeight33):not(#rdmResourceReadWeight34):not(#rdmResourceReadWeight35):not(#rdmResourceReadWeight36):not(#rdmResourceReadWeight37):not(#rdmResourceReadWeight38):not(#rdmResourceReadWeight39):not(#rdmResourceReadWeight40):not(#rdmResourceReadWeight41):not(#rdmResourceReadWeight42):not(#rdmResourceReadWeight43) :is(.resource-instance-panel,#resourceFloatPanel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel) :is(.dictionary-entry,.commentary-entry,.naves-topic-entry,.doctrine-topic-entry,.overview-card,.background-topic-card,.background-topic-body,.lookupResults,.dictionary-results,.single-title-resource-content) :is(p,li,dd,blockquote):not(button *,a *,[role=button] *,[data-rdm-ref] *, .cross-ref-link *, .internal-xref-link *, .resource-clean-intro, .resource-clean-empty, .resource-notice) {font-weight:700!important;}
+html:not(.obs) body:not(#rdmResourceReadWeight0):not(#rdmResourceReadWeight1):not(#rdmResourceReadWeight2):not(#rdmResourceReadWeight3):not(#rdmResourceReadWeight4):not(#rdmResourceReadWeight5):not(#rdmResourceReadWeight6):not(#rdmResourceReadWeight7):not(#rdmResourceReadWeight8):not(#rdmResourceReadWeight9):not(#rdmResourceReadWeight10):not(#rdmResourceReadWeight11):not(#rdmResourceReadWeight12):not(#rdmResourceReadWeight13):not(#rdmResourceReadWeight14):not(#rdmResourceReadWeight15):not(#rdmResourceReadWeight16):not(#rdmResourceReadWeight17):not(#rdmResourceReadWeight18):not(#rdmResourceReadWeight19):not(#rdmResourceReadWeight20):not(#rdmResourceReadWeight21):not(#rdmResourceReadWeight22):not(#rdmResourceReadWeight23):not(#rdmResourceReadWeight24):not(#rdmResourceReadWeight25):not(#rdmResourceReadWeight26):not(#rdmResourceReadWeight27):not(#rdmResourceReadWeight28):not(#rdmResourceReadWeight29):not(#rdmResourceReadWeight30):not(#rdmResourceReadWeight31):not(#rdmResourceReadWeight32):not(#rdmResourceReadWeight33):not(#rdmResourceReadWeight34):not(#rdmResourceReadWeight35):not(#rdmResourceReadWeight36):not(#rdmResourceReadWeight37):not(#rdmResourceReadWeight38):not(#rdmResourceReadWeight39):not(#rdmResourceReadWeight40):not(#rdmResourceReadWeight41):not(#rdmResourceReadWeight42):not(#rdmResourceReadWeight43) :is(.resource-instance-panel,#resourceFloatPanel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel) :is(.dictionary-entry,.commentary-entry,.naves-topic-entry,.doctrine-topic-entry,.overview-card,.background-topic-card,.background-topic-body,.lookupResults,.dictionary-results,.single-title-resource-content) :is(p,li,dd,blockquote):not(button *,a *,[role=button] *,[data-rdm-ref] *, .cross-ref-link *, .internal-xref-link *, .resource-clean-intro, .resource-clean-empty, .resource-notice) :is(span,em,i):not(strong *,b *,button *,a *,[role=button] *,[data-rdm-ref] *, .cross-ref-link *, .internal-xref-link *) {font-weight:700!important;}
+</style>
+
+<style id="rdm-journal-entry-reading-writing-weight">
+/* Entry writing and reading, saved-entry preview, and resource searches; do not alter heading or Scripture weight. */
+html:not(.obs) body:not(#rdmJournalReadWriteWeight0):not(#rdmJournalReadWriteWeight1):not(#rdmJournalReadWriteWeight2):not(#rdmJournalReadWriteWeight3):not(#rdmJournalReadWriteWeight4):not(#rdmJournalReadWriteWeight5):not(#rdmJournalReadWriteWeight6):not(#rdmJournalReadWriteWeight7):not(#rdmJournalReadWriteWeight8):not(#rdmJournalReadWriteWeight9):not(#rdmJournalReadWriteWeight10):not(#rdmJournalReadWriteWeight11):not(#rdmJournalReadWriteWeight12):not(#rdmJournalReadWriteWeight13):not(#rdmJournalReadWriteWeight14):not(#rdmJournalReadWriteWeight15):not(#rdmJournalReadWriteWeight16):not(#rdmJournalReadWriteWeight17):not(#rdmJournalReadWriteWeight18):not(#rdmJournalReadWriteWeight19):not(#rdmJournalReadWriteWeight20):not(#rdmJournalReadWriteWeight21):not(#rdmJournalReadWriteWeight22):not(#rdmJournalReadWriteWeight23):not(#rdmJournalReadWriteWeight24):not(#rdmJournalReadWriteWeight25):not(#rdmJournalReadWriteWeight26):not(#rdmJournalReadWriteWeight27):not(#rdmJournalReadWriteWeight28):not(#rdmJournalReadWriteWeight29):not(#rdmJournalReadWriteWeight30):not(#rdmJournalReadWriteWeight31):not(#rdmJournalReadWriteWeight32):not(#rdmJournalReadWriteWeight33):not(#rdmJournalReadWriteWeight34):not(#rdmJournalReadWriteWeight35):not(#rdmJournalReadWriteWeight36):not(#rdmJournalReadWriteWeight37):not(#rdmJournalReadWriteWeight38):not(#rdmJournalReadWriteWeight39):not(#rdmJournalReadWriteWeight40):not(#rdmJournalReadWriteWeight41):not(#rdmJournalReadWriteWeight42):not(#rdmJournalReadWriteWeight43) :is(#entryTitle,#freewrite,#journalReaderPanel .readerAnswer,#journalReaderPanel .freewriteContentOnly p,#entryList .entryItem > small){font-weight:700!important;}
+html:not(.obs) body:not(#rdmJournalReadWriteWeight0):not(#rdmJournalReadWriteWeight1):not(#rdmJournalReadWriteWeight2):not(#rdmJournalReadWriteWeight3):not(#rdmJournalReadWriteWeight4):not(#rdmJournalReadWriteWeight5):not(#rdmJournalReadWriteWeight6):not(#rdmJournalReadWriteWeight7):not(#rdmJournalReadWriteWeight8):not(#rdmJournalReadWriteWeight9):not(#rdmJournalReadWriteWeight10):not(#rdmJournalReadWriteWeight11):not(#rdmJournalReadWriteWeight12):not(#rdmJournalReadWriteWeight13):not(#rdmJournalReadWriteWeight14):not(#rdmJournalReadWriteWeight15):not(#rdmJournalReadWriteWeight16):not(#rdmJournalReadWriteWeight17):not(#rdmJournalReadWriteWeight18):not(#rdmJournalReadWriteWeight19):not(#rdmJournalReadWriteWeight20):not(#rdmJournalReadWriteWeight21):not(#rdmJournalReadWriteWeight22):not(#rdmJournalReadWriteWeight23):not(#rdmJournalReadWriteWeight24):not(#rdmJournalReadWriteWeight25):not(#rdmJournalReadWriteWeight26):not(#rdmJournalReadWriteWeight27):not(#rdmJournalReadWriteWeight28):not(#rdmJournalReadWriteWeight29):not(#rdmJournalReadWriteWeight30):not(#rdmJournalReadWriteWeight31):not(#rdmJournalReadWriteWeight32):not(#rdmJournalReadWriteWeight33):not(#rdmJournalReadWriteWeight34):not(#rdmJournalReadWriteWeight35):not(#rdmJournalReadWriteWeight36):not(#rdmJournalReadWriteWeight37):not(#rdmJournalReadWriteWeight38):not(#rdmJournalReadWriteWeight39):not(#rdmJournalReadWriteWeight40):not(#rdmJournalReadWriteWeight41):not(#rdmJournalReadWriteWeight42):not(#rdmJournalReadWriteWeight43) :is(#entryTitle,#freewrite)::placeholder{font-weight:700!important;}
+html:not(.obs) body:not(#rdmJournalReadWriteWeight0):not(#rdmJournalReadWriteWeight1):not(#rdmJournalReadWriteWeight2):not(#rdmJournalReadWriteWeight3):not(#rdmJournalReadWriteWeight4):not(#rdmJournalReadWriteWeight5):not(#rdmJournalReadWriteWeight6):not(#rdmJournalReadWriteWeight7):not(#rdmJournalReadWriteWeight8):not(#rdmJournalReadWriteWeight9):not(#rdmJournalReadWriteWeight10):not(#rdmJournalReadWriteWeight11):not(#rdmJournalReadWriteWeight12):not(#rdmJournalReadWriteWeight13):not(#rdmJournalReadWriteWeight14):not(#rdmJournalReadWriteWeight15):not(#rdmJournalReadWriteWeight16):not(#rdmJournalReadWriteWeight17):not(#rdmJournalReadWriteWeight18):not(#rdmJournalReadWriteWeight19):not(#rdmJournalReadWriteWeight20):not(#rdmJournalReadWriteWeight21):not(#rdmJournalReadWriteWeight22):not(#rdmJournalReadWriteWeight23):not(#rdmJournalReadWriteWeight24):not(#rdmJournalReadWriteWeight25):not(#rdmJournalReadWriteWeight26):not(#rdmJournalReadWriteWeight27):not(#rdmJournalReadWriteWeight28):not(#rdmJournalReadWriteWeight29):not(#rdmJournalReadWriteWeight30):not(#rdmJournalReadWriteWeight31):not(#rdmJournalReadWriteWeight32):not(#rdmJournalReadWriteWeight33):not(#rdmJournalReadWriteWeight34):not(#rdmJournalReadWriteWeight35):not(#rdmJournalReadWriteWeight36):not(#rdmJournalReadWriteWeight37):not(#rdmJournalReadWriteWeight38):not(#rdmJournalReadWriteWeight39):not(#rdmJournalReadWriteWeight40):not(#rdmJournalReadWriteWeight41):not(#rdmJournalReadWriteWeight42):not(#rdmJournalReadWriteWeight43) :is(.resource-instance-panel,#resourceFloatPanel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel,#studyToolsPanel) :is(input[type=search],input[type=text],input:not([type])){font-weight:700!important;}
+html:not(.obs) body:not(#rdmJournalReadWriteWeight0):not(#rdmJournalReadWriteWeight1):not(#rdmJournalReadWriteWeight2):not(#rdmJournalReadWriteWeight3):not(#rdmJournalReadWriteWeight4):not(#rdmJournalReadWriteWeight5):not(#rdmJournalReadWriteWeight6):not(#rdmJournalReadWriteWeight7):not(#rdmJournalReadWriteWeight8):not(#rdmJournalReadWriteWeight9):not(#rdmJournalReadWriteWeight10):not(#rdmJournalReadWriteWeight11):not(#rdmJournalReadWriteWeight12):not(#rdmJournalReadWriteWeight13):not(#rdmJournalReadWriteWeight14):not(#rdmJournalReadWriteWeight15):not(#rdmJournalReadWriteWeight16):not(#rdmJournalReadWriteWeight17):not(#rdmJournalReadWriteWeight18):not(#rdmJournalReadWriteWeight19):not(#rdmJournalReadWriteWeight20):not(#rdmJournalReadWriteWeight21):not(#rdmJournalReadWriteWeight22):not(#rdmJournalReadWriteWeight23):not(#rdmJournalReadWriteWeight24):not(#rdmJournalReadWriteWeight25):not(#rdmJournalReadWriteWeight26):not(#rdmJournalReadWriteWeight27):not(#rdmJournalReadWriteWeight28):not(#rdmJournalReadWriteWeight29):not(#rdmJournalReadWriteWeight30):not(#rdmJournalReadWriteWeight31):not(#rdmJournalReadWriteWeight32):not(#rdmJournalReadWriteWeight33):not(#rdmJournalReadWriteWeight34):not(#rdmJournalReadWriteWeight35):not(#rdmJournalReadWriteWeight36):not(#rdmJournalReadWriteWeight37):not(#rdmJournalReadWriteWeight38):not(#rdmJournalReadWriteWeight39):not(#rdmJournalReadWriteWeight40):not(#rdmJournalReadWriteWeight41):not(#rdmJournalReadWriteWeight42):not(#rdmJournalReadWriteWeight43) :is(.resource-instance-panel,#resourceFloatPanel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel,#studyToolsPanel) :is(input[type=search],input[type=text],input:not([type]))::placeholder{font-weight:700!important;}
+</style>
+
+<style id="rdm-journal-android-reading-writing-layer">
+@layer rdm-android-v55 {
+html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell.rdm-dj-mobile-shell:not(#rdmJournalReadWeightAndroid0):not(#rdmJournalReadWeightAndroid1):not(#rdmJournalReadWeightAndroid2):not(#rdmJournalReadWeightAndroid3):not(#rdmJournalReadWeightAndroid4):not(#rdmJournalReadWeightAndroid5):not(#rdmJournalReadWeightAndroid6):not(#rdmJournalReadWeightAndroid7):not(#rdmJournalReadWeightAndroid8):not(#rdmJournalReadWeightAndroid9) :is(#entryTitle,#freewrite,#entryList .entryItem > small){font-weight:700!important;}
+html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell.rdm-dj-mobile-shell:not(#rdmJournalReadWeightAndroid0):not(#rdmJournalReadWeightAndroid1):not(#rdmJournalReadWeightAndroid2):not(#rdmJournalReadWeightAndroid3):not(#rdmJournalReadWeightAndroid4):not(#rdmJournalReadWeightAndroid5):not(#rdmJournalReadWeightAndroid6):not(#rdmJournalReadWeightAndroid7):not(#rdmJournalReadWeightAndroid8):not(#rdmJournalReadWeightAndroid9) :is(#entryTitle,#freewrite)::placeholder{font-weight:700!important;}
+html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell:not(#rdmJournalReadWeightAndroid0):not(#rdmJournalReadWeightAndroid1):not(#rdmJournalReadWeightAndroid2):not(#rdmJournalReadWeightAndroid3):not(#rdmJournalReadWeightAndroid4):not(#rdmJournalReadWeightAndroid5):not(#rdmJournalReadWeightAndroid6):not(#rdmJournalReadWeightAndroid7) #journalReaderPanel :is(.readerAnswer,.freewriteContentOnly p){font-weight:700!important;}
+html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell:not(#rdmJournalReadWeightAndroid0):not(#rdmJournalReadWeightAndroid1):not(#rdmJournalReadWeightAndroid2):not(#rdmJournalReadWeightAndroid3):not(#rdmJournalReadWeightAndroid4):not(#rdmJournalReadWeightAndroid5):not(#rdmJournalReadWeightAndroid6):not(#rdmJournalReadWeightAndroid7) :is(.resource-instance-panel,#resourceFloatPanel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel,#studyToolsPanel) :is(input[type=search],input[type=text],input:not([type])){font-weight:700!important;}
+html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell:not(#rdmJournalReadWeightAndroid0):not(#rdmJournalReadWeightAndroid1):not(#rdmJournalReadWeightAndroid2):not(#rdmJournalReadWeightAndroid3):not(#rdmJournalReadWeightAndroid4):not(#rdmJournalReadWeightAndroid5):not(#rdmJournalReadWeightAndroid6):not(#rdmJournalReadWeightAndroid7) :is(.resource-instance-panel,#resourceFloatPanel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel,#studyToolsPanel) :is(input[type=search],input[type=text],input:not([type]))::placeholder{font-weight:700!important;}
+}
+</style>
+
+<style id="rdm-journal-approved-parchment-fields">
+html:not(.obs) body:not(.dark):not(#rdmJournalLightField0):not(#rdmJournalLightField1):not(#rdmJournalLightField2):not(#rdmJournalLightField3):not(#rdmJournalLightField4):not(#rdmJournalLightField5):not(#rdmJournalLightField6):not(#rdmJournalLightField7):not(#rdmJournalLightField8):not(#rdmJournalLightField9):not(#rdmJournalLightField10):not(#rdmJournalLightField11):not(#rdmJournalLightField12):not(#rdmJournalLightField13):not(#rdmJournalLightField14):not(#rdmJournalLightField15):not(#rdmJournalLightField16):not(#rdmJournalLightField17):not(#rdmJournalLightField18):not(#rdmJournalLightField19):not(#rdmJournalLightField20):not(#rdmJournalLightField21):not(#rdmJournalLightField22):not(#rdmJournalLightField23):not(#rdmJournalLightField24):not(#rdmJournalLightField25):not(#rdmJournalLightField26):not(#rdmJournalLightField27):not(#rdmJournalLightField28):not(#rdmJournalLightField29):not(#rdmJournalLightField30):not(#rdmJournalLightField31):not(#rdmJournalLightField32):not(#rdmJournalLightField33):not(#rdmJournalLightField34):not(#rdmJournalLightField35):not(#rdmJournalLightField36):not(#rdmJournalLightField37):not(#rdmJournalLightField38):not(#rdmJournalLightField39):not(#rdmJournalLightField40):not(#rdmJournalLightField41):not(#rdmJournalLightField42):not(#rdmJournalLightField43) :is(#entryTitle,#freewrite,#entryDate,#historySearch,.rdm-picker-trigger,#book,#chapter,#sectionSize){background-color:#C4A57E!important;}
+html:not(.obs) body:not(.dark):not(#rdmJournalLightField0):not(#rdmJournalLightField1):not(#rdmJournalLightField2):not(#rdmJournalLightField3):not(#rdmJournalLightField4):not(#rdmJournalLightField5):not(#rdmJournalLightField6):not(#rdmJournalLightField7):not(#rdmJournalLightField8):not(#rdmJournalLightField9):not(#rdmJournalLightField10):not(#rdmJournalLightField11):not(#rdmJournalLightField12):not(#rdmJournalLightField13):not(#rdmJournalLightField14):not(#rdmJournalLightField15):not(#rdmJournalLightField16):not(#rdmJournalLightField17):not(#rdmJournalLightField18):not(#rdmJournalLightField19):not(#rdmJournalLightField20):not(#rdmJournalLightField21):not(#rdmJournalLightField22):not(#rdmJournalLightField23):not(#rdmJournalLightField24):not(#rdmJournalLightField25):not(#rdmJournalLightField26):not(#rdmJournalLightField27):not(#rdmJournalLightField28):not(#rdmJournalLightField29):not(#rdmJournalLightField30):not(#rdmJournalLightField31):not(#rdmJournalLightField32):not(#rdmJournalLightField33):not(#rdmJournalLightField34):not(#rdmJournalLightField35):not(#rdmJournalLightField36):not(#rdmJournalLightField37):not(#rdmJournalLightField38):not(#rdmJournalLightField39):not(#rdmJournalLightField40):not(#rdmJournalLightField41):not(#rdmJournalLightField42):not(#rdmJournalLightField43) :is(.resource-instance-panel,#resourceFloatPanel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel,#studyToolsPanel) :is(input[type=search],input[type=text],input:not([type])){background-color:#C4A57E!important;}
+@layer rdm-android-v55 {
+html:not(.obs) body:not(.dark):not(#rdmJournalLightField0):not(#rdmJournalLightField1):not(#rdmJournalLightField2):not(#rdmJournalLightField3):not(#rdmJournalLightField4):not(#rdmJournalLightField5):not(#rdmJournalLightField6):not(#rdmJournalLightField7):not(#rdmJournalLightField8):not(#rdmJournalLightField9):not(#rdmJournalLightField10):not(#rdmJournalLightField11):not(#rdmJournalLightField12):not(#rdmJournalLightField13):not(#rdmJournalLightField14):not(#rdmJournalLightField15):not(#rdmJournalLightField16):not(#rdmJournalLightField17):not(#rdmJournalLightField18):not(#rdmJournalLightField19):not(#rdmJournalLightField20):not(#rdmJournalLightField21):not(#rdmJournalLightField22):not(#rdmJournalLightField23):not(#rdmJournalLightField24):not(#rdmJournalLightField25):not(#rdmJournalLightField26):not(#rdmJournalLightField27):not(#rdmJournalLightField28):not(#rdmJournalLightField29):not(#rdmJournalLightField30):not(#rdmJournalLightField31):not(#rdmJournalLightField32):not(#rdmJournalLightField33):not(#rdmJournalLightField34):not(#rdmJournalLightField35):not(#rdmJournalLightField36):not(#rdmJournalLightField37):not(#rdmJournalLightField38):not(#rdmJournalLightField39):not(#rdmJournalLightField40):not(#rdmJournalLightField41):not(#rdmJournalLightField42):not(#rdmJournalLightField43) :is(#entryTitle,#freewrite,#entryDate,#historySearch,.rdm-picker-trigger,#book,#chapter,#sectionSize){background-color:#C4A57E!important;}
+html:not(.obs) body:not(.dark):not(#rdmJournalLightField0):not(#rdmJournalLightField1):not(#rdmJournalLightField2):not(#rdmJournalLightField3):not(#rdmJournalLightField4):not(#rdmJournalLightField5):not(#rdmJournalLightField6):not(#rdmJournalLightField7):not(#rdmJournalLightField8):not(#rdmJournalLightField9):not(#rdmJournalLightField10):not(#rdmJournalLightField11):not(#rdmJournalLightField12):not(#rdmJournalLightField13):not(#rdmJournalLightField14):not(#rdmJournalLightField15):not(#rdmJournalLightField16):not(#rdmJournalLightField17):not(#rdmJournalLightField18):not(#rdmJournalLightField19):not(#rdmJournalLightField20):not(#rdmJournalLightField21):not(#rdmJournalLightField22):not(#rdmJournalLightField23):not(#rdmJournalLightField24):not(#rdmJournalLightField25):not(#rdmJournalLightField26):not(#rdmJournalLightField27):not(#rdmJournalLightField28):not(#rdmJournalLightField29):not(#rdmJournalLightField30):not(#rdmJournalLightField31):not(#rdmJournalLightField32):not(#rdmJournalLightField33):not(#rdmJournalLightField34):not(#rdmJournalLightField35):not(#rdmJournalLightField36):not(#rdmJournalLightField37):not(#rdmJournalLightField38):not(#rdmJournalLightField39):not(#rdmJournalLightField40):not(#rdmJournalLightField41):not(#rdmJournalLightField42):not(#rdmJournalLightField43) :is(.resource-instance-panel,#resourceFloatPanel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel,#studyToolsPanel) :is(input[type=search],input[type=text],input:not([type])){background-color:#C4A57E!important;}
+}
 </style>
