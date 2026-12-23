@@ -2,6 +2,44 @@
 <html lang="en">
 <head>
 
+<style id="rdm-v74-journal-desktop-mark-fill">
+/* Match the approved mobile Journal selected mark card without touching mobile,
+   surrounding panels, the painted marks, or journal content. */
+@layer rdm-journal-mark-fill {
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel {
+  --rdm-mark-active-bg:#634633;--rdm-mark-active-ink:#E8D5B4;--rdm-mark-active-edge:#99815F;
+ }
+ html:not(.obs) body:not(.rdm-dj-mobile-shell).dark #markToolsPanel {
+  --rdm-mark-active-bg:#B98559;--rdm-mark-active-ink:#0C2232;--rdm-mark-active-edge:#7C654E;
+ }
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel .markToolBtn[data-mark].markActive {
+  background:var(--rdm-mark-active-bg)!important;background-image:none!important;
+  color:var(--rdm-mark-active-ink)!important;-webkit-text-fill-color:var(--rdm-mark-active-ink)!important;
+  border-color:var(--rdm-mark-active-edge)!important;outline:none!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;
+ }
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel .markToolBtn[data-mark].markActive > :is(strong,small) {
+  color:var(--rdm-mark-active-ink)!important;-webkit-text-fill-color:var(--rdm-mark-active-ink)!important;opacity:1!important;text-shadow:none!important;
+ }
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel [data-mark="highlight-gold"]{--rdm-mark-swatch:#D7A84F}
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel [data-mark="highlight-blue"]{--rdm-mark-swatch:#4F8FE8}
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel [data-mark="highlight-green"]{--rdm-mark-swatch:#3FB377}
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel [data-mark="highlight-red"]{--rdm-mark-swatch:#D44D4D}
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel [data-mark="highlight-purple"]{--rdm-mark-swatch:#9A65D8}
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel [data-mark="highlight-amber"]{--rdm-mark-swatch:#E8842D}
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel .markColorBtn[aria-pressed="true"]::after {
+  content:"Selected color"!important;display:table!important;grid-column:2/-1!important;
+  width:max-content!important;max-width:100%!important;background:var(--rdm-mark-swatch)!important;
+  margin:4px 0 0!important;padding:4px 8px!important;border:0!important;border-radius:999px!important;
+  color:#000!important;-webkit-text-fill-color:#000!important;font:900 11px/1.25 Arial,sans-serif!important;
+  box-shadow:none!important;text-shadow:none!important;opacity:1!important;
+ }
+ html:not(.obs) body:not(.rdm-dj-mobile-shell) #markToolsPanel .rdm-current-mark-color:not([hidden]) {
+  background:var(--rdm-mark-badge)!important;margin:4px 0 0!important;padding:4px 8px!important;
+  border:0!important;border-radius:999px!important;color:#000!important;-webkit-text-fill-color:#000!important;
+  font:900 11px/1.25 Arial,sans-serif!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;
+ }
+}
+</style>
 <style id="rdm-web-scripture-v65-style">
 @layer rdm-web-scripture {
 html body #passage .verse .rdm-web-jesus,html body #rdmLiveSingleScreenRoot:not(.dark) .verse .rdm-web-jesus{color:#763619!important;-webkit-text-fill-color:#763619!important;font-family:inherit!important;font-weight:inherit!important;font-size:inherit!important}
@@ -71,7 +109,7 @@ html.rdm-android-device[data-rdm-journal-boot] body{visibility:hidden!important;
   }, {once:true});
 })();
 </script>
-<meta name="iron-preview-build" content="v143-v212-release-73">
+<meta name="iron-preview-build" content="v144-v212-release-74">
 <script src="web-scripture-v65.js"></script>
 <script>
 /* If an interrupted update cannot load the new asset, the previous offline

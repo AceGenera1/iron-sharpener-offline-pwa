@@ -96,6 +96,34 @@
   html.rdm-android-device:not(.obs) body.rdm-mobile-app-shell #teacherToolsPanel .tool-option:is(.active-choice,.selectedMarkColor):is([data-tool^="highlight-"],[data-tool="underline"],[data-tool="circle"],[data-tool="bracket"],[data-tool="box"],[data-tool="erase"]) > span:not(.rdm-teaching-selected-color,.rdm-current-mark-color){font-weight:750!important}
   html.rdm-android-device:not(.obs) body.rdm-mobile-app-shell #teacherToolsPanel :is(.rdm-teaching-selected-color,.rdm-current-mark-color):not([hidden]) {font:900 12px/1.3 system-ui,sans-serif!important}
   html:not(.obs) body #teacherToolsPanel :is(.rdm-teaching-selected-color,.rdm-current-mark-color)[hidden]{display:none!important}
+  /* v74: the approved mobile Journal filled selection is also the desktop
+     Teaching selection. Do not change unselected cards or Scripture marks. */
+  html:not(.obs) body:not(.rdm-mobile-app-shell) #teacherToolsPanel {
+    --rdm-mark-active-bg:#634633;--rdm-mark-active-ink:#E8D5B4;--rdm-mark-active-edge:#99815F;
+  }
+  html:not(.obs) body:not(.rdm-mobile-app-shell).dark #teacherToolsPanel {
+    --rdm-mark-active-bg:#B98559;--rdm-mark-active-ink:#0C2232;--rdm-mark-active-edge:#7C654E;
+  }
+  html:not(.obs) body:not(.rdm-mobile-app-shell) #teacherToolsPanel .tool-option:is([data-tool^="highlight-"],[data-tool="underline"],[data-tool="circle"],[data-tool="bracket"],[data-tool="box"],[data-tool="erase"]).active-choice {
+    background:var(--rdm-mark-active-bg)!important;background-image:none!important;
+    color:var(--rdm-mark-active-ink)!important;-webkit-text-fill-color:var(--rdm-mark-active-ink)!important;
+    border-color:var(--rdm-mark-active-edge)!important;outline:none!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;
+  }
+  html:not(.obs) body:not(.rdm-mobile-app-shell) #teacherToolsPanel .tool-option:is([data-tool^="highlight-"],[data-tool="underline"],[data-tool="circle"],[data-tool="bracket"],[data-tool="box"],[data-tool="erase"]).active-choice > :is(strong,span:not(.rdm-teaching-selected-color,.rdm-current-mark-color)) {
+    color:var(--rdm-mark-active-ink)!important;-webkit-text-fill-color:var(--rdm-mark-active-ink)!important;
+  }
+  html:not(.obs) body:not(.rdm-mobile-app-shell) #teacherToolsPanel .tool-option.active-choice:is([data-tool^="highlight-"],[data-tool="underline"],[data-tool="circle"],[data-tool="box"]) strong::after {
+    background:var(--rdm-mark-active-ink)!important;color:var(--rdm-mark-active-bg)!important;
+    -webkit-text-fill-color:var(--rdm-mark-active-bg)!important;border-color:var(--rdm-mark-active-ink)!important;
+  }
+  html:not(.obs) body:not(.rdm-mobile-app-shell) #teacherToolsPanel :is(.rdm-teaching-selected-color,.rdm-current-mark-color):not([hidden]) {
+    margin:4px 0 0!important;padding:4px 8px!important;border:0!important;border-radius:999px!important;
+    color:#000!important;-webkit-text-fill-color:#000!important;font:900 11px/1.25 Arial,sans-serif!important;
+    text-shadow:none!important;box-shadow:none!important;opacity:1!important;
+  }
+  html:not(.obs) body:not(.rdm-mobile-app-shell) #teacherToolsPanel .rdm-teaching-selected-color {background:var(--rdm-teaching-badge)!important}
+  html:not(.obs) body:not(.rdm-mobile-app-shell) #teacherToolsPanel .rdm-teaching-selected-color > .rdm-mark-label-mobile {display:inline!important}
+  html:not(.obs) body:not(.rdm-mobile-app-shell) #teacherToolsPanel .rdm-teaching-selected-color > .rdm-mark-label-desktop {display:none!important}
   /* The old Apple highlight rule reverts marked verses to ui-serif/500.
      Preserve the unmarked passage typography without touching stroke/fill,
      the speech/footnote spans, selection state or any saved marks. */
@@ -134,7 +162,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v143-v212-release-73">
+<meta name="iron-preview-build" content="v144-v212-release-74">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
