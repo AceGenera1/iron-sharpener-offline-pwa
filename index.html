@@ -187,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v147-v212-release-77">
+<meta name="iron-preview-build" content="v148-v212-release-78">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -1162,9 +1162,10 @@ html.rdm-v131-launch-prepaint.rdm-v131-launch-dark body {
     return openDb().then(function(db){
       return new Promise(function(resolve, reject){
         try {
-          var req = txStore(db, storeName, "readwrite").put(value);
-          req.onsuccess = function(){ resolve(true); };
-          req.onerror = function(){ reject(req.error || new Error("IndexedDB put failed")); };
+          var tx = db.transaction(storeName, "readwrite");
+          tx.oncomplete = function(){ resolve(true); };
+          tx.onabort = tx.onerror = function(){ reject(tx.error || new Error("IndexedDB put failed")); };
+          tx.objectStore(storeName).put(value);
         } catch (error) { reject(error); }
       });
     });
@@ -1324,46 +1325,82 @@ html.rdm-v131-launch-prepaint.rdm-v131-launch-dark body {
     return count >= EXPECTED_CHAPTERS;
   };
 
+  // Offline preparation is a durable checkpoint, not an in-memory read cache.
+  // Never count a chapter until its IndexedDB transaction has committed.
+  async function savedChapterKeys(){
+    var db = await openDb();
+    return new Promise(function(resolve, reject){
+      var request = txStore(db, CHAPTER_STORE, "readonly").getAllKeys();
+      request.onsuccess = function(){ resolve(new Set(request.result)); };
+      request.onerror = function(){ reject(request.error || new Error("Could not verify saved chapters.")); };
+    });
+  }
   window.rdmBibleDbBuildAllFromList = async function(files, onProgress){
-    var seen = Object.create(null);
-    var bibleFiles = [];
+    var infos = new Map();
     (Array.isArray(files) ? files : []).forEach(function(path){
       var info = parseBiblePath(path);
-      if (info && !seen[info.key]) {
-        seen[info.key] = true;
-        bibleFiles.push(info.path);
-      }
+      if (info && !infos.has(info.key)) infos.set(info.key, info);
     });
-    if (!bibleFiles.length) return { saved: 0, total: 0 };
-    var saved = 0;
-    var checked = 0;
-    var maxParallel = 8;
-    async function handle(path){
-      try {
-        var response = await window.fetch(path, { cache: "force-cache" });
-        if (response && response.ok) {
-          try { await response.clone().json(); } catch (_) {}
-          saved++;
-        }
-      } catch (_) {}
-      checked++;
-      try { if (typeof onProgress === "function") onProgress(checked, bibleFiles.length, saved); } catch (_) {}
+    if (!infos.size) return { saved: 0, total: 0 };
+
+    var keys = await savedChapterKeys();
+    var missing = Array.from(infos.values()).filter(function(info){ return !keys.has(info.key); });
+    var checked = infos.size - missing.length;
+    function progress(){
+      try { if (typeof onProgress === "function") onProgress(checked, infos.size, checked); } catch (_) {}
     }
-    for (var i = 0; i < bibleFiles.length; i += maxParallel) {
-      await Promise.all(bibleFiles.slice(i, i + maxParallel).map(handle));
-      if (i % 160 === 0) await new Promise(function(resolve){ setTimeout(resolve, 5); });
+    progress();
+
+    async function saveMissing(info, attempt){
+      try {
+        // A failed write may have populated the current tab's memory map.
+        // Bypass it, and on retry bypass stale HTTP cache entries as well.
+        var url = new URL(info.path, location.href);
+        if (attempt) url.searchParams.set("rdm_offline_retry", String(attempt));
+        var controller = new AbortController();
+        var timeout = setTimeout(function(){ controller.abort(); }, 25000);
+        var data;
+        try {
+          var response = await originalFetch(url.href, { cache: "reload", signal: controller.signal });
+          if (!response || !response.ok) return;
+          data = await response.json();
+        } finally { clearTimeout(timeout); }
+        if (!data || !Array.isArray(data.verses) || !data.verses.length ||
+            data.book !== info.book || Number(data.chapter) !== Number(info.chapter)) return;
+        await putChapter(info, data);
+      } catch (_) {}
+    }
+    // The first pass retains the original concurrency. Retry only the missing
+    // chapters at lower concurrency, preserving every completed transaction.
+    for (var attempt = 0; attempt < 3 && missing.length; attempt++) {
+      var parallel = attempt ? 2 : 8;
+      for (var i = 0; i < missing.length; i += parallel) {
+        await Promise.all(missing.slice(i, i + parallel).map(function(info){
+          return saveMissing(info, attempt);
+        }));
+        checked = Math.min(infos.size, checked + Math.min(parallel, missing.length - i));
+        progress();
+        if (i % 160 === 0) await new Promise(function(resolve){ setTimeout(resolve, 5); });
+      }
+      keys = await savedChapterKeys();
+      missing = Array.from(infos.values()).filter(function(info){ return !keys.has(info.key); });
+      checked = infos.size - missing.length;
+      progress();
+      if (missing.length && attempt < 2) await new Promise(function(resolve){ setTimeout(resolve, 500 * (attempt + 1)); });
     }
     try {
       await idbPut(META_STORE, {
-        key: "bible-build",
-        saved: saved,
-        total: bibleFiles.length,
-        ready: saved >= EXPECTED_CHAPTERS,
-        updatedAt: new Date().toISOString(),
-        version: "v138"
+        key: "bible-build", saved: checked, total: infos.size,
+        ready: missing.length === 0 && checked >= EXPECTED_CHAPTERS,
+        updatedAt: new Date().toISOString(), version: "v138"
       });
     } catch (_) {}
-    return { saved: saved, total: bibleFiles.length };
+    if (missing.length) {
+      throw new Error("Still missing Scripture: " + missing.slice(0, 3).map(function(info){
+        return info.book + " " + info.chapter;
+      }).join(", ") + (missing.length > 3 ? " and " + (missing.length - 3) + " more" : "") + ". Saved chapters were kept.");
+    }
+    return { saved: checked, total: infos.size };
   };
 
 
@@ -29927,6 +29964,12 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
             staged.toLocaleString() +
             " study resources. Tap to resume.";
         }
+        try {
+          var status = JSON.parse(localStorage.getItem(STATUS_KEY) || "null");
+          if (noteEl && status && /^Still missing Scripture:/.test(status.note || "")) {
+            noteEl.textContent += " " + status.note;
+          }
+        } catch (_) {}
         if (btn && !btn.disabled) btn.textContent = "Resume Offline Setup";
       } catch (_) {}
     }).catch(function(){});
