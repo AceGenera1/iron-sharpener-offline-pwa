@@ -3,6 +3,25 @@
 <html lang="en">
 <head>
 
+<style id="rdm-v76-apple-teaching-status-clearance">
+/* Mirror the proven iPad Journal clearance on installed Apple Teaching apps.
+   Its translucent status bar must not cover the masthead action buttons. */
+@layer rdm-ipad-teaching-status-clearance {
+ html:is(.rdm-apple-tablet,.rdm-apple-phone).rdm-apple-teaching-standalone:not(.obs) body.rdm-mobile-app-shell {
+   --rdm-ipad-status-clearance:max(60px,env(safe-area-inset-top,0px));
+ }
+ html:is(.rdm-apple-tablet,.rdm-apple-phone).rdm-apple-teaching-standalone:not(.obs) body.rdm-mobile-app-shell .hero {
+   padding-top:calc(9px + var(--rdm-ipad-status-clearance))!important;
+   min-height:calc(92px + var(--rdm-ipad-status-clearance))!important;
+ }
+ /* The existing sticky banner must follow the root scroll, not a non-scrolling
+    body overflow container. Keep the existing lock when tools or sheets open. */
+ html:is(.rdm-apple-tablet,.rdm-apple-phone).rdm-apple-teaching-standalone:not(.obs) body.rdm-mobile-app-shell:not(.rdm-mobile-passage-open,.rdm-mobile-notes-open,.rdm-mobile-sheet-open):not(:has(#teacherToolsPanel.open,#studyResourcesPanel.open,#rdmBackupPanelV1.open,#rdmMobilePicker[open],#internalCrossRefsPanel.open,.resource-instance-panel.open,.backgrounds-resource-panel.open,.background-topic-panel.open,#copyScripturePanel.open)),
+ html:is(.rdm-apple-tablet,.rdm-apple-phone).rdm-apple-teaching-standalone:not(.obs) body.rdm-mobile-app-shell:not(.rdm-mobile-passage-open,.rdm-mobile-notes-open,.rdm-mobile-sheet-open):not(:has(#teacherToolsPanel.open,#studyResourcesPanel.open,#rdmBackupPanelV1.open,#rdmMobilePicker[open],#internalCrossRefsPanel.open,.resource-instance-panel.open,.backgrounds-resource-panel.open,.background-topic-panel.open,#copyScripturePanel.open)) > .shell {
+   overflow-x:clip!important;overflow-y:visible!important;
+ }
+}
+</style>
 <style id="rdm-v72-teaching-mark-journal-parity">
 /* Keep the Journal's selection appearance on the Teacher Tools controls.
    Nothing applies to Scripture, painted marks, copy or the audience. */
@@ -162,7 +181,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v145-v212-release-75">
+<meta name="iron-preview-build" content="v146-v212-release-76">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -280,7 +299,7 @@ window.rdmAndroidPreviewReadChapter = async function(path) {
 };
 </script>
 <style id="rdm-android-boot">html.rdm-android-device:not(.obs){background:#102535}html.rdm-android-device:not(.obs) body:not(.rdm-mobile-app-shell) .shell{visibility:hidden}</style>
-<script id="rdm-apple-tablet-detection">if(/iPad/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.classList.add("rdm-apple-tablet");</script>
+<script id="rdm-apple-tablet-detection">if(/iPad/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.classList.add("rdm-apple-tablet");else if(/iPhone|iPod/i.test(navigator.userAgent))document.documentElement.classList.add("rdm-apple-phone");if(document.documentElement.matches(".rdm-apple-tablet,.rdm-apple-phone")&&(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches))document.documentElement.classList.add("rdm-apple-teaching-standalone");</script>
 <style id="rdm-a4-android-notes">
 
 html.rdm-android-device:not(.obs) body.rdm-mobile-app-shell.rdm-mobile-notes-open:not(#rdm-a3-cascade-0):not(#rdm-a3-cascade-1):not(#rdm-a3-cascade-2):not(#rdm-a3-cascade-3):not(#rdm-a3-cascade-4):not(#rdm-a3-cascade-5):not(#rdm-a3-cascade-6):not(#rdm-a3-cascade-7):not(#rdm-a3-cascade-8):not(#rdm-a3-cascade-9):not(#rdm-a3-cascade-10):not(#rdm-a3-cascade-11):not(#rdm-a3-cascade-12):not(#rdm-a3-cascade-13):not(#rdm-a3-cascade-14):not(#rdm-a3-cascade-15) .side {display:flex!important;flex-direction:column!important;overflow:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;align-items:stretch!important;gap:0!important;}
