@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Iron Sharpener | Restore Backup</title>
+<meta name="iron-preview-build" content="v136-v212-release-66">
+<script src="restore-theme-v26.js"></script>
+<style>
+:root{color-scheme:light;--canvas:#D7B991;--paper:#DCC49F;--ink:#1C1A18;--edge:#947651;--field:#CBAE86;--accent:#674832;--button-ink:#F5E5C9;--focus:#503823}
+@media(prefers-color-scheme:dark){:root:not([data-iron-theme]){color-scheme:dark;--canvas:#0B202F;--paper:#183347;--ink:#C99B68;--edge:#8E7358;--field:#102535;--accent:#B98559;--button-ink:#182A37;--focus:#DDB583}}
+:root[data-iron-theme="dark"]{color-scheme:dark;--canvas:#0B202F;--paper:#183347;--ink:#C99B68;--edge:#8E7358;--field:#102535;--accent:#B98559;--button-ink:#182A37;--focus:#DDB583}
+*{box-sizing:border-box}
+body{font:650 1rem/1.55 "Segoe UI",Arial,sans-serif;background:var(--canvas);color:var(--ink);margin:0;padding:1rem}
+main{max-width:42rem;margin:clamp(0rem,4vh,2rem) auto;background:var(--paper);border:1px solid var(--edge);border-radius:14px;padding:clamp(1rem,4vw,1.6rem)}
+h1{font:750 clamp(1.48rem,4vw,1.9rem)/1.2 Georgia,serif}
+button,input{font:inherit;margin:.5rem 0;max-width:100%}
+button,input::file-selector-button{background:var(--accent);color:var(--button-ink);font:inherit;padding:.55rem .9rem;border:1px solid var(--edge);border-radius:8px;cursor:pointer}
+button:disabled{background:var(--field);color:var(--ink);border-style:dashed;cursor:not-allowed}
+input[type=file]{color:var(--ink);opacity:1}
+input::file-selector-button{margin-right:.5rem}
+input::-webkit-file-upload-button{background:var(--accent);color:var(--button-ink);font:inherit;padding:.55rem .9rem;border:1px solid var(--edge);border-radius:8px;margin-right:.5rem;cursor:pointer}
+#status{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8rem;background:var(--field);border:1px solid var(--edge);border-radius:8px}
+a{color:var(--ink);text-underline-offset:.16em}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+</style>
+<main>
+<a href="index.html">Back to Teaching</a>
+<h1>Restore an Iron Sharpener backup</h1>
+<p>Use this on a new device or in an empty browser profile. Restore does not merge with, replace, or clear existing work. Close other Iron Sharpener tabs before you begin.</p>
+<p>Keep your original backup file. Choosing it here only checks the file. Nothing is written until you choose <strong>Restore Backup</strong>.</p>
+<label for="backup"><strong>Choose an Iron Sharpener backup</strong></label><br>
+<p id="backup-help">Select your exported .isbackup file from Downloads or Files. If your device saved it with a .json or another extension, you can select that same file. Its contents and checksum must pass validation before restore is available.</p>
+<input id="backup" type="file" aria-describedby="backup-help"><br>
+<button id="restore" type="button" disabled>Restore Backup</button>
+<p id="status" role="status" aria-live="polite">No file selected. No data changed.</p>
+<p id="apps" hidden><a href="index.html">Open Teaching</a> · <a href="personal-study.html">Open Journal</a></p>
+</main>
+<script src="restore-backup-v212.js?build=65" defer></script>
+</html>

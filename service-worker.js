@@ -13,9 +13,9 @@
      preserving those exact locked-page compatibility values.
 */
 
-const SW_BUILD = "v75-offline-preparation-compatibility-fix";
+const SW_BUILD = "v136-v212-release-66";
 const SW_VERSION = "v72-pc-controls-journal-mechanics";
-const SHELL_TOKEN = "v75-offline-preparation-compatibility-fix";
+const SHELL_TOKEN = "v136-v212-release-66";
 const LAUNCH_CACHE = "iron-sharpener-launch-v72-pc-controls-journal-mechanics-20260704";
 const LAUNCH_CACHE_PREFIX = "iron-sharpener-launch-";
 const RESOURCE_DB = "iron-sharpener-offline-resource-indexeddb-v1";
@@ -26,7 +26,9 @@ const BIBLE_DB_VERSION = 1;
 const BIBLE_STORE = "chapters";
 const CORE_ASSETS = [
   "index.html", "personal-study.html", "manifest.json",
-  "assets/iron-sharpener-logo.png", "assets/disciple-journal-logo.png"
+  "assets/iron-sharpener-logo.png", "assets/disciple-journal-logo.png",
+  "assets/journal-hero-mountains.png", "assets/iron-sharpener-logo-192.png", "assets/iron-sharpener-logo-512.png",
+  "restore-lease-v212.js", "web-scripture-v65.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -69,7 +71,7 @@ self.addEventListener("message", (event) => {
   if (data && data.type === "GET_IRON_SW_VERSION" && event.ports && event.ports[0]) {
     try { event.ports[0].postMessage({ version: SW_VERSION, build: SW_BUILD, launchCache: LAUNCH_CACHE, resourceDb: RESOURCE_DB }); } catch (_) {}
   }
-  if (data && /^WARM_LAUNCH_CACHE_/.test(String(data.type || ""))) seedFreshLaunchCache().catch(() => {});
+  if (data && /^WARM_LAUNCH_CACHE_/.test(String(data.type || ""))) event.waitUntil(ensureLaunchShells().catch(() => {}));
   if (data && /^RESOURCE_DB_UPDATED_/i.test(String(data.type || ""))) {
     const pending = resourceDbPromise;
     resourceDbPromise = null;
@@ -106,7 +108,7 @@ function isBible(request){
 }
 function isLaunchAsset(request){
   const path = canonicalPath(request);
-  return path === "manifest.json" || path === "manifest-maker.json" || path === "manifest-journal.json" ||
+  return path === "web-scripture-v65.js" || path === "restore-lease-v212.js" || path === "assets/journal-hero-mountains.png" || path === "manifest.json" || path === "manifest-maker.json" || path === "manifest-journal.json" ||
     /^assets\/(iron-sharpener-logo|disciple-journal-logo)(?:-\d+)?\.(png|jpg|jpeg|webp|svg)$/i.test(path);
 }
 function validResponse(path, response){
@@ -116,14 +118,45 @@ function validResponse(path, response){
   if (/\.html$/i.test(path) && type && !/html/i.test(type)) return false;
   return true;
 }
-function navigationTarget(request){ return canonicalPath(request).endsWith("personal-study.html") ? "personal-study.html" : "index.html"; }
-function freshUrl(path){ const url = new URL(canonicalUrl(path)); url.searchParams.set("rdm_shell", SHELL_TOKEN); return url.href; }
+function navigationTarget(request){ return ["personal-study","personal-study.html"].includes(canonicalPath(request)) ? "personal-study.html" : "index.html"; }
+function freshUrl(path){ const networkPath = path;
+  const url = new URL(networkPath, self.registration.scope); url.searchParams.set("rdm_shell", SHELL_TOKEN); return url.href; }
 async function putLaunch(cache, path, response){
   if (!validResponse(path, response)) return false;
-  await cache.put(canonicalUrl(path), response.clone());
+  if (isShell(path)) {
+    const clean = cleanNavigationResponse(response.clone());
+    clean.headers.set("x-iron-shell-build", SHELL_TOKEN);
+    await cache.put(canonicalUrl(path), clean);
+  } else await cache.put(canonicalUrl(path), response.clone());
   return true;
 }
-async function seedFreshLaunchCache(){
+function cleanNavigationResponse(response){
+  // A fetch-followed or previously cached redirect carries a response URL list.
+  // Return a fresh response so a manual-redirect navigation can consume the page.
+  const headers = new Headers(response.headers);
+  for (const name of ["content-encoding", "content-length", "location"]) headers.delete(name);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+function isShell(path){ return path === "index.html" || path === "personal-study.html"; }
+async function verifiedShell(path, response, requireCurrent = true){
+  if (!validResponse(path, response)) return false;
+  const kind = path === "index.html" ? "teaching" : "journal";
+  const html = await response.clone().text();
+  return html.includes('<meta name="iron-preview-shell" content="' + kind + '">') &&
+    (!requireCurrent || html.includes('<meta name="iron-preview-build" content="' + SHELL_TOKEN + '">'));
+}
+let seeding = null;
+function seedFreshLaunchCache(){
+  if (!seeding) seeding = seedLaunchFiles().finally(() => { seeding = null; });
+  return seeding;
+}
+async function ensureLaunchShells(){
+  const cache = await caches.open(LAUNCH_CACHE);
+  const entries = await Promise.all(["index.html", "personal-study.html"].map(path => cache.match(canonicalUrl(path))));
+  if (entries.every(response => response?.headers.get("x-iron-shell-build") === SHELL_TOKEN && !response.redirected)) return;
+  await seedFreshLaunchCache();
+}
+async function seedLaunchFiles(){
   const stagingName = LAUNCH_CACHE + "-staging";
   try { await caches.delete(stagingName); } catch (_) {}
   const staging = await caches.open(stagingName);
@@ -131,9 +164,12 @@ async function seedFreshLaunchCache(){
     try {
       const response = await fetch(new Request(freshUrl(path), { cache: "no-store" }));
       if (!validResponse(path, response)) throw new Error("Invalid launch asset: " + path);
+      if (isShell(path) && !(await verifiedShell(path, response))) {
+        throw new Error("App response is not ready: " + path);
+      }
       await putLaunch(staging, path, response);
     } catch (error) {
-      if (path === "index.html" || path === "personal-study.html") { try { await caches.delete(stagingName); } catch (_) {} throw error; }
+      if (path === "index.html" || path === "personal-study.html" || path === "web-scripture-v65.js") { try { await caches.delete(stagingName); } catch (_) {} throw error; }
     }
   }
   const maker = await staging.match(canonicalUrl("index.html"), { ignoreSearch: true });
@@ -150,15 +186,31 @@ async function navigationImmediate(request, event){
   const target = navigationTarget(request);
   const cache = await caches.open(LAUNCH_CACHE);
   const cached = await cache.match(canonicalUrl(target), { ignoreSearch: true });
-  if (cached) return cached;
+  // An online launch should not be trapped behind an old cached page. Use a
+  // bounded request and fall back immediately when the device is offline.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3500);
   try {
-    const preload = event && event.preloadResponse ? await event.preloadResponse : null;
-    if (validResponse(target, preload)) { try { event.waitUntil(putLaunch(cache, target, preload)); } catch (_) {} return preload; }
-  } catch (_) {}
-  try {
-    const response = await fetch(new Request(freshUrl(target), { cache: "no-store" }));
-    if (validResponse(target, response)) { try { event && event.waitUntil && event.waitUntil(putLaunch(cache, target, response)); } catch (_) {} return response; }
-  } catch (_) {}
+    const response = await fetch(new Request(freshUrl(target), { cache: "no-store", signal:controller.signal }));
+    if (await verifiedShell(target, response)) {
+      try { event.waitUntil(putLaunch(cache, target, response.clone())); } catch (_) {}
+      return cleanNavigationResponse(response);
+    }
+    // A valid newer page can open immediately online while its worker catches
+    // up. Never store it under this worker's older offline build token.
+    if (validResponse(target,response) && await verifiedShell(target,response,false)) {
+      const html=await response.clone().text();
+      const offered=Number(html.match(/<meta name="iron-preview-build" content="v\d+-v212-release-(\d+)">/)?.[1]);
+      const current=Number(SHELL_TOKEN.match(/release-(\d+)$/)?.[1]);
+      if (offered>current) {
+        event.waitUntil(self.registration.update().catch(()=>{}));
+        return cleanNavigationResponse(response);
+      }
+    }
+    // Do not place a different build or a login page in the offline cache.
+    if (!cached && (response.status === 401 || response.status === 403 || response.ok)) return fetch(request);
+  } catch (_) {} finally { clearTimeout(timer); }
+  try { if (cached && await verifiedShell(target, cached, false)) return cleanNavigationResponse(cached); } catch (_) {}
   return new Response(target === "personal-study.html" ? "Iron Sharpener Journal is unavailable offline until opened once online." : "Iron Sharpener is unavailable offline until opened once online.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
 }
 
@@ -279,11 +331,13 @@ self.addEventListener("fetch", (event) => {
   if (!sameOriginGet(request)) return;
   // RESTORATION ROUTE EXCEPTION V1
   // Exact-path network-only bypass; never substitute a Teaching shell.
-  if (canonicalPath(request) === "restore-test.html" && isNavigation(request)) {
+  const path = canonicalPath(request);
+  if (["restore-test","restore-test.html","restore-backup-v212","restore-backup-v212.html"].includes(path) && isNavigation(request)) {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request, { cache: "no-store" });
-        if (validResponse("restore-test.html", response)) return response;
+        const cleanPath = path.replace(/\.html$/, "");
+        const response = await fetch(new URL(cleanPath, self.registration.scope), { cache: "no-store" });
+        if (validResponse(cleanPath + ".html", response)) return cleanNavigationResponse(response);
       } catch (_) {}
       return new Response(
         "Iron Sharpener Restoration Mode requires an online connection.",
@@ -295,7 +349,16 @@ self.addEventListener("fetch", (event) => {
     })());
     return;
   }
-  if (isNavigation(request)) { event.respondWith(navigationImmediate(request, event)); return; }
+  // Restore must use the current validator, never a stale bundled resource.
+  if (["restore-backup-v212.js","restore-theme-v26.js"].includes(path)) {
+    event.respondWith(fetch(new Request(request, { cache: "no-store" })));
+    return;
+  }
+  if (isNavigation(request)) {
+    if (["","index.html","personal-study","personal-study.html"].includes(path))
+      event.respondWith(navigationImmediate(request, event));
+    return; // Leave the host's sign-in/navigation routes out of the offline app.
+  }
   if (isBible(request)) { event.respondWith(bibleRequest(request)); return; }
   if (isLaunchAsset(request)) { event.respondWith(launchAssetRequest(request)); return; }
   event.respondWith(resourceRequest(request));
