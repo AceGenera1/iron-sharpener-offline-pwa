@@ -71,7 +71,7 @@ html.rdm-android-device[data-rdm-journal-boot] body{visibility:hidden!important;
   }, {once:true});
 })();
 </script>
-<meta name="iron-preview-build" content="v138-v212-release-68">
+<meta name="iron-preview-build" content="v139-v212-release-69">
 <script src="web-scripture-v65.js"></script>
 <script>
 /* If an interrupted update cannot load the new asset, the previous offline
@@ -21928,47 +21928,47 @@ html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell .journalGuideHeadActi
 </style>
 <style id="rdm-android-journal-history-reader-theme">
 /* Match the already-approved Journal palette, only in Android's saved-entry views. */
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel,
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel :is(.readerHead,.readerBody,.readerFoot,.readerPaper,.readerSection) {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel,
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel :is(.readerHead,.readerBody,.readerFoot,.readerPaper,.readerSection) {
   background: var(--mobile-paper) !important;
   color: var(--fit-reading) !important;
   -webkit-text-fill-color: var(--fit-reading) !important;
   border-color: var(--mobile-edge) !important;
   box-shadow: none !important;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel {
   border-width: 0 !important;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel.open {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel.open {
   inset: 0 0 var(--rdm-reader-nav-height, var(--dj-mobile-nav-height, 82px)) 0 !important;
   height: auto !important;
   max-height: none !important;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel .readerPaper {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel .readerPaper {
   background: var(--mobile-card) !important;
   overflow-wrap: anywhere;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel .readerSection {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel .readerSection {
   background: var(--mobile-inset) !important;
   margin: 0 !important;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel .readerSection + .readerSection {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel .readerSection + .readerSection {
   margin-top: 12px !important;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel :is(h2,h3,.readerSub,.readerCount,.readerMeta,.readerTags,.readerQuestion,.readerAnswer,.readerEmptyAnswer) {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel :is(h2,h3,.readerSub,.readerCount,.readerMeta,.readerTags,.readerQuestion,.readerAnswer,.readerEmptyAnswer) {
   color: var(--fit-reading) !important;
   -webkit-text-fill-color: var(--fit-reading) !important;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel :is(h2,h3) {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel :is(h2,h3) {
   color: var(--fit-heading) !important;
   -webkit-text-fill-color: var(--fit-heading) !important;
   overflow-wrap: anywhere;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel .readerBody {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel .readerBody {
   overscroll-behavior: contain;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel button,
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #entryList .entryActions > button.editEntryBtn {
+html:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel button,
+html:not(.obs) body.rdm-dj-mobile-shell #entryList .entryActions > button.editEntryBtn {
   background: var(--rdm-picker-field) !important;
   border: 1px solid var(--rdm-picker-edge) !important;
   color: var(--rdm-picker-ink) !important;
@@ -21976,7 +21976,7 @@ html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #entryList .entryActi
   box-shadow: none !important;
   filter: none !important;
 }
-html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #entryList .entryActions > button.readEntryBtn {
+html:not(.obs) body.rdm-dj-mobile-shell #entryList .entryActions > button.readEntryBtn {
   background: var(--fit-chip) !important;
   border: 1px solid var(--rdm-picker-edge) !important;
   color: var(--fit-chip-ink) !important;
@@ -21987,7 +21987,7 @@ html.rdm-android-device:not(.obs) body.rdm-dj-mobile-shell #entryList .entryActi
 </style>
 <script id="rdm-android-journal-history-scroll">
 /* End the opaque reader exactly at the nav bar, not at its estimated height. */
-if (document.documentElement.classList.contains("rdm-android-device")) {
+{
   function watchJournalHistoryNavHeight() {
     var nav = document.getElementById("rdmDjMobileNav");
     if (!nav) return;
@@ -22005,7 +22005,6 @@ if (document.documentElement.classList.contains("rdm-android-device")) {
 /* Enter History from its top, including when coming from a scrolled passage or editor. */
 document.addEventListener("click", function(event) {
   if (!event.target.closest("#rdmDjMobileNav [data-dj-action=history]") ||
-      !document.documentElement.classList.contains("rdm-android-device") ||
       !document.body.classList.contains("rdm-dj-mobile-shell")) return;
   window.scrollTo({top: 0, left: 0, behavior: "instant"});
 });
@@ -22910,4 +22909,57 @@ html:not(.obs) body:not(#rdm68swatch0):not(#rdm68swatch1):not(#rdm68swatch2):not
 html:not(.obs) body:not(#rdm68swatch0):not(#rdm68swatch1):not(#rdm68swatch2):not(#rdm68swatch3):not(#rdm68swatch4):not(#rdm68swatch5):not(#rdm68swatch6):not(#rdm68swatch7):not(#rdm68swatch8):not(#rdm68swatch9):not(#rdm68swatch10):not(#rdm68swatch11):not(#rdm68swatch12):not(#rdm68swatch13):not(#rdm68swatch14):not(#rdm68swatch15):not(#rdm68swatch16):not(#rdm68swatch17):not(#rdm68swatch18):not(#rdm68swatch19):not(#rdm68swatch20):not(#rdm68swatch21):not(#rdm68swatch22):not(#rdm68swatch23):not(#rdm68swatch24):not(#rdm68swatch25):not(#rdm68swatch26):not(#rdm68swatch27):not(#rdm68swatch28):not(#rdm68swatch29):not(#rdm68swatch30):not(#rdm68swatch31):not(#rdm68swatch32):not(#rdm68swatch33):not(#rdm68swatch34):not(#rdm68swatch35):not(#rdm68swatch36):not(#rdm68swatch37):not(#rdm68swatch38):not(#rdm68swatch39):not(#rdm68swatch40):not(#rdm68swatch41) #markToolsPanel [data-mark="highlight-purple"] .rdmMobilePickedMark,html:not(.obs) body:not(#rdm68swatch0):not(#rdm68swatch1):not(#rdm68swatch2):not(#rdm68swatch3):not(#rdm68swatch4):not(#rdm68swatch5):not(#rdm68swatch6):not(#rdm68swatch7):not(#rdm68swatch8):not(#rdm68swatch9):not(#rdm68swatch10):not(#rdm68swatch11):not(#rdm68swatch12):not(#rdm68swatch13):not(#rdm68swatch14):not(#rdm68swatch15):not(#rdm68swatch16):not(#rdm68swatch17):not(#rdm68swatch18):not(#rdm68swatch19):not(#rdm68swatch20):not(#rdm68swatch21):not(#rdm68swatch22):not(#rdm68swatch23):not(#rdm68swatch24):not(#rdm68swatch25):not(#rdm68swatch26):not(#rdm68swatch27):not(#rdm68swatch28):not(#rdm68swatch29):not(#rdm68swatch30):not(#rdm68swatch31):not(#rdm68swatch32):not(#rdm68swatch33):not(#rdm68swatch34):not(#rdm68swatch35):not(#rdm68swatch36):not(#rdm68swatch37):not(#rdm68swatch38):not(#rdm68swatch39):not(#rdm68swatch40):not(#rdm68swatch41) #markToolsPanel .rdm-current-mark-color[data-mark-display-color="purple"]:not([hidden]){background:#9A65D8!important;border-color:#9A65D8!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:900!important;}
 html:not(.obs) body:not(#rdm68swatch0):not(#rdm68swatch1):not(#rdm68swatch2):not(#rdm68swatch3):not(#rdm68swatch4):not(#rdm68swatch5):not(#rdm68swatch6):not(#rdm68swatch7):not(#rdm68swatch8):not(#rdm68swatch9):not(#rdm68swatch10):not(#rdm68swatch11):not(#rdm68swatch12):not(#rdm68swatch13):not(#rdm68swatch14):not(#rdm68swatch15):not(#rdm68swatch16):not(#rdm68swatch17):not(#rdm68swatch18):not(#rdm68swatch19):not(#rdm68swatch20):not(#rdm68swatch21):not(#rdm68swatch22):not(#rdm68swatch23):not(#rdm68swatch24):not(#rdm68swatch25):not(#rdm68swatch26):not(#rdm68swatch27):not(#rdm68swatch28):not(#rdm68swatch29):not(#rdm68swatch30):not(#rdm68swatch31):not(#rdm68swatch32):not(#rdm68swatch33):not(#rdm68swatch34):not(#rdm68swatch35):not(#rdm68swatch36):not(#rdm68swatch37):not(#rdm68swatch38):not(#rdm68swatch39):not(#rdm68swatch40):not(#rdm68swatch41) #markToolsPanel .markSwatch.amber{background:#E8842D!important;}
 html:not(.obs) body:not(#rdm68swatch0):not(#rdm68swatch1):not(#rdm68swatch2):not(#rdm68swatch3):not(#rdm68swatch4):not(#rdm68swatch5):not(#rdm68swatch6):not(#rdm68swatch7):not(#rdm68swatch8):not(#rdm68swatch9):not(#rdm68swatch10):not(#rdm68swatch11):not(#rdm68swatch12):not(#rdm68swatch13):not(#rdm68swatch14):not(#rdm68swatch15):not(#rdm68swatch16):not(#rdm68swatch17):not(#rdm68swatch18):not(#rdm68swatch19):not(#rdm68swatch20):not(#rdm68swatch21):not(#rdm68swatch22):not(#rdm68swatch23):not(#rdm68swatch24):not(#rdm68swatch25):not(#rdm68swatch26):not(#rdm68swatch27):not(#rdm68swatch28):not(#rdm68swatch29):not(#rdm68swatch30):not(#rdm68swatch31):not(#rdm68swatch32):not(#rdm68swatch33):not(#rdm68swatch34):not(#rdm68swatch35):not(#rdm68swatch36):not(#rdm68swatch37):not(#rdm68swatch38):not(#rdm68swatch39):not(#rdm68swatch40):not(#rdm68swatch41) #markToolsPanel [data-mark="highlight-amber"] .rdmMobilePickedMark,html:not(.obs) body:not(#rdm68swatch0):not(#rdm68swatch1):not(#rdm68swatch2):not(#rdm68swatch3):not(#rdm68swatch4):not(#rdm68swatch5):not(#rdm68swatch6):not(#rdm68swatch7):not(#rdm68swatch8):not(#rdm68swatch9):not(#rdm68swatch10):not(#rdm68swatch11):not(#rdm68swatch12):not(#rdm68swatch13):not(#rdm68swatch14):not(#rdm68swatch15):not(#rdm68swatch16):not(#rdm68swatch17):not(#rdm68swatch18):not(#rdm68swatch19):not(#rdm68swatch20):not(#rdm68swatch21):not(#rdm68swatch22):not(#rdm68swatch23):not(#rdm68swatch24):not(#rdm68swatch25):not(#rdm68swatch26):not(#rdm68swatch27):not(#rdm68swatch28):not(#rdm68swatch29):not(#rdm68swatch30):not(#rdm68swatch31):not(#rdm68swatch32):not(#rdm68swatch33):not(#rdm68swatch34):not(#rdm68swatch35):not(#rdm68swatch36):not(#rdm68swatch37):not(#rdm68swatch38):not(#rdm68swatch39):not(#rdm68swatch40):not(#rdm68swatch41) #markToolsPanel .rdm-current-mark-color[data-mark-display-color="amber"]:not([hidden]){background:#E8842D!important;border-color:#E8842D!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:900!important;}
+</style>
+
+
+<style id="rdm-v69-mobile-journal-polish">
+/* Existing mobile shell only; use the approved matte semantic palette. */
+html:not(.obs) body.rdm-dj-mobile-shell.dark {
+ --fit-reading:#C99B68!important; --fit-heading:#C99B68!important;
+ --fit-return-ink:#C99B68!important; --mobile-ink:#C99B68!important; --mobile-muted:#C99B68!important;
+ --rdm-picker-ink:#C99B68!important; --mobile-action:#B98559!important; --mobile-action-ink:#0C2232!important;
+}
+/* Unmarked and marked verses share exactly the same reading typography. Mark colors/backgrounds remain untouched. */
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #passage .verse {
+ font-family:Georgia,"Times New Roman",serif!important;font-weight:600!important;
+ font-style:normal!important;letter-spacing:normal!important;text-transform:none!important;
+}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #passage .verse .vnum {
+ font-family:Georgia,"Times New Roman",serif!important;font-weight:800!important;
+}
+/* Native Apple and Android date fields have different anonymous editing boxes. */
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #entryDate {
+ box-sizing:border-box!important;display:block!important;width:100%!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ padding:0 10px!important;line-height:42px!important;text-align:center!important;
+}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #entryDate::-webkit-date-and-time-value {
+ height:42px!important;min-height:0!important;line-height:42px!important;padding:0!important;margin:0!important;text-align:center!important;
+}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #entryDate::-webkit-datetime-edit {
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:0!important;height:42px!important;padding:0!important;margin:0!important;line-height:normal!important;
+}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #entryDate::-webkit-datetime-edit-fields-wrapper {padding:0!important;margin:0!important;line-height:normal!important}
+/* Both mobile readers retain the same opaque, themed panel and full-height scrolling body. */
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #journalReaderPanel.open {
+ inset:0 0 var(--rdm-reader-nav-height,var(--dj-mobile-nav-height,82px)) 0!important;
+ height:auto!important;max-height:none!important;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;
+ border:0!important;border-radius:0!important;overflow:hidden!important;
+}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #journalReaderPanel :is(.readerHead,.readerBody,.readerFoot) {
+ background:var(--mobile-paper)!important;border-color:var(--mobile-edge)!important;box-shadow:none!important;
+}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #journalReaderPanel .readerBody {overflow:auto!important;overscroll-behavior:contain;min-height:0!important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #journalReaderPanel .readerPaper {background:var(--mobile-card)!important;border-color:var(--mobile-edge)!important;box-shadow:none!important;overflow-wrap:anywhere;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #journalReaderPanel .readerSection {background:var(--mobile-inset)!important;border-color:var(--mobile-edge)!important;box-shadow:none!important;}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #journalReaderPanel :is(h1,h2,h3,p,.readerMeta,.readerCount,.readerTags,.readerQuestion,.readerAnswer,.readerEmptyAnswer,.freewriteContentOnly p) {
+ color:var(--fit-heading)!important;-webkit-text-fill-color:var(--fit-heading)!important;opacity:1!important;text-shadow:none!important;
+ font-weight:800!important;
+}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #journalReaderPanel button {
+ background:var(--fit-return)!important;color:var(--fit-return-ink)!important;-webkit-text-fill-color:var(--fit-return-ink)!important;
+ border-color:var(--mobile-edge)!important;box-shadow:none!important;text-shadow:none!important;
+}
+html:not(.obs) body.rdm-dj-mobile-shell:not(#rdm69journal0):not(#rdm69journal1):not(#rdm69journal2):not(#rdm69journal3):not(#rdm69journal4):not(#rdm69journal5):not(#rdm69journal6):not(#rdm69journal7):not(#rdm69journal8):not(#rdm69journal9):not(#rdm69journal10):not(#rdm69journal11):not(#rdm69journal12):not(#rdm69journal13):not(#rdm69journal14):not(#rdm69journal15):not(#rdm69journal16):not(#rdm69journal17):not(#rdm69journal18):not(#rdm69journal19):not(#rdm69journal20):not(#rdm69journal21):not(#rdm69journal22):not(#rdm69journal23):not(#rdm69journal24):not(#rdm69journal25):not(#rdm69journal26):not(#rdm69journal27):not(#rdm69journal28):not(#rdm69journal29):not(#rdm69journal30):not(#rdm69journal31) #entryList .entryActions .readEntryBtn {background:var(--fit-chip)!important;color:var(--fit-chip-ink)!important;-webkit-text-fill-color:var(--fit-chip-ink)!important;}
 </style>
