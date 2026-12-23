@@ -14,6 +14,12 @@
    padding-top:calc(9px + var(--rdm-ipad-status-clearance))!important;
    min-height:calc(92px + var(--rdm-ipad-status-clearance))!important;
  }
+ /* iPhone: Backup/Offline are flex items with legacy near-maximum z-indexes.
+    Keep all three utility controls in one ordinary scroll layer under the
+    sticky masthead. Modal panels are outside this row and remain untouched. */
+ html.rdm-apple-phone.rdm-apple-teaching-standalone:not(.obs) body.rdm-mobile-app-shell #rdm-mobile-utility-row {
+   position:relative!important;z-index:0!important;isolation:isolate!important;
+ }
  /* The existing sticky banner must follow the root scroll, not a non-scrolling
     body overflow container. Keep the existing lock when tools or sheets open. */
  html:is(.rdm-apple-tablet,.rdm-apple-phone).rdm-apple-teaching-standalone:not(.obs) body.rdm-mobile-app-shell:not(.rdm-mobile-passage-open,.rdm-mobile-notes-open,.rdm-mobile-sheet-open):not(:has(#teacherToolsPanel.open,#studyResourcesPanel.open,#rdmBackupPanelV1.open,#rdmMobilePicker[open],#internalCrossRefsPanel.open,.resource-instance-panel.open,.backgrounds-resource-panel.open,.background-topic-panel.open,#copyScripturePanel.open)),
@@ -181,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v146-v212-release-76">
+<meta name="iron-preview-build" content="v147-v212-release-77">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
