@@ -2,6 +2,29 @@
 <html lang="en">
 <head>
 
+<style id="rdm-v75-ipad-journal-status-clearance">
+/* Installed iPad web apps use a translucent system status bar. Reserve a
+   protective top band for the sticky Journal banner and fixed Reader header;
+   only their padding changes, not the scrolling body, panel, or other devices. */
+@layer rdm-ipad-journal-status-clearance {
+ html.rdm-apple-tablet.rdm-ipad-journal-standalone:not(.obs) body.rdm-dj-mobile-shell {
+   --rdm-ipad-status-clearance:max(60px,env(safe-area-inset-top,0px));
+ }
+ /* Let the existing sticky banner follow the root scroller, instead of
+    becoming trapped in a non-scrolling body overflow container. Preserve
+    all existing scroll locks while any mobile overlay is open. */
+ html.rdm-apple-tablet.rdm-ipad-journal-standalone:not(.obs,.rdm-dj-v88-panel-open,.rdm-dj-panel-scroll-locked) body.rdm-dj-mobile-shell:not(.rdm-dj-v88-panel-open,.rdm-dj-mobile-panel-locked,.rdm-v59-chooser-active) {
+   overflow-x:clip!important;overflow-y:visible!important;
+ }
+ html.rdm-apple-tablet.rdm-ipad-journal-standalone:not(.obs) body.rdm-dj-mobile-shell .hero {
+   padding-top:calc(8px + var(--rdm-ipad-status-clearance))!important;
+   min-height:calc(86px + var(--rdm-ipad-status-clearance))!important;
+ }
+ html.rdm-apple-tablet.rdm-ipad-journal-standalone:not(.obs) body.rdm-dj-mobile-shell #journalReaderPanel.open .readerHead {
+   padding-top:calc(12px + var(--rdm-ipad-status-clearance))!important;
+ }
+}
+</style>
 <style id="rdm-v74-journal-desktop-mark-fill">
 /* Match the approved mobile Journal selected mark card without touching mobile,
    surrounding panels, the painted marks, or journal content. */
@@ -45,7 +68,7 @@
 html body #passage .verse .rdm-web-jesus,html body #rdmLiveSingleScreenRoot:not(.dark) .verse .rdm-web-jesus{color:#763619!important;-webkit-text-fill-color:#763619!important;font-family:inherit!important;font-weight:inherit!important;font-size:inherit!important}
 html body.dark #passage .verse .rdm-web-jesus,html body #rdmLiveSingleScreenRoot.dark .verse .rdm-web-jesus{color:#A2B29B!important;-webkit-text-fill-color:#A2B29B!important;font-family:inherit!important;font-weight:inherit!important;font-size:inherit!important}
 html body .verse .rdm-web-note{display:inline-block!important;font:800 .75em/1 Georgia,serif!important;vertical-align:super!important;min-width:1.15em;min-height:1.3em;box-sizing:content-box;padding:0 .12em!important;margin:0 .09em!important;color:#793544!important;-webkit-text-fill-color:#793544!important;background:transparent!important;box-shadow:none!important;border:0!important;cursor:pointer;user-select:none;-webkit-user-select:none;text-align:center;text-indent:0;position:relative}
-html body.dark .verse .rdm-web-note,html body #rdmLiveSingleScreenRoot.dark .verse .rdm-web-note{color:#D4A2B3!important;-webkit-text-fill-color:#D4A2B3!important}
+html body.dark .verse .rdm-web-note,html body #rdmLiveSingleScreenRoot.dark .verse .rdm-web-note{color:#A2B29B!important;-webkit-text-fill-color:#A2B29B!important}
 html body .verse .rdm-web-note:before{content:"†"!important}
 html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!important;outline-offset:2px;border-radius:4px}
 #rdmWebFootnoteOverlay{position:fixed!important;inset:0!important;z-index:2147483647!important;display:grid!important;place-items:center!important;padding:18px!important;background:rgba(28,26,24,.35)!important;--f-paper:#D2B68E;--f-ink:#1C1A18;--f-edge:#947651;--f-button:#634633;--f-button-ink:#E8D5B4;isolation:isolate}
@@ -109,7 +132,7 @@ html.rdm-android-device[data-rdm-journal-boot] body{visibility:hidden!important;
   }, {once:true});
 })();
 </script>
-<meta name="iron-preview-build" content="v144-v212-release-74">
+<meta name="iron-preview-build" content="v145-v212-release-75">
 <script src="web-scripture-v65.js"></script>
 <script>
 /* If an interrupted update cannot load the new asset, the previous offline
@@ -146,7 +169,7 @@ window.rdmWebClearLegacy=window.rdmWebClearLegacy||(()=>{});
 })();
 </script>
 <script id="rdm-android-device">if(/Android/i.test(navigator.userAgent)||(navigator.userAgentData&&navigator.userAgentData.platform==="Android"))document.documentElement.classList.add("rdm-android-device");if(document.documentElement.classList.contains("rdm-android-device")&&Math.min(screen.width||innerWidth,screen.height||innerHeight)>=600)document.documentElement.classList.add("rdm-android-large-screen");</script>
-<script id="rdm-apple-tablet-detection">if(/iPad/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.classList.add("rdm-apple-tablet");else if(/iPhone/i.test(navigator.userAgent))document.documentElement.classList.add("rdm-apple-phone");</script>
+<script id="rdm-apple-tablet-detection">if(/iPad/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.documentElement.classList.add("rdm-apple-tablet");else if(/iPhone/i.test(navigator.userAgent))document.documentElement.classList.add("rdm-apple-phone");if(document.documentElement.classList.contains("rdm-apple-tablet")&&(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches))document.documentElement.classList.add("rdm-ipad-journal-standalone");</script>
 <script id="rdm-direct-mobile-scripture">(() => {
 const resource=':is(.resource-instance-panel,#resourceFloatPanel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel,.obs-resource-panel)';
 const refs=':is(button[data-ref],a[data-ref],.internal-xref-link,.cross-ref-link,.resource-reference-btn,.nave-ref-btn)';
