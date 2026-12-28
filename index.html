@@ -187,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v148-v212-release-78">
+<meta name="iron-preview-build" content="v149-v212-release-79">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -31365,8 +31365,15 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
   function setRecordField(recordOrKey,id,value,sourceTime){
     var record=typeof recordOrKey==="string"?records[recordOrKey]:recordOrKey;
     if(!record || NOTE_IDS.indexOf(id)<0)return null;
+    // On desktop, a no-op input/change callback is not a content edit.
+    // Do not overwrite the original saved timestamp or touch the note store.
+    var prior=record.fields[id], nextValue=text(value);
+    if(document.documentElement.classList.contains("rdm-desktop-device") &&
+       !document.documentElement.classList.contains("obs") &&
+       !document.body.classList.contains("rdm-mobile-app-shell") &&
+       prior && prior.value===nextValue && prior.deleted===!hasText(nextValue))return record;
     var stamp=Number(sourceTime||now());
-    record.fields[id]={value:text(value),updatedAt:stamp,deleted:!hasText(value)};
+    record.fields[id]={value:nextValue,updatedAt:stamp,deleted:!hasText(value)};
     record.updatedAt=Math.max(Number(record.updatedAt||0),stamp);
     record.build=BUILD;
     return persistRecord(record);
@@ -31707,6 +31714,14 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
   }
 
   function presentationText(id){
+    // PC dual-window Show controls present only the current passage's editor.
+    // Overlapping saved material remains available in Present Saved Notes.
+    var desktopDual=document.documentElement.classList.contains("rdm-desktop-device") &&
+      !document.documentElement.classList.contains("obs") &&
+      document.body.classList.contains("rdm-live-teacher-active") &&
+      !document.body.classList.contains("rdm-live-single-screen") &&
+      !document.body.classList.contains("rdm-mobile-app-shell");
+    if(desktopDual)return text(get(id)&&get(id).value);
     var items=allVisibleValues(id);
     if(!items.length)return "";
     if(items.length===1)return items[0].value;
@@ -31794,7 +31809,9 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
             if(!r||!f)return;
             var next={key:r.key,label:referenceLabel(r),value:f.value,deleted:f.deleted,
               stamp:Number(f.updatedAt||r.updatedAt||0),archive:r.archived,
-              date:Number(r.archivedAt||f.updatedAt||r.updatedAt||0)};
+              // The date in the desktop chooser belongs to this field (or
+              // its explicit archive), never another field's last edit.
+              date:Number(r.archivedAt||f.updatedAt||0)};
             var prev=byKey[next.key];
             if(!prev||next.stamp>prev.stamp||next.stamp===prev.stamp&&(next.deleted||!prev.deleted))byKey[next.key]=next;
           });
@@ -32126,6 +32143,10 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
 
   function currentTheme(){ return document.body && document.body.classList.contains("dark") ? "dark" : "cream"; }
 
+  function desktopDualCurrentOnly(){
+    return liveMode==="dual" && document.documentElement.classList.contains("rdm-desktop-device") &&
+      !document.documentElement.classList.contains("obs") && !document.body.classList.contains("rdm-mobile-app-shell");
+  }
   function visibleFieldValues(id){
     var values = [];
     var field = get(id);
@@ -32134,6 +32155,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       var label = trim(labelNode && labelNode.textContent).replace(/^Current passage:\s*/i, "") || currentControlState().exactReference;
       values.push({ label: label, value: field.value });
     }
+    if(desktopDualCurrentOnly())return values;
     var wrap = get("rdmV182Related-" + id);
     if (wrap) {
       Array.prototype.forEach.call(wrap.querySelectorAll(".rdm-v182-related-card"),function(card){
@@ -32185,10 +32207,11 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
   }
   function teachingCrossRefsHtml(selected=currentAudienceView.selectedNote||null){
     var current=get("crossRefs");
-    var values=selected?[selected]:liveMode==="single"?(current&&hasText(current.value)?[{label:currentControlState().exactReference,value:current.value}]:[]):visibleFieldValues("crossRefs");
+    var currentOnly=liveMode==="single"||desktopDualCurrentOnly();
+    var values=selected?[selected]:currentOnly?(current&&hasText(current.value)?[{label:currentControlState().exactReference,value:current.value}]:[]):visibleFieldValues("crossRefs");
     var refs=[],seen=Object.create(null);
     var holder=get("crossRefLinks");
-    if((selected||liveMode==="single")&&typeof parseScriptureReferences==="function"){
+    if((selected||currentOnly)&&typeof parseScriptureReferences==="function"){
       values.forEach(function(item){
         parseScriptureReferences(item.value.replace(/[–—]/g,"-")).forEach(function(ref){
           var key=String(ref).toLowerCase();
@@ -32196,7 +32219,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
         });
       });
     }
-    if(holder && !selected && liveMode!=="single"){Array.prototype.forEach.call(holder.querySelectorAll(".cross-ref-link"),function(button){
+    if(holder && !selected && !currentOnly){Array.prototype.forEach.call(holder.querySelectorAll(".cross-ref-link"),function(button){
       var label=trim(button.textContent),ref=referenceFromNode(button)||label,key=ref.toLowerCase();
       if(ref&&!seen[key]){seen[key]=true;refs.push({ref:ref,label:label||ref});}
     });}
@@ -32775,7 +32798,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
   function showTeachingNote(){
     if(liveMode==="single"){
       if(!hasText(text(get("teachingNotes")&&get("teachingNotes").value)))return false;
-    }else if(!hasText(presentationTextFor("teachingNotes")))return false;
+    }else if(!hasText(presentationTextFor("teachingNotes")))return desktopDualCurrentOnly()?showScripture():false;
     return setAudienceView({ type: "teaching-note" });
   }
   function singleSavedReferenceButtons(note){
@@ -32833,7 +32856,9 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
           var button=document.createElement("button");
           button.type="button";
           var n=(order[entry.label]||0)+1;order[entry.label]=n;
-          var date=entry.date>0&&Number.isFinite(entry.date)?new Date(entry.date).toLocaleDateString():"";
+          // Desktop presentation chooser is a passage list, not lesson history.
+          // Preserve all stored timestamps and ordering; omit dates from PC labels.
+          var date=!document.documentElement.classList.contains("rdm-desktop-device")&&entry.date>0&&Number.isFinite(entry.date)?new Date(entry.date).toLocaleDateString():"";
           button.textContent="Present "+entry.label+(date?" · "+date:"")+(entry.archive?" · Archived":"")+(labels[entry.label]>1?" ("+n+")":"");
           button.addEventListener("click",function(){
             if(!dialog.open||dialog.rdmSavedRun!==run)return;
@@ -32870,7 +32895,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
   function showApplication(){
     if(liveMode==="single"){
       if(!hasText(text(get("applicationNotes")&&get("applicationNotes").value)))return false;
-    }else if(!hasText(presentationTextFor("applicationNotes")))return false;
+    }else if(!hasText(presentationTextFor("applicationNotes")))return desktopDualCurrentOnly()?showScripture():false;
     return setAudienceView({ type: "application" });
   }
 
@@ -50664,4 +50689,20 @@ body:not(.dark):not(#rdmParchmentNote0):not(#rdmParchmentNote1):not(#rdmParchmen
 body:not(.dark):not(#rdmParchmentNote0):not(#rdmParchmentNote1):not(#rdmParchmentNote2):not(#rdmParchmentNote3):not(#rdmParchmentNote4):not(#rdmParchmentNote5):not(#rdmParchmentNote6):not(#rdmParchmentNote7):not(#rdmParchmentNote8):not(#rdmParchmentNote9):not(#rdmParchmentNote10):not(#rdmParchmentNote11):not(#rdmParchmentNote12):not(#rdmParchmentNote13):not(#rdmParchmentNote14):not(#rdmParchmentNote15):not(#rdmParchmentNote16):not(#rdmParchmentNote17):not(#rdmParchmentNote18):not(#rdmParchmentNote19):not(#rdmParchmentNote20):not(#rdmParchmentNote21):not(#rdmParchmentNote22):not(#rdmParchmentNote23):not(#rdmParchmentNote24):not(#rdmParchmentNote25):not(#rdmParchmentNote26):not(#rdmParchmentNote27):not(#rdmParchmentNote28):not(#rdmParchmentNote29):not(#rdmParchmentNote30):not(#rdmParchmentNote31):not(#rdmParchmentNote32):not(#rdmParchmentNote33):not(#rdmParchmentNote34):not(#rdmParchmentNote35):not(#rdmParchmentNote36):not(#rdmParchmentNote37):not(#rdmParchmentNote38):not(#rdmParchmentNote39):not(#rdmParchmentNote40):not(#rdmParchmentNote41):not(#rdmParchmentNote42):not(#rdmParchmentNote43):not(#rdmParchmentNote44):not(#rdmParchmentNote45):not(#rdmParchmentNote46):not(#rdmParchmentNote47):not(#rdmParchmentNote48):not(#rdmParchmentNote49):not(#rdmParchmentNote50):not(#rdmParchmentNote51):not(#rdmParchmentNote52):not(#rdmParchmentNote53):not(#rdmParchmentNote54):not(#rdmParchmentNote55):not(#rdmParchmentNote56):not(#rdmParchmentNote57):not(#rdmParchmentNote58):not(#rdmParchmentNote59):not(#rdmParchmentNote60):not(#rdmParchmentNote61):not(#rdmParchmentNote62):not(#rdmParchmentNote63):not(#rdmParchmentNote64):not(#rdmParchmentNote65):not(#rdmParchmentNote66):not(#rdmParchmentNote67):not(#rdmParchmentNote68):not(#rdmParchmentNote69):not(#rdmParchmentNote70):not(#rdmParchmentNote71):not(#rdmParchmentNote72):not(#rdmParchmentNote73):not(#rdmParchmentNote74):not(#rdmParchmentNote75):not(#rdmParchmentNote76):not(#rdmParchmentNote77):not(#rdmParchmentNote78):not(#rdmParchmentNote79):not(#rdmParchmentNote80):not(#rdmParchmentNote81):not(#rdmParchmentNote82):not(#rdmParchmentNote83):not(#rdmParchmentNote84):not(#rdmParchmentNote85):not(#rdmParchmentNote86):not(#rdmParchmentNote87):not(#rdmParchmentNote88):not(#rdmParchmentNote89):not(#rdmParchmentNote90):not(#rdmParchmentNote91):not(#rdmParchmentNote92):not(#rdmParchmentNote93):not(#rdmParchmentNote94):not(#rdmParchmentNote95):not(#rdmParchmentNote96):not(#rdmParchmentNote97):not(#rdmParchmentNote98):not(#rdmParchmentNote99) .rdm-v71-card .rdm-v71-xref-group,
 body:not(.dark):not(#rdmParchmentNote0):not(#rdmParchmentNote1):not(#rdmParchmentNote2):not(#rdmParchmentNote3):not(#rdmParchmentNote4):not(#rdmParchmentNote5):not(#rdmParchmentNote6):not(#rdmParchmentNote7):not(#rdmParchmentNote8):not(#rdmParchmentNote9):not(#rdmParchmentNote10):not(#rdmParchmentNote11):not(#rdmParchmentNote12):not(#rdmParchmentNote13):not(#rdmParchmentNote14):not(#rdmParchmentNote15):not(#rdmParchmentNote16):not(#rdmParchmentNote17):not(#rdmParchmentNote18):not(#rdmParchmentNote19):not(#rdmParchmentNote20):not(#rdmParchmentNote21):not(#rdmParchmentNote22):not(#rdmParchmentNote23):not(#rdmParchmentNote24):not(#rdmParchmentNote25):not(#rdmParchmentNote26):not(#rdmParchmentNote27):not(#rdmParchmentNote28):not(#rdmParchmentNote29):not(#rdmParchmentNote30):not(#rdmParchmentNote31):not(#rdmParchmentNote32):not(#rdmParchmentNote33):not(#rdmParchmentNote34):not(#rdmParchmentNote35):not(#rdmParchmentNote36):not(#rdmParchmentNote37):not(#rdmParchmentNote38):not(#rdmParchmentNote39):not(#rdmParchmentNote40):not(#rdmParchmentNote41):not(#rdmParchmentNote42):not(#rdmParchmentNote43):not(#rdmParchmentNote44):not(#rdmParchmentNote45):not(#rdmParchmentNote46):not(#rdmParchmentNote47):not(#rdmParchmentNote48):not(#rdmParchmentNote49):not(#rdmParchmentNote50):not(#rdmParchmentNote51):not(#rdmParchmentNote52):not(#rdmParchmentNote53):not(#rdmParchmentNote54):not(#rdmParchmentNote55):not(#rdmParchmentNote56):not(#rdmParchmentNote57):not(#rdmParchmentNote58):not(#rdmParchmentNote59):not(#rdmParchmentNote60):not(#rdmParchmentNote61):not(#rdmParchmentNote62):not(#rdmParchmentNote63):not(#rdmParchmentNote64):not(#rdmParchmentNote65):not(#rdmParchmentNote66):not(#rdmParchmentNote67):not(#rdmParchmentNote68):not(#rdmParchmentNote69):not(#rdmParchmentNote70):not(#rdmParchmentNote71):not(#rdmParchmentNote72):not(#rdmParchmentNote73):not(#rdmParchmentNote74):not(#rdmParchmentNote75):not(#rdmParchmentNote76):not(#rdmParchmentNote77):not(#rdmParchmentNote78):not(#rdmParchmentNote79):not(#rdmParchmentNote80):not(#rdmParchmentNote81):not(#rdmParchmentNote82):not(#rdmParchmentNote83):not(#rdmParchmentNote84):not(#rdmParchmentNote85):not(#rdmParchmentNote86):not(#rdmParchmentNote87):not(#rdmParchmentNote88):not(#rdmParchmentNote89):not(#rdmParchmentNote90):not(#rdmParchmentNote91):not(#rdmParchmentNote92):not(#rdmParchmentNote93):not(#rdmParchmentNote94):not(#rdmParchmentNote95):not(#rdmParchmentNote96):not(#rdmParchmentNote97):not(#rdmParchmentNote98):not(#rdmParchmentNote99) .rdm-v71-card .rdm-c77-xref-item,
 body:not(.dark):not(#rdmParchmentNote0):not(#rdmParchmentNote1):not(#rdmParchmentNote2):not(#rdmParchmentNote3):not(#rdmParchmentNote4):not(#rdmParchmentNote5):not(#rdmParchmentNote6):not(#rdmParchmentNote7):not(#rdmParchmentNote8):not(#rdmParchmentNote9):not(#rdmParchmentNote10):not(#rdmParchmentNote11):not(#rdmParchmentNote12):not(#rdmParchmentNote13):not(#rdmParchmentNote14):not(#rdmParchmentNote15):not(#rdmParchmentNote16):not(#rdmParchmentNote17):not(#rdmParchmentNote18):not(#rdmParchmentNote19):not(#rdmParchmentNote20):not(#rdmParchmentNote21):not(#rdmParchmentNote22):not(#rdmParchmentNote23):not(#rdmParchmentNote24):not(#rdmParchmentNote25):not(#rdmParchmentNote26):not(#rdmParchmentNote27):not(#rdmParchmentNote28):not(#rdmParchmentNote29):not(#rdmParchmentNote30):not(#rdmParchmentNote31):not(#rdmParchmentNote32):not(#rdmParchmentNote33):not(#rdmParchmentNote34):not(#rdmParchmentNote35):not(#rdmParchmentNote36):not(#rdmParchmentNote37):not(#rdmParchmentNote38):not(#rdmParchmentNote39):not(#rdmParchmentNote40):not(#rdmParchmentNote41):not(#rdmParchmentNote42):not(#rdmParchmentNote43):not(#rdmParchmentNote44):not(#rdmParchmentNote45):not(#rdmParchmentNote46):not(#rdmParchmentNote47):not(#rdmParchmentNote48):not(#rdmParchmentNote49):not(#rdmParchmentNote50):not(#rdmParchmentNote51):not(#rdmParchmentNote52):not(#rdmParchmentNote53):not(#rdmParchmentNote54):not(#rdmParchmentNote55):not(#rdmParchmentNote56):not(#rdmParchmentNote57):not(#rdmParchmentNote58):not(#rdmParchmentNote59):not(#rdmParchmentNote60):not(#rdmParchmentNote61):not(#rdmParchmentNote62):not(#rdmParchmentNote63):not(#rdmParchmentNote64):not(#rdmParchmentNote65):not(#rdmParchmentNote66):not(#rdmParchmentNote67):not(#rdmParchmentNote68):not(#rdmParchmentNote69):not(#rdmParchmentNote70):not(#rdmParchmentNote71):not(#rdmParchmentNote72):not(#rdmParchmentNote73):not(#rdmParchmentNote74):not(#rdmParchmentNote75):not(#rdmParchmentNote76):not(#rdmParchmentNote77):not(#rdmParchmentNote78):not(#rdmParchmentNote79):not(#rdmParchmentNote80):not(#rdmParchmentNote81):not(#rdmParchmentNote82):not(#rdmParchmentNote83):not(#rdmParchmentNote84):not(#rdmParchmentNote85):not(#rdmParchmentNote86):not(#rdmParchmentNote87):not(#rdmParchmentNote88):not(#rdmParchmentNote89):not(#rdmParchmentNote90):not(#rdmParchmentNote91):not(#rdmParchmentNote92):not(#rdmParchmentNote93):not(#rdmParchmentNote94):not(#rdmParchmentNote95):not(#rdmParchmentNote96):not(#rdmParchmentNote97):not(#rdmParchmentNote98):not(#rdmParchmentNote99) .rdm-v71-card .rdm-v73-highlight{background:#CAAC85!important;background-image:none!important;}
+</style>
+
+<style id="rdm-v79-pc-saved-menu-palette">
+/* PC saved-material chooser only. Match the approved single-screen matte palette. */
+html.rdm-desktop-device:not(.obs) body.dark:not(.rdm-mobile-app-shell):not(#rdm79saved0):not(#rdm79saved1):not(#rdm79saved2):not(#rdm79saved3):not(#rdm79saved4):not(#rdm79saved5):not(#rdm79saved6):not(#rdm79saved7):not(#rdm79saved8):not(#rdm79saved9):not(#rdm79saved10):not(#rdm79saved11):not(#rdm79saved12):not(#rdm79saved13):not(#rdm79saved14):not(#rdm79saved15):not(#rdm79saved16):not(#rdm79saved17):not(#rdm79saved18):not(#rdm79saved19):not(#rdm79saved20):not(#rdm79saved21):not(#rdm79saved22):not(#rdm79saved23):not(#rdm79saved24):not(#rdm79saved25) #rdmRegularSavedNoteChooser {
+ background:#183347!important;color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;border-color:#977450!important;
+}
+html.rdm-desktop-device:not(.obs) body.dark:not(.rdm-mobile-app-shell):not(#rdm79saved0):not(#rdm79saved1):not(#rdm79saved2):not(#rdm79saved3):not(#rdm79saved4):not(#rdm79saved5):not(#rdm79saved6):not(#rdm79saved7):not(#rdm79saved8):not(#rdm79saved9):not(#rdm79saved10):not(#rdm79saved11):not(#rdm79saved12):not(#rdm79saved13):not(#rdm79saved14):not(#rdm79saved15):not(#rdm79saved16):not(#rdm79saved17):not(#rdm79saved18):not(#rdm79saved19):not(#rdm79saved20):not(#rdm79saved21):not(#rdm79saved22):not(#rdm79saved23):not(#rdm79saved24):not(#rdm79saved25) #rdmRegularSavedNoteChooser :is(h2,.rdm-live-saved-status) {
+ color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;opacity:1!important;text-shadow:none!important;
+}
+html.rdm-desktop-device:not(.obs) body.dark:not(.rdm-mobile-app-shell):not(#rdm79saved0):not(#rdm79saved1):not(#rdm79saved2):not(#rdm79saved3):not(#rdm79saved4):not(#rdm79saved5):not(#rdm79saved6):not(#rdm79saved7):not(#rdm79saved8):not(#rdm79saved9):not(#rdm79saved10):not(#rdm79saved11):not(#rdm79saved12):not(#rdm79saved13):not(#rdm79saved14):not(#rdm79saved15):not(#rdm79saved16):not(#rdm79saved17):not(#rdm79saved18):not(#rdm79saved19):not(#rdm79saved20):not(#rdm79saved21):not(#rdm79saved22):not(#rdm79saved23):not(#rdm79saved24):not(#rdm79saved25) #rdmRegularSavedNoteChooser button {
+ background:#102535!important;color:#C99B68!important;-webkit-text-fill-color:#C99B68!important;border-color:#997957!important;opacity:1!important;text-shadow:none!important;
+}
+html.rdm-desktop-device:not(.obs) body.dark:not(.rdm-mobile-app-shell):not(#rdm79saved0):not(#rdm79saved1):not(#rdm79saved2):not(#rdm79saved3):not(#rdm79saved4):not(#rdm79saved5):not(#rdm79saved6):not(#rdm79saved7):not(#rdm79saved8):not(#rdm79saved9):not(#rdm79saved10):not(#rdm79saved11):not(#rdm79saved12):not(#rdm79saved13):not(#rdm79saved14):not(#rdm79saved15):not(#rdm79saved16):not(#rdm79saved17):not(#rdm79saved18):not(#rdm79saved19):not(#rdm79saved20):not(#rdm79saved21):not(#rdm79saved22):not(#rdm79saved23):not(#rdm79saved24):not(#rdm79saved25) #rdmRegularSavedNoteChooser button[data-saved-kind][aria-pressed="true"] {
+ background:#B9875C!important;color:#0A2130!important;-webkit-text-fill-color:#0A2130!important;border-color:#997957!important;opacity:1!important;text-shadow:none!important;
+}
 </style>

@@ -13,9 +13,9 @@
      preserving those exact locked-page compatibility values.
 */
 
-const SW_BUILD = "v148-v212-release-78";
+const SW_BUILD = "v149-v212-release-79";
 const SW_VERSION = "v72-pc-controls-journal-mechanics";
-const SHELL_TOKEN = "v148-v212-release-78";
+const SHELL_TOKEN = "v149-v212-release-79";
 const LAUNCH_CACHE = "iron-sharpener-launch-v72-pc-controls-journal-mechanics-20260704";
 const LAUNCH_CACHE_PREFIX = "iron-sharpener-launch-";
 const RESOURCE_DB = "iron-sharpener-offline-resource-indexeddb-v1";
