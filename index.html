@@ -187,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v149-v212-release-81">
+<meta name="iron-preview-build" content="v149-v212-release-82">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -31958,10 +31958,29 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
   }
 
   function savedNormalized(v){return text(v).replace(/\r\n?/g,"\n").trim().replace(/[ \t]+/g," ");}
-  function savedSubset(a,b){
+  function savedSubset(a,b,fieldId){
         var x=savedNormalized(a),y=savedNormalized(b);
         if(!x||!y)return false;
         if(x===y)return true;
+        if(fieldId==="crossRefs"){
+          // Equal references may have been serialized as lines, comma lists,
+          // semicolon lists or typographic verse ranges. Never discard prose
+          // merely because it happens to cite the same Scriptures.
+          var compact=function(v){return v.normalize("NFC").replace(/[–—−]/g,"-").replace(/\s+/g," ").trim();};
+          x=compact(x);y=compact(y);
+          if(x===y)return true;
+          function pureReferences(v){
+            var refs=typeof parseScriptureReferences==="function"?parseScriptureReferences(v):[];
+            if(!refs.length)return null;
+            var rest=v;
+            refs.forEach(function(ref){rest=rest.split(ref).join("");});
+            if(!/^[\s,;:|.()[\]•-]*$/.test(rest))return null;
+            return new Set(refs.map(function(ref){return ref.toLowerCase().replace(/\s+/g," ");}));
+          }
+          var xr=pureReferences(x),yr=pureReferences(y);
+          if(xr&&yr)return Array.from(xr).every(function(ref){return yr.has(ref);});
+          x=savedNormalized(a);y=savedNormalized(b);
+        }
         var lines=x.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean);
         var other=new Set(y.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean));
         return lines.every(function(l){return other.has(l);});
@@ -31971,8 +31990,11 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
           Number(a.start)<=Number(b.end)&&Number(b.start)<=Number(a.end)&&
           (!(a.picks||b.picks)||((a.picks||Array.from({length:a.end-a.start+1},function(_,i){return a.start+i;})).some(function(v){return b.picks?b.picks.includes(v):v>=b.start&&v<=b.end;})));
       }
+  function isConfirmedManualRecord(r){
+    return r.build==="v81-manual-teaching-lesson"||!!(manualDraft&&manualDraft.archiveKey===r.key);
+  }
   function isExplicitSavedRecord(r){
-    return r.build==="v81-manual-teaching-lesson"||!!(manualDraft&&manualDraft.archiveKey===r.key)||
+    return isConfirmedManualRecord(r)||
       !!(r.archived&&r.updatedAt>0&&NOTE_IDS.every(function(id){var field=r.fields[id];return field.updatedAt===r.updatedAt&&field.deleted===!hasText(field.value);}));
   }
   function captureSuperseded(state,prior,savedValues){
@@ -31983,12 +32005,70 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       NOTE_IDS.slice(0,3).forEach(function(id){
         var f=r.fields[id];
         if(!f||f.deleted||!hasText(f.value))return;
-        if(savedSubset(f.value,savedValues[id])||savedSubset(f.value,prior?.fields[id]?.value)){
+        if(savedSubset(f.value,savedValues[id],id)||savedSubset(f.value,prior?.fields[id]?.value,id)){
           matched.set(r.key+"|"+id,{key:r.key,field:id,stamp:Number(f.updatedAt||r.updatedAt||0)});
         }
       });
     });
     return Array.from(matched.values());
+  }
+  function importSavedMaterial(fieldId,value){
+    if(!manualDraftMode()||manualSaving||deletingSavedMaterial||NOTE_IDS.slice(0,3).indexOf(fieldId)<0||!hasText(value))return "failed";
+    var displayed=controlsState()||activeState;
+    if(!displayed)return "failed";
+    initManualDraft(displayed);
+    var prior=manualDraft, next=draftHasText(prior)?JSON.parse(JSON.stringify(prior)):createDraft(displayed);
+    var existing=text(next.values[fieldId]);
+    if(hasText(existing)&&savedSubset(value,existing,fieldId))return "already";
+    next.values[fieldId]=hasText(existing)?existing.trimEnd()+"\n\n"+text(value).trimStart():text(value);
+    manualDraft=next;
+    if(!saveDraftLocally()){
+      manualDraft=prior;manualStatus(displayed,"Could not add saved material. Your previous draft remains open.");return "failed";
+    }
+    renderManualDraft(displayed);
+    manualStatus(displayed,"Added to current lesson. Save Lesson when ready.");
+    return "added";
+  }
+  var deletingSavedMaterial=false;
+  async function deleteSavedMaterial(fieldId,passage,selectedKey,selectedStamp){
+    if(!manualDraftMode()||manualSaving||deletingSavedMaterial||NOTE_IDS.slice(0,3).indexOf(fieldId)<0)return false;
+    deletingSavedMaterial=true;
+    try{
+      var disk=await idbGetAll();
+      // Re-read the latest stores before deleting; never act on a stale row.
+      disk.forEach(mergeRecord);
+      readIndex().forEach(function(key){mergeRecord(safeJsonGet(recordStorageKey(key)));});
+      var selected=records[selectedKey],selectedField=selected?.fields[fieldId];
+      if(!selected||stateKey(selected)!==passage||!selectedField||selectedField.deleted||!hasText(selectedField.value)||
+         Number(selectedField.updatedAt||selected.updatedAt||0)!==selectedStamp)return false;
+      var targets=Object.values(records).filter(function(r){return stateKey(r)===passage;});
+      var stamp=Math.max(now(),...targets.map(function(r){return Number(r.fields[fieldId]?.updatedAt||0)+1;}));
+      var changed=targets.filter(function(r){return hasText(r.fields[fieldId]?.value)&&!r.fields[fieldId].deleted;}).map(function(r){
+        var copy=JSON.parse(JSON.stringify(r));
+        if(isExplicitSavedRecord(r))copy.build="v81-manual-teaching-lesson";
+        copy.fields[fieldId]={value:"",updatedAt:stamp,deleted:true};
+        copy.updatedAt=Math.max(Number(copy.updatedAt||0),stamp);return copy;
+      });
+      if(!changed.length)return false;
+      // All IDB changes commit together. Only then mirror them locally.
+      var db=await openDb();
+      var committed=await new Promise(function(resolve){
+        try{
+          var tx=db.transaction(STORE_NAME,"readwrite"),store=tx.objectStore(STORE_NAME);
+          tx.oncomplete=function(){resolve(true);};tx.onabort=function(){resolve(false);};tx.onerror=function(){resolve(false);};
+          changed.forEach(function(row){store.put(row);});
+        }catch(_){resolve(false);}
+      });
+      if(!committed)return false;
+      changed.forEach(function(row){records[row.key]=row;safeJsonSet(recordStorageKey(row.key),row);});
+      writeIndex();
+      // The working draft is independent. If its saved counterpart was removed,
+      // leave the draft intact and permit an intentional subsequent Save Lesson.
+      if(manualDraft&&stateKey(manualDraft.state)===passage&&draftHasText(manualDraft)){
+        manualDraft.savedSignature="";saveDraftLocally();manualStatus(controlsState()||manualDraft.state);
+      }
+      return true;
+    }catch(_){return false;}finally{deletingSavedMaterial=false;}
   }
   function installOverrides(){
     // Presentation is a read-only projection of the stored lesson history.
@@ -32013,14 +32093,20 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       });
       var chosen=canonical.filter(function(e){return !e.deleted&&hasText(e.value)&&(e.explicit||!hidden.has(e.key+"|"+e.stamp));});
       function rank(a,b){
-        return Number(b.explicit)-Number(a.explicit)||((a.state.end-a.state.start)-(b.state.end-b.state.start))||b.stamp-a.stamp||a.key.localeCompare(b.key);
+        return Number(b.confirmed)-Number(a.confirmed)||Number(b.explicit)-Number(a.explicit)||((a.state.end-a.state.start)-(b.state.end-b.state.start))||b.stamp-a.stamp||a.key.localeCompare(b.key);
       }
       var kept=[];
       chosen.sort(rank).forEach(function(e){
         // Explicitly saved distinct passages are never suppressed by another.
         // Legacy full/partial-range copies only disappear when every line
         // is already in a preferred overlapping lesson.
-        if(!e.explicit&&kept.some(function(k){return savedOverlap(e.state,k.state)&&savedSubset(e.value,k.value);}))return;
+        if(!e.confirmed&&kept.some(function(k){
+          if(!savedOverlap(e.state,k.state)||!savedSubset(e.value,k.value,fieldId))return false;
+          if(!e.explicit)return true;
+          // Legacy archives can mimic a v80 unified timestamp. Only suppress an
+          // inferred archive if known manual material covers the identical text.
+          return fieldId==="crossRefs"&&k.confirmed&&savedSubset(k.value,e.value,fieldId);
+        }))return;
         kept.push(e);
       });
       return kept;
@@ -32038,6 +32124,8 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       manualDraftReference:function(){var s=manualOrigin();return s?referenceLabel(s):"";},
       manualDraftSnapshot:function(){return manualDraft?JSON.parse(JSON.stringify(manualDraft)):null;},
       saveManualLesson:saveManualLesson,
+      deleteSavedMaterial:deleteSavedMaterial,
+      importSavedMaterial:importSavedMaterial,
       savedPresentationEntries:function(fieldId){
         if(["teachingNotes","crossRefs","applicationNotes"].indexOf(fieldId)<0)return Promise.resolve([]);
         return idbGetAll().then(function(disk){
@@ -32047,7 +32135,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
             if(!r||!f)return;
             var next={key:r.key,label:referenceLabel(r),value:f.value,deleted:f.deleted,
               passage:stateKey(r),state:normalizeState(r),
-              explicit:isExplicitSavedRecord(r),superseded:r.superseded||[],
+              explicit:isExplicitSavedRecord(r),confirmed:isConfirmedManualRecord(r),superseded:r.superseded||[],
               stamp:Number(f.updatedAt||r.updatedAt||0),archive:r.archived,
               // The date in the desktop chooser belongs to this field (or
               // its explicit archive), never another field's last edit.
@@ -33064,6 +33152,27 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
     crossRefs:{type:"teaching-crossrefs"},
     applicationNotes:{type:"application"}
   };
+  function attachUseSavedButton(container,before,field,value,view){
+    if(!container)return;
+    var button=container.querySelector(".rdm-use-saved-material");
+    var api=window.__RDM_V182_SECTION_NOTES_API;
+    if(!api?.manualDraftMode?.()||!field||!hasText(value)){
+      button?.remove();return;
+    }
+    if(button&&button.rdmSavedView===view)return;
+    if(button)button.remove();
+    button=document.createElement("button");button.type="button";button.className="rdm-use-saved-material";
+    button.textContent="Use in Current Lesson";button.rdmSavedView=view;
+    button.addEventListener("click",function(event){
+      event.preventDefault();event.stopPropagation();
+      var result=api.importSavedMaterial(field,value);
+      if(result==="added"||result==="already"){
+        button.textContent=result==="added"?"Added to Current Lesson":"Already in Current Lesson";
+        button.disabled=true;
+      }else button.textContent="Could not add — try again";
+    });
+    container.insertBefore(button,before||null);
+  }
   function chooseSingleSavedNote(localOrigin){
     var local=!!localOrigin, root=local?document.body:get("rdmLiveSingleScreenRoot"), api=window.__RDM_V182_SECTION_NOTES_API;
     var dual=local&&liveActive&&liveMode==="dual";
@@ -33084,6 +33193,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       root.appendChild(dialog);
     }
     if(dialog.open)return;
+    var deleting=false;
     var options=dialog.querySelectorAll("[data-saved-kind]"), list=dialog.querySelector(".rdm-live-saved-choices");
     var status=dialog.querySelector(".rdm-live-saved-status"), request=0;
     dialog.querySelector("h2").textContent=dual?"Present saved material to the audience":"Present saved material";
@@ -33116,6 +33226,10 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
             var modal=field==="crossRefs"
               ? window.rdmPresentLocalSavedCrossRefs?.(entry.value,entry.label,localOrigin,dual,teachingCrossRefsHtml(view.selectedNote))
               : window.rdmPresentLocalSavedTeaching?.(field,entry.value,entry.label,localOrigin,dual);
+            if(modal){
+              var close=modal.querySelector(field==="crossRefs"?".rdm-c77-close":".rdm-c78-close");
+              if(close)attachUseSavedButton(close.parentElement,close,field,entry.value,view);
+            }
             if(!dual||!modal||!setAudienceView(view))return;
             // Every way of dismissing the teacher card returns the audience to
             // Scripture, unless the session ended or another view replaced it.
@@ -33126,7 +33240,24 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
             });
             dismissal.observe(modal,{attributes:true,attributeFilter:["hidden"]});
           });
-          list.appendChild(button);
+          if(api.manualDraftMode?.()&&typeof api.deleteSavedMaterial==="function"){
+            var row=document.createElement("div");row.className="rdm-saved-material-row";row.appendChild(button);
+            var remove=document.createElement("button");remove.type="button";remove.className="rdm-saved-material-delete";
+            remove.textContent="Delete";
+            var category=field==="teachingNotes"?"Teaching Notes":field==="crossRefs"?"Cross References":"Application & Prayer";
+            remove.setAttribute("aria-label","Delete saved "+category+" for "+entry.label);
+            remove.addEventListener("click",async function(){
+              if(deleting||!dialog.open||dialog.rdmSavedRun!==run||!allowed())return;
+              if(!window.confirm("Delete saved "+category+" for "+entry.label+"? This removes only this category from this saved passage, including older copies. Your working draft and other saved material will remain unchanged."))return;
+              deleting=true;options.forEach(function(b){b.disabled=true;});list.querySelectorAll("button").forEach(function(b){b.disabled=true;});
+              status.textContent="Deleting saved material…";
+              var ok=await api.deleteSavedMaterial(field,entry.passage,entry.key,entry.stamp);
+              deleting=false;options.forEach(function(b){b.disabled=false;});
+              if(!dialog.open||dialog.rdmSavedRun!==run)return;
+              if(ok){load(field);}else{status.textContent="Could not delete this saved material. Please reopen the menu and try again.";list.querySelectorAll("button").forEach(function(b){b.disabled=false;});}
+            });
+            row.appendChild(remove);list.appendChild(row);
+          }else list.appendChild(button);
         });
       },function(){
         if(dialog.open&&dialog.rdmSavedRun===run&&serial===request)status.textContent="Saved material could not be loaded.";
@@ -34312,6 +34443,11 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
         textNode.textContent = view.text || "";
       }
     }
+    // This teacher-side control is deliberately outside snapshot HTML and
+    // therefore is never included in the optional Audience Display.
+    var selected=currentAudienceView?.selectedNote, selectedField=Object.keys(savedPresentationKinds).find(function(f){return savedPresentationKinds[f].type===view.type;});
+    var singleCard=panel.querySelector(".rdm-live-panel-card");
+    attachUseSavedButton(singleCard,get("rdmLiveSinglePanelText"),selected&&selectedField,selected?.value,currentAudienceView);
     syncSingleNavigationControls(snapshot);
     root.querySelectorAll('[data-rdm-c50="back"]').forEach(function(button){button.disabled=!(snapshot.history&&snapshot.history.canBack);});
     window.dispatchEvent(new Event("rdm:single-history"));
@@ -34375,7 +34511,11 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
     Promise.resolve(job).then(finish,finish);
     function finish(){
       if(token!==singleStudyRestoreToken || document.body.classList.contains("rdm-live-single-screen"))return;
-      Object.keys(state.fields||{}).forEach(function(id){var node=get(id);if(node)node.value=state.fields[id];});
+      if(window.__RDM_V182_SECTION_NOTES_API?.manualDraftMode?.()){
+        // The persistent PC draft is authoritative after importing material
+        // during Single-Screen mode; do not reapply pre-session editor text.
+        window.__RDM_V182_SECTION_NOTES_API.load();
+      }else Object.keys(state.fields||{}).forEach(function(id){var node=get(id);if(node)node.value=state.fields[id];});
       try{if(api&&typeof api.restoreStudyHistory==="function")api.restoreStudyHistory(state.history);}catch(_){}
       Object.keys(state.preferences||{}).forEach(function(key){
         try{if(state.preferences[key]===null)localStorage.removeItem(key);else localStorage.setItem(key,state.preferences[key]);}catch(_){}
@@ -43381,7 +43521,7 @@ function ensure(){var modal=g("rdmC77CrossRefsModal");if(modal)return modal;
    var reference=button?.dataset.rdmSharedReference||button?.dataset.ref;
    if(reference && await window.rdmReferenceRangeNavigationV163?.open(reference))closePreview();
  });return modal}
-function show(){var f=g('crossRefs');if(f){var panel=f.closest('.panel');if(panel)panel.classList.remove('rdm-c78-crossrefs-collapsed')}var modal=ensure();modal.removeAttribute('data-rdm-crossrefs-presentation');modal.removeAttribute('data-rdm-regular-saved');modal.querySelector('.rdm-c77-close').textContent='Close';modal.querySelector('.rdm-c77-passage').textContent=passage();var output=modal.querySelector('.rdm-c77-modal-body');output.innerHTML=content();linkSavedReferences(output);modal.hidden=false;modal.querySelector('.rdm-c77-close').focus()}
+function show(){var f=g('crossRefs');if(f){var panel=f.closest('.panel');if(panel)panel.classList.remove('rdm-c78-crossrefs-collapsed')}var modal=ensure();modal.querySelector('.rdm-use-saved-material')?.remove();modal.removeAttribute('data-rdm-crossrefs-presentation');modal.removeAttribute('data-rdm-regular-saved');modal.querySelector('.rdm-c77-close').textContent='Close';modal.querySelector('.rdm-c77-passage').textContent=passage();var output=modal.querySelector('.rdm-c77-modal-body');output.innerHTML=content();linkSavedReferences(output);modal.hidden=false;modal.querySelector('.rdm-c77-close').focus()}
 function linkSavedReferences(output){
  var api=window.rdmReferenceRangeNavigationV163;
  if(!api?.parse||typeof parseScriptureReferences!=='function')return;
@@ -43425,7 +43565,7 @@ function openArchiveCard(card,button){
  openRefText(field.value,card.querySelector('.rdm-v182-related-label').textContent,button);
 }
 function openRefText(raw,label,button,shared,cardMarkup){
- archiveOrigin=button||null;var modal=ensure();modal.toggleAttribute("data-rdm-regular-saved",button?.id==="rdmRegularSavedNotes");modal.querySelector('.rdm-c77-passage').textContent=label;
+ archiveOrigin=button||null;var modal=ensure();modal.querySelector('.rdm-use-saved-material')?.remove();modal.toggleAttribute("data-rdm-regular-saved",button?.id==="rdmRegularSavedNotes");modal.querySelector('.rdm-c77-passage').textContent=label;
  modal.toggleAttribute('data-rdm-crossrefs-presentation',!!cardMarkup);
  var output=modal.querySelector('.rdm-c77-modal-body');output.innerHTML=cardMarkup||content(raw,true);
  if(cardMarkup){
@@ -43530,7 +43670,7 @@ function close(){var m=get('rdmC78TeachingModal');if(m)m.hidden=true;var old=get
 function show(kind,saved,label,shared){var id=kind==='teaching'?'teachingNotes':'applicationNotes',
  name=kind==='teaching'?'Teaching Note':kind==='clips'?'Clip / Timestamp Notes':'Application & Prayer';
  var el=get(id),text=saved??el?.value??'';if(!String(text||'').trim())return;
- var old=get('applicationPresentationCard');if(old){old.classList.remove('open');old.setAttribute('aria-hidden','true')}var m=ensure();m.toggleAttribute('data-rdm-regular-saved',archiveOrigin?.id==='rdmRegularSavedNotes');m.querySelector('.rdm-c78-title').textContent=name;m.querySelector('.rdm-c78-ref').textContent=label??passage();
+ var old=get('applicationPresentationCard');if(old){old.classList.remove('open');old.setAttribute('aria-hidden','true')}var m=ensure();m.querySelector('.rdm-use-saved-material')?.remove();m.toggleAttribute('data-rdm-regular-saved',archiveOrigin?.id==='rdmRegularSavedNotes');m.querySelector('.rdm-c78-title').textContent=name;m.querySelector('.rdm-c78-ref').textContent=label??passage();
  m.querySelector('.rdm-c78-body').innerHTML=html(text);m.hidden=false;m.querySelector('.rdm-c78-card').scrollTop=0;
  var dismiss=m.querySelector('.rdm-c78-close');dismiss.textContent=shared?'Return to Scripture':document.body.classList.contains('rdm-mobile-app-shell')?'Close':'Hide';
  dismiss.focus({preventScroll:true});return m}
@@ -50693,6 +50833,23 @@ html.rdm-android-device.rdm-android-large-screen:not(.obs) body.rdm-mobile-app-s
 }
 </style>
 
+<style id="rdm-v82-saved-material-delete">
+html body :is(#rdmC77CrossRefsModal,#rdmC78TeachingModal,#rdmLiveSinglePanel) button.rdm-use-saved-material {
+ display:inline-flex!important;align-items:center;justify-content:center;padding:9px 13px!important;border-radius:9px!important;
+ background:#634633!important;color:#F5E5C9!important;-webkit-text-fill-color:#F5E5C9!important;border:1px solid #927353!important;
+ font-weight:700!important;box-shadow:none!important;margin:8px 8px 8px 0!important;white-space:normal;
+}
+html body.dark :is(#rdmC77CrossRefsModal,#rdmC78TeachingModal) button.rdm-use-saved-material,
+html body #rdmLiveSingleScreenRoot.dark #rdmLiveSinglePanel button.rdm-use-saved-material{
+ background:#B9875C!important;color:#0A2130!important;-webkit-text-fill-color:#0A2130!important;border-color:#997957!important;
+}
+html body :is(#rdmC77CrossRefsModal,#rdmC78TeachingModal,#rdmLiveSinglePanel) button.rdm-use-saved-material:disabled {opacity:.8!important;cursor:default!important;}
+
+html body :is(#rdmRegularSavedNoteChooser,#rdmLiveSavedNoteChooser) .rdm-saved-material-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch;min-width:0;}
+html body :is(#rdmRegularSavedNoteChooser,#rdmLiveSavedNoteChooser) .rdm-saved-material-row > button {min-width:0;white-space:normal;font-weight:700!important;}
+html body :is(#rdmRegularSavedNoteChooser,#rdmLiveSavedNoteChooser) .rdm-saved-material-row .rdm-saved-material-delete {padding-inline:12px;min-width:64px;}
+html body :is(#rdmRegularSavedNoteChooser,#rdmLiveSavedNoteChooser) .rdm-saved-material-delete:focus-visible {outline:2px solid currentColor;outline-offset:1px;}
+</style>
 <style id="rdm-v67-saved-material-polish">
 
 /* Keep controls accessible while presenting saved material, without changing the saved list. */
