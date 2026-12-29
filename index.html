@@ -187,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v149-v212-release-88">
+<meta name="iron-preview-build" content="v149-v212-release-89">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -32126,6 +32126,28 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       saveManualLesson:saveManualLesson,
       deleteSavedMaterial:deleteSavedMaterial,
       importSavedMaterial:importSavedMaterial,
+      // Mobile retains the passage-based auto-save workflow. Viewing an archive
+      // does not touch data. Only this explicit, append-only action writes.
+      mobileSavedTarget:function(fieldId){
+        if(!document.body.classList.contains("rdm-mobile-app-shell")||manualDraftMode()||loadingFields||
+           NOTE_IDS.slice(0,3).indexOf(fieldId)<0||!activeState)return null;
+        var displayed=controlsState(), key=stateKey(activeState);
+        if(!displayed||stateKey(displayed)!==key||fieldOwnerKey[fieldId]!==key||
+           (fieldId==="crossRefs"&&crossRefVisitAway()))return null;
+        return {key:key,label:referenceLabel(activeState)};
+      },
+      importMobileSavedMaterial:function(fieldId,value,expectedKey){
+        var target=this.mobileSavedTarget(fieldId);
+        if(!target||target.key!==expectedKey||!hasText(value))return "failed";
+        var field=get(fieldId), existing=text(field?.value);
+        if(!field)return "failed";
+        if(hasText(existing)&&savedSubset(value,existing,fieldId))return "already";
+        var next=hasText(existing)?existing.trimEnd()+"\n\n"+text(value).trimStart():text(value);
+        field.value=next;
+        mainDirty[fieldId]=true;
+        saveMainField(fieldId);
+        return records[target.key]?.fields[fieldId]?.value===next?"added":"failed";
+      },
       savedPresentationEntries:function(fieldId){
         if(["teachingNotes","crossRefs","applicationNotes"].indexOf(fieldId)<0)return Promise.resolve([]);
         return idbGetAll().then(function(disk){
@@ -51231,4 +51253,158 @@ html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell:not(#rdm87Mobi
 <style id="rdm-v88-mobile-doctrine-category-header">
 html:not(.obs):not(.rdm-apple-tablet):not(.rdm-desktop-device) body.rdm-mobile-app-shell.dark:not(#rdm88DoctrineHeaderGuard0):not(#rdm88DoctrineHeaderGuard1):not(#rdm88DoctrineHeaderGuard2):not(#rdm88DoctrineHeaderGuard3):not(#rdm88DoctrineHeaderGuard4):not(#rdm88DoctrineHeaderGuard5):not(#rdm88DoctrineHeaderGuard6):not(#rdm88DoctrineHeaderGuard7):not(#rdm88DoctrineHeaderGuard8):not(#rdm88DoctrineHeaderGuard9):not(#rdm88DoctrineHeaderGuard10):not(#rdm88DoctrineHeaderGuard11):not(#rdm88DoctrineHeaderGuard12):not(#rdm88DoctrineHeaderGuard13):not(#rdm88DoctrineHeaderGuard14):not(#rdm88DoctrineHeaderGuard15):not(#rdm88DoctrineHeaderGuard16):not(#rdm88DoctrineHeaderGuard17):not(#rdm88DoctrineHeaderGuard18):not(#rdm88DoctrineHeaderGuard19):not(#rdm88DoctrineHeaderGuard20):not(#rdm88DoctrineHeaderGuard21):not(#rdm88DoctrineHeaderGuard22):not(#rdm88DoctrineHeaderGuard23):not(#rdm88DoctrineHeaderGuard24):not(#rdm88DoctrineHeaderGuard25):not(#rdm88DoctrineHeaderGuard26):not(#rdm88DoctrineHeaderGuard27):not(#rdm88DoctrineHeaderGuard28):not(#rdm88DoctrineHeaderGuard29):not(#rdm88DoctrineHeaderGuard30):not(#rdm88DoctrineHeaderGuard31):not(#rdm88DoctrineHeaderGuard32):not(#rdm88DoctrineHeaderGuard33):not(#rdm88DoctrineHeaderGuard34):not(#rdm88DoctrineHeaderGuard35):not(#rdm88DoctrineHeaderGuard36):not(#rdm88DoctrineHeaderGuard37):not(#rdm88DoctrineHeaderGuard38):not(#rdm88DoctrineHeaderGuard39):not(#rdm88DoctrineHeaderGuard40):not(#rdm88DoctrineHeaderGuard41):not(#rdm88DoctrineHeaderGuard42):not(#rdm88DoctrineHeaderGuard43):not(#rdm88DoctrineHeaderGuard44):not(#rdm88DoctrineHeaderGuard45):not(#rdm88DoctrineHeaderGuard46):not(#rdm88DoctrineHeaderGuard47):not(#rdm88DoctrineHeaderGuard48):not(#rdm88DoctrineHeaderGuard49):not(#rdm88DoctrineHeaderGuard50):not(#rdm88DoctrineHeaderGuard51):not(#rdm88DoctrineHeaderGuard52):not(#rdm88DoctrineHeaderGuard53):not(#rdm88DoctrineHeaderGuard54):not(#rdm88DoctrineHeaderGuard55):not(#rdm88DoctrineHeaderGuard56):not(#rdm88DoctrineHeaderGuard57):not(#rdm88DoctrineHeaderGuard58):not(#rdm88DoctrineHeaderGuard59):not(#rdm88DoctrineHeaderGuard60):not(#rdm88DoctrineHeaderGuard61):not(#rdm88DoctrineHeaderGuard62):not(#rdm88DoctrineHeaderGuard63):not(#rdm88DoctrineHeaderGuard64):not(#rdm88DoctrineHeaderGuard65):not(#rdm88DoctrineHeaderGuard66):not(#rdm88DoctrineHeaderGuard67):not(#rdm88DoctrineHeaderGuard68):not(#rdm88DoctrineHeaderGuard69):not(#rdm88DoctrineHeaderGuard70):not(#rdm88DoctrineHeaderGuard71):not(#rdm88DoctrineHeaderGuard72):not(#rdm88DoctrineHeaderGuard73):not(#rdm88DoctrineHeaderGuard74):not(#rdm88DoctrineHeaderGuard75):not(#rdm88DoctrineHeaderGuard76):not(#rdm88DoctrineHeaderGuard77):not(#rdm88DoctrineHeaderGuard78):not(#rdm88DoctrineHeaderGuard79):not(#rdm88DoctrineHeaderGuard80):not(#rdm88DoctrineHeaderGuard81):not(#rdm88DoctrineHeaderGuard82):not(#rdm88DoctrineHeaderGuard83):not(#rdm88DoctrineHeaderGuard84):not(#rdm88DoctrineHeaderGuard85):not(#rdm88DoctrineHeaderGuard86):not(#rdm88DoctrineHeaderGuard87):not(#rdm88DoctrineHeaderGuard88):not(#rdm88DoctrineHeaderGuard89):not(#rdm88DoctrineHeaderGuard90):not(#rdm88DoctrineHeaderGuard91):not(#rdm88DoctrineHeaderGuard92):not(#rdm88DoctrineHeaderGuard93):not(#rdm88DoctrineHeaderGuard94):not(#rdm88DoctrineHeaderGuard95):not(#rdm88DoctrineHeaderGuard96):not(#rdm88DoctrineHeaderGuard97):not(#rdm88DoctrineHeaderGuard98):not(#rdm88DoctrineHeaderGuard99):not(#rdm88DoctrineHeaderGuard100):not(#rdm88DoctrineHeaderGuard101):not(#rdm88DoctrineHeaderGuard102):not(#rdm88DoctrineHeaderGuard103):not(#rdm88DoctrineHeaderGuard104):not(#rdm88DoctrineHeaderGuard105):not(#rdm88DoctrineHeaderGuard106):not(#rdm88DoctrineHeaderGuard107):not(#rdm88DoctrineHeaderGuard108):not(#rdm88DoctrineHeaderGuard109):not(#rdm88DoctrineHeaderGuard110):not(#rdm88DoctrineHeaderGuard111):not(#rdm88DoctrineHeaderGuard112):not(#rdm88DoctrineHeaderGuard113):not(#rdm88DoctrineHeaderGuard114):not(#rdm88DoctrineHeaderGuard115):not(#rdm88DoctrineHeaderGuard116):not(#rdm88DoctrineHeaderGuard117):not(#rdm88DoctrineHeaderGuard118):not(#rdm88DoctrineHeaderGuard119):not(#rdm88DoctrineHeaderGuard120):not(#rdm88DoctrineHeaderGuard121):not(#rdm88DoctrineHeaderGuard122):not(#rdm88DoctrineHeaderGuard123):not(#rdm88DoctrineHeaderGuard124):not(#rdm88DoctrineHeaderGuard125):not(#rdm88DoctrineHeaderGuard126):not(#rdm88DoctrineHeaderGuard127) :is(#doctrineCategoryBrowser,.doctrine-category-browser),
 html:not(.obs):not(.rdm-apple-tablet):not(.rdm-desktop-device) body.rdm-mobile-app-shell.dark:not(#rdm88DoctrineHeaderGuard0):not(#rdm88DoctrineHeaderGuard1):not(#rdm88DoctrineHeaderGuard2):not(#rdm88DoctrineHeaderGuard3):not(#rdm88DoctrineHeaderGuard4):not(#rdm88DoctrineHeaderGuard5):not(#rdm88DoctrineHeaderGuard6):not(#rdm88DoctrineHeaderGuard7):not(#rdm88DoctrineHeaderGuard8):not(#rdm88DoctrineHeaderGuard9):not(#rdm88DoctrineHeaderGuard10):not(#rdm88DoctrineHeaderGuard11):not(#rdm88DoctrineHeaderGuard12):not(#rdm88DoctrineHeaderGuard13):not(#rdm88DoctrineHeaderGuard14):not(#rdm88DoctrineHeaderGuard15):not(#rdm88DoctrineHeaderGuard16):not(#rdm88DoctrineHeaderGuard17):not(#rdm88DoctrineHeaderGuard18):not(#rdm88DoctrineHeaderGuard19):not(#rdm88DoctrineHeaderGuard20):not(#rdm88DoctrineHeaderGuard21):not(#rdm88DoctrineHeaderGuard22):not(#rdm88DoctrineHeaderGuard23):not(#rdm88DoctrineHeaderGuard24):not(#rdm88DoctrineHeaderGuard25):not(#rdm88DoctrineHeaderGuard26):not(#rdm88DoctrineHeaderGuard27):not(#rdm88DoctrineHeaderGuard28):not(#rdm88DoctrineHeaderGuard29):not(#rdm88DoctrineHeaderGuard30):not(#rdm88DoctrineHeaderGuard31):not(#rdm88DoctrineHeaderGuard32):not(#rdm88DoctrineHeaderGuard33):not(#rdm88DoctrineHeaderGuard34):not(#rdm88DoctrineHeaderGuard35):not(#rdm88DoctrineHeaderGuard36):not(#rdm88DoctrineHeaderGuard37):not(#rdm88DoctrineHeaderGuard38):not(#rdm88DoctrineHeaderGuard39):not(#rdm88DoctrineHeaderGuard40):not(#rdm88DoctrineHeaderGuard41):not(#rdm88DoctrineHeaderGuard42):not(#rdm88DoctrineHeaderGuard43):not(#rdm88DoctrineHeaderGuard44):not(#rdm88DoctrineHeaderGuard45):not(#rdm88DoctrineHeaderGuard46):not(#rdm88DoctrineHeaderGuard47):not(#rdm88DoctrineHeaderGuard48):not(#rdm88DoctrineHeaderGuard49):not(#rdm88DoctrineHeaderGuard50):not(#rdm88DoctrineHeaderGuard51):not(#rdm88DoctrineHeaderGuard52):not(#rdm88DoctrineHeaderGuard53):not(#rdm88DoctrineHeaderGuard54):not(#rdm88DoctrineHeaderGuard55):not(#rdm88DoctrineHeaderGuard56):not(#rdm88DoctrineHeaderGuard57):not(#rdm88DoctrineHeaderGuard58):not(#rdm88DoctrineHeaderGuard59):not(#rdm88DoctrineHeaderGuard60):not(#rdm88DoctrineHeaderGuard61):not(#rdm88DoctrineHeaderGuard62):not(#rdm88DoctrineHeaderGuard63):not(#rdm88DoctrineHeaderGuard64):not(#rdm88DoctrineHeaderGuard65):not(#rdm88DoctrineHeaderGuard66):not(#rdm88DoctrineHeaderGuard67):not(#rdm88DoctrineHeaderGuard68):not(#rdm88DoctrineHeaderGuard69):not(#rdm88DoctrineHeaderGuard70):not(#rdm88DoctrineHeaderGuard71):not(#rdm88DoctrineHeaderGuard72):not(#rdm88DoctrineHeaderGuard73):not(#rdm88DoctrineHeaderGuard74):not(#rdm88DoctrineHeaderGuard75):not(#rdm88DoctrineHeaderGuard76):not(#rdm88DoctrineHeaderGuard77):not(#rdm88DoctrineHeaderGuard78):not(#rdm88DoctrineHeaderGuard79):not(#rdm88DoctrineHeaderGuard80):not(#rdm88DoctrineHeaderGuard81):not(#rdm88DoctrineHeaderGuard82):not(#rdm88DoctrineHeaderGuard83):not(#rdm88DoctrineHeaderGuard84):not(#rdm88DoctrineHeaderGuard85):not(#rdm88DoctrineHeaderGuard86):not(#rdm88DoctrineHeaderGuard87):not(#rdm88DoctrineHeaderGuard88):not(#rdm88DoctrineHeaderGuard89):not(#rdm88DoctrineHeaderGuard90):not(#rdm88DoctrineHeaderGuard91):not(#rdm88DoctrineHeaderGuard92):not(#rdm88DoctrineHeaderGuard93):not(#rdm88DoctrineHeaderGuard94):not(#rdm88DoctrineHeaderGuard95):not(#rdm88DoctrineHeaderGuard96):not(#rdm88DoctrineHeaderGuard97):not(#rdm88DoctrineHeaderGuard98):not(#rdm88DoctrineHeaderGuard99):not(#rdm88DoctrineHeaderGuard100):not(#rdm88DoctrineHeaderGuard101):not(#rdm88DoctrineHeaderGuard102):not(#rdm88DoctrineHeaderGuard103):not(#rdm88DoctrineHeaderGuard104):not(#rdm88DoctrineHeaderGuard105):not(#rdm88DoctrineHeaderGuard106):not(#rdm88DoctrineHeaderGuard107):not(#rdm88DoctrineHeaderGuard108):not(#rdm88DoctrineHeaderGuard109):not(#rdm88DoctrineHeaderGuard110):not(#rdm88DoctrineHeaderGuard111):not(#rdm88DoctrineHeaderGuard112):not(#rdm88DoctrineHeaderGuard113):not(#rdm88DoctrineHeaderGuard114):not(#rdm88DoctrineHeaderGuard115):not(#rdm88DoctrineHeaderGuard116):not(#rdm88DoctrineHeaderGuard117):not(#rdm88DoctrineHeaderGuard118):not(#rdm88DoctrineHeaderGuard119):not(#rdm88DoctrineHeaderGuard120):not(#rdm88DoctrineHeaderGuard121):not(#rdm88DoctrineHeaderGuard122):not(#rdm88DoctrineHeaderGuard123):not(#rdm88DoctrineHeaderGuard124):not(#rdm88DoctrineHeaderGuard125):not(#rdm88DoctrineHeaderGuard126):not(#rdm88DoctrineHeaderGuard127) :is(#doctrineCategoryBrowser,.doctrine-category-browser) > summary{background-color:#1E3A4D!important;background-image:none!important;}
+</style>
+
+<style id="rdm-v89-mobile-saved-notes-css">
+/* Exclusively the existing mobile Teaching Notes screen; desktop and Journal remain unchanged. */
+#rdmMobileSavedNotesV89{display:none!important}
+html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell.rdm-mobile-notes-open.rdm-mobile-note-list-mode:not(.rdm-mobile-note-expanded) #rdmMobileSavedNotesV89{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;flex:0 0 auto!important;min-height:52px!important;margin:0 0 12px!important;
+ padding:12px 16px!important;box-sizing:border-box!important;border:1px solid #99775A!important;border-radius:10px!important;
+ color:#F5E5C9!important;-webkit-text-fill-color:#F5E5C9!important;background:#634633!important;
+ font:700 16px/1.3 "Segoe UI",Arial,sans-serif!important;box-shadow:none!important;text-shadow:none!important;
+}
+html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell.dark.rdm-mobile-notes-open.rdm-mobile-note-list-mode:not(.rdm-mobile-note-expanded) #rdmMobileSavedNotesV89{
+ color:#0B202F!important;-webkit-text-fill-color:#0B202F!important;background:#B98559!important;
+}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89{
+ --saved-paper:#D2B68E;--saved-ink:#211A15;--saved-edge:#99775A;
+ --saved-btn:#B99C78;--saved-action:#634633;--saved-action-ink:#F5E5C9;
+ box-sizing:border-box!important;position:fixed!important;inset:0!important;margin:auto!important;
+ width:min(calc(100vw - 24px),700px)!important;max-width:calc(100vw - 24px)!important;
+ max-height:calc(100dvh - 2rem - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+ overflow:auto!important;overscroll-behavior:contain!important;padding:clamp(16px,4vw,26px)!important;
+ border:1px solid var(--saved-edge)!important;border-radius:14px!important;
+ background:var(--saved-paper)!important;color:var(--saved-ink)!important;-webkit-text-fill-color:var(--saved-ink)!important;
+ box-shadow:0 14px 42px #0006!important;z-index:2147483198!important;
+}
+html:not(.obs) body.rdm-mobile-app-shell.dark #rdmMobileSavedMenuV89{
+ --saved-paper:#1E3A4D;--saved-ink:#C99B68;--saved-edge:#997957;
+ --saved-btn:#102535;--saved-action:#B98559;--saved-action-ink:#0B202F;
+}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89::backdrop{background:rgba(8,18,27,.74)!important}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89:not([open]){display:none!important}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-menu-head{
+ display:flex!important;align-items:center!important;gap:12px!important;justify-content:space-between!important;margin:0 0 12px!important;
+ border-bottom:1px solid var(--saved-edge)!important;padding:0 0 12px!important;
+}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 h2{
+ font:700 clamp(21px,5.5vw,29px)/1.15 Georgia,serif!important;margin:0!important;color:var(--saved-ink)!important;-webkit-text-fill-color:var(--saved-ink)!important;
+}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 button{
+ min-height:44px!important;padding:10px 12px!important;box-sizing:border-box!important;
+ border:1px solid var(--saved-edge)!important;border-radius:9px!important;background:var(--saved-btn)!important;
+ color:var(--saved-ink)!important;-webkit-text-fill-color:var(--saved-ink)!important;
+ font:700 15px/1.35 "Segoe UI",Arial,sans-serif!important;white-space:normal!important;box-shadow:none!important;text-shadow:none!important;
+}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 button:focus-visible{outline:2px solid var(--saved-edge)!important;outline-offset:2px!important;}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 button[aria-pressed="true"]{
+ background:var(--saved-action)!important;color:var(--saved-action-ink)!important;-webkit-text-fill-color:var(--saved-action-ink)!important;
+}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-kinds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin-bottom:12px!important}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-search{
+ display:block!important;width:100%!important;min-height:44px!important;box-sizing:border-box!important;margin:8px 0 10px!important;
+ border:1px solid var(--saved-edge)!important;border-radius:9px!important;padding:10px 12px!important;background:var(--saved-btn)!important;
+ color:var(--saved-ink)!important;-webkit-text-fill-color:var(--saved-ink)!important;font:700 16px/1.3 "Segoe UI",Arial,sans-serif!important;
+}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-search::placeholder{color:var(--saved-ink)!important;opacity:.86!important}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-status{margin:8px 0 12px!important;color:var(--saved-ink)!important;-webkit-text-fill-color:var(--saved-ink)!important;font:700 14px/1.4 "Segoe UI",Arial,sans-serif!important}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-list{display:grid!important;gap:8px!important}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-entry{
+ width:100%!important;text-align:left!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;
+}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-entry strong,
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-entry span{color:var(--saved-ink)!important;-webkit-text-fill-color:var(--saved-ink)!important}
+html:not(.obs) body.rdm-mobile-app-shell #rdmMobileSavedMenuV89 .rdm-v89-entry span{font:600 13px/1.5 "Segoe UI",Arial,sans-serif!important;opacity:.9!important;overflow-wrap:anywhere!important}
+html:not(.obs) body.rdm-mobile-app-shell button.rdm-v89-use-saved{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;
+ margin:8px 8px 8px 0!important;padding:10px 13px!important;border:1px solid #99775A!important;border-radius:9px!important;
+ background:#634633!important;color:#F5E5C9!important;-webkit-text-fill-color:#F5E5C9!important;font:700 15px/1.4 "Segoe UI",Arial,sans-serif!important;
+ white-space:normal!important;box-shadow:none!important;text-shadow:none!important;
+}
+html:not(.obs) body.rdm-mobile-app-shell.dark button.rdm-v89-use-saved{background:#B98559!important;color:#0B202F!important;-webkit-text-fill-color:#0B202F!important}
+</style>
+<script id="rdm-v89-mobile-saved-notes">
+(function(){
+ "use strict";
+ function mobile(){return document.body?.classList.contains("rdm-mobile-app-shell")&&!document.documentElement.classList.contains("obs")&&!document.documentElement.classList.contains("rdm-desktop-device");}
+ const labels={teachingNotes:"Teaching Notes",crossRefs:"Cross References",applicationNotes:"Application & Prayer"};
+ let dialog=null, currentField="teachingNotes", request=0, entries=[], launcher=null;
+ const clean=v=>String(v??"").normalize("NFC").replace(/\r\n?/g,"\n").replace(/[–—−]/g,"-").replace(/\s+/g," ").trim();
+ function previewText(value){const x=String(value??"").replace(/\s+/g," ").trim();return x.length>120?x.slice(0,117)+"…":x;}
+ // Hide identical automatic snapshots only; preserve genuinely distinct text.
+ function unique(rows){
+  const used=new Set(), kept=[];
+  const ordered=rows.slice().sort((a,b)=>Number(b.confirmed)-Number(a.confirmed)||Number(b.stamp)-Number(a.stamp)||String(a.key).localeCompare(String(b.key)));
+  for(const e of ordered){const normalized=clean(e.value);if(!normalized)continue;const key=e.passage+"|"+normalized;if(used.has(key))continue;used.add(key);kept.push(e);}
+  return kept.sort((a,b)=>Number(b.date)-Number(a.date)||String(a.label).localeCompare(String(b.label)));
+ }
+ function create(){
+  const d=document.createElement("dialog");d.id="rdmMobileSavedMenuV89";d.setAttribute("aria-labelledby","rdmV89SavedTitle");
+  d.innerHTML='<div class="rdm-v89-menu-head"><h2 id="rdmV89SavedTitle">Present Saved Notes</h2><button type="button" data-v89-cancel>Close</button></div><div class="rdm-v89-kinds" role="group" aria-label="Saved material type"><button type="button" data-v89-field="teachingNotes">Teaching Notes</button><button type="button" data-v89-field="crossRefs">Cross References</button><button type="button" data-v89-field="applicationNotes">Application &amp; Prayer</button></div><input class="rdm-v89-search" type="search" placeholder="Find a passage or note" aria-label="Find a passage or note"><p class="rdm-v89-status" role="status"></p><div class="rdm-v89-list" aria-label="Saved material"></div>';
+  d.querySelector("[data-v89-cancel]").addEventListener("click",()=>d.close());
+  d.addEventListener("close",()=>{request++;entries=[];if(launcher?.isConnected&&!(document.querySelector("#rdmC78TeachingModal:not([hidden]),#rdmC77CrossRefsModal:not([hidden])")))launcher.focus({preventScroll:true});});
+  d.querySelectorAll("[data-v89-field]").forEach(b=>b.addEventListener("click",()=>load(b.dataset.v89Field)));
+  d.querySelector(".rdm-v89-search").addEventListener("input",render);
+  document.body.appendChild(d);return d;
+ }
+ function install(){
+  if(!mobile())return;
+  const side=document.querySelector(".side");if(!side||document.getElementById("rdmMobileSavedNotesV89"))return;
+  launcher=document.createElement("button");launcher.id="rdmMobileSavedNotesV89";launcher.type="button";launcher.textContent="Present Saved Notes";launcher.setAttribute("aria-haspopup","dialog");
+  const header=side.querySelector(":scope > .rdm-mobile-sheet-head");if(header)header.insertAdjacentElement("afterend",launcher);else side.prepend(launcher);
+  launcher.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(!mobile())return;dialog=dialog||create();if(dialog.open)return;dialog.querySelector("input").value="";dialog.showModal();load(currentField);});
+ }
+ async function load(field){
+  currentField=field;const serial=++request;entries=[];
+  dialog.querySelectorAll("[data-v89-field]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v89Field===field)));
+  dialog.querySelector(".rdm-v89-list").replaceChildren();dialog.querySelector(".rdm-v89-status").textContent="Loading saved material…";
+  try{
+   const api=window.__RDM_V182_SECTION_NOTES_API;if(!api?.savedPresentationEntries)throw new Error("not ready");
+   const rows=await api.savedPresentationEntries(field);
+   if(!dialog.open||serial!==request||!mobile())return;
+   entries=unique(rows);render();
+  }catch(_){if(dialog.open&&serial===request)dialog.querySelector(".rdm-v89-status").textContent="Could not load saved material. Close and try again.";}
+ }
+ function render(){
+  if(!dialog?.open)return;const q=clean(dialog.querySelector("input").value).toLowerCase();
+  const shown=entries.filter(e=>!q||clean(e.label+" "+e.value).toLowerCase().includes(q)), list=dialog.querySelector(".rdm-v89-list");
+  list.replaceChildren();dialog.querySelector(".rdm-v89-status").textContent=shown.length?"Choose a passage to present.":q?"No matching saved notes.":"No saved "+labels[currentField].toLowerCase()+".";
+  const field=currentField;
+  shown.forEach(e=>{const button=document.createElement("button");button.type="button";button.className="rdm-v89-entry";const strong=document.createElement("strong"),span=document.createElement("span");strong.textContent=e.label;span.textContent=previewText(e.value);button.append(strong,span);button.addEventListener("click",()=>{if(!dialog.open||field!==currentField||!mobile())return;dialog.close();present(field,e);});list.append(button);});
+ }
+ function present(field,entry){
+  if(!mobile())return;
+  const modal=field==="crossRefs"?window.rdmPresentLocalSavedCrossRefs?.(entry.value,entry.label,launcher,false):window.rdmPresentLocalSavedTeaching?.(field,entry.value,entry.label,launcher,false);
+  if(!modal)return;
+  modal.querySelectorAll(".rdm-v89-use-saved").forEach(b=>b.remove());
+  const api=window.__RDM_V182_SECTION_NOTES_API;
+  const target=api?.mobileSavedTarget?.(field), close=modal.querySelector(field==="crossRefs"?".rdm-c77-close":".rdm-c78-close");
+  if(!target||!close)return;
+  const use=document.createElement("button");use.type="button";use.className="rdm-v89-use-saved";use.textContent="Use in Current Notes";
+  // Explicit confirmation identifies the actual destination and auto-save effect.
+  use.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(!mobile())return;
+   if(!window.confirm("Add this saved "+labels[field].toLowerCase()+" to "+target.label+"? Existing notes will be kept, and the additional material will save to that passage."))return;
+   const result=api.importMobileSavedMaterial(field,entry.value,target.key);
+   if(result==="added"||result==="already"){use.textContent=result==="added"?"Added to Current Notes":"Already in Current Notes";use.disabled=true;}
+   else use.textContent="Passage changed — reopen saved note";
+  });
+  close.parentNode.insertBefore(use,close);
+  // The ordinary note presentation is reused. Remove this private action when
+  // it closes, so it never leaks into a normal unsaved note presentation.
+  const watcher=new MutationObserver(()=>{if(modal.hidden){use.remove();watcher.disconnect();}});
+  watcher.observe(modal,{attributes:true,attributeFilter:["hidden"]});
+ }
+ function start(){install();setTimeout(install,450);setTimeout(install,1300);}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+ document.addEventListener("click",e=>{if(e.target.closest?.('#rdmMobileAppNav button[data-rdm-mobile-action="notes"]'))setTimeout(install,30);},true);
+ window.addEventListener("resize",()=>{if(!mobile()&&dialog?.open)dialog.close();else install();});
+})();
+</script>
+
+
+<style id="rdm-v89-mobile-resource-section-surface">
+/* Finish old mobile-paper remnants in static resource sections only. */
+html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell.dark:not(#rdm89ResourceAuditGuard0):not(#rdm89ResourceAuditGuard1):not(#rdm89ResourceAuditGuard2):not(#rdm89ResourceAuditGuard3):not(#rdm89ResourceAuditGuard4):not(#rdm89ResourceAuditGuard5):not(#rdm89ResourceAuditGuard6):not(#rdm89ResourceAuditGuard7):not(#rdm89ResourceAuditGuard8):not(#rdm89ResourceAuditGuard9):not(#rdm89ResourceAuditGuard10):not(#rdm89ResourceAuditGuard11):not(#rdm89ResourceAuditGuard12):not(#rdm89ResourceAuditGuard13):not(#rdm89ResourceAuditGuard14):not(#rdm89ResourceAuditGuard15):not(#rdm89ResourceAuditGuard16):not(#rdm89ResourceAuditGuard17):not(#rdm89ResourceAuditGuard18):not(#rdm89ResourceAuditGuard19):not(#rdm89ResourceAuditGuard20):not(#rdm89ResourceAuditGuard21):not(#rdm89ResourceAuditGuard22):not(#rdm89ResourceAuditGuard23):not(#rdm89ResourceAuditGuard24):not(#rdm89ResourceAuditGuard25):not(#rdm89ResourceAuditGuard26):not(#rdm89ResourceAuditGuard27):not(#rdm89ResourceAuditGuard28):not(#rdm89ResourceAuditGuard29):not(#rdm89ResourceAuditGuard30):not(#rdm89ResourceAuditGuard31):not(#rdm89ResourceAuditGuard32):not(#rdm89ResourceAuditGuard33):not(#rdm89ResourceAuditGuard34):not(#rdm89ResourceAuditGuard35):not(#rdm89ResourceAuditGuard36):not(#rdm89ResourceAuditGuard37):not(#rdm89ResourceAuditGuard38):not(#rdm89ResourceAuditGuard39):not(#rdm89ResourceAuditGuard40):not(#rdm89ResourceAuditGuard41):not(#rdm89ResourceAuditGuard42):not(#rdm89ResourceAuditGuard43):not(#rdm89ResourceAuditGuard44):not(#rdm89ResourceAuditGuard45):not(#rdm89ResourceAuditGuard46):not(#rdm89ResourceAuditGuard47):not(#rdm89ResourceAuditGuard48):not(#rdm89ResourceAuditGuard49):not(#rdm89ResourceAuditGuard50):not(#rdm89ResourceAuditGuard51):not(#rdm89ResourceAuditGuard52):not(#rdm89ResourceAuditGuard53):not(#rdm89ResourceAuditGuard54):not(#rdm89ResourceAuditGuard55):not(#rdm89ResourceAuditGuard56):not(#rdm89ResourceAuditGuard57):not(#rdm89ResourceAuditGuard58):not(#rdm89ResourceAuditGuard59):not(#rdm89ResourceAuditGuard60):not(#rdm89ResourceAuditGuard61):not(#rdm89ResourceAuditGuard62):not(#rdm89ResourceAuditGuard63):not(#rdm89ResourceAuditGuard64):not(#rdm89ResourceAuditGuard65):not(#rdm89ResourceAuditGuard66):not(#rdm89ResourceAuditGuard67):not(#rdm89ResourceAuditGuard68):not(#rdm89ResourceAuditGuard69):not(#rdm89ResourceAuditGuard70):not(#rdm89ResourceAuditGuard71):not(#rdm89ResourceAuditGuard72):not(#rdm89ResourceAuditGuard73):not(#rdm89ResourceAuditGuard74):not(#rdm89ResourceAuditGuard75):not(#rdm89ResourceAuditGuard76):not(#rdm89ResourceAuditGuard77):not(#rdm89ResourceAuditGuard78):not(#rdm89ResourceAuditGuard79):not(#rdm89ResourceAuditGuard80):not(#rdm89ResourceAuditGuard81):not(#rdm89ResourceAuditGuard82):not(#rdm89ResourceAuditGuard83):not(#rdm89ResourceAuditGuard84):not(#rdm89ResourceAuditGuard85):not(#rdm89ResourceAuditGuard86):not(#rdm89ResourceAuditGuard87):not(#rdm89ResourceAuditGuard88):not(#rdm89ResourceAuditGuard89):not(#rdm89ResourceAuditGuard90):not(#rdm89ResourceAuditGuard91):not(#rdm89ResourceAuditGuard92):not(#rdm89ResourceAuditGuard93):not(#rdm89ResourceAuditGuard94):not(#rdm89ResourceAuditGuard95):not(#rdm89ResourceAuditGuard96):not(#rdm89ResourceAuditGuard97):not(#rdm89ResourceAuditGuard98):not(#rdm89ResourceAuditGuard99):not(#rdm89ResourceAuditGuard100):not(#rdm89ResourceAuditGuard101):not(#rdm89ResourceAuditGuard102):not(#rdm89ResourceAuditGuard103):not(#rdm89ResourceAuditGuard104):not(#rdm89ResourceAuditGuard105):not(#rdm89ResourceAuditGuard106):not(#rdm89ResourceAuditGuard107):not(#rdm89ResourceAuditGuard108):not(#rdm89ResourceAuditGuard109):not(#rdm89ResourceAuditGuard110):not(#rdm89ResourceAuditGuard111):not(#rdm89ResourceAuditGuard112):not(#rdm89ResourceAuditGuard113):not(#rdm89ResourceAuditGuard114):not(#rdm89ResourceAuditGuard115):not(#rdm89ResourceAuditGuard116):not(#rdm89ResourceAuditGuard117):not(#rdm89ResourceAuditGuard118):not(#rdm89ResourceAuditGuard119):not(#rdm89ResourceAuditGuard120):not(#rdm89ResourceAuditGuard121):not(#rdm89ResourceAuditGuard122):not(#rdm89ResourceAuditGuard123):not(#rdm89ResourceAuditGuard124):not(#rdm89ResourceAuditGuard125):not(#rdm89ResourceAuditGuard126):not(#rdm89ResourceAuditGuard127):not(#rdm89ResourceAuditGuard128):not(#rdm89ResourceAuditGuard129) :is(#studyResourcesPanel,#studyToolsPanel,#resourceFloatPanel,.resource-instance-panel,#internalCrossRefsPanel,.backgrounds-resource-panel,.background-topic-panel,#obsCrossRefsPanel) :is(details,summary,blockquote,#studyToolsResults,.internal-xrefs-results,.resource-search-panel,.lookupBox,.doctrine-section,.backgrounds-current,.backgrounds-search-results,.rdm-naves-reference-list,.doctrine-category-list,.doctrine-topic-list,.doctrine-related-list,.doctrine-live-results,.nave-section):not(button,a,input,select,textarea,[role=button],button *,a *,[role=button] *):not(#doctrineCategoryBrowser,.doctrine-category-browser,#doctrineCategoryBrowser > summary,.doctrine-category-browser > summary){background-color:#1E3A4D!important;background-image:none!important;}
 </style>
