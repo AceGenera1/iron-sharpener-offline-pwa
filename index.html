@@ -187,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v149-v212-release-79">
+<meta name="iron-preview-build" content="v149-v212-release-80">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -281,6 +281,11 @@ window.rdmWebClearLegacy=window.rdmWebClearLegacy||(()=>{});
  if(!appleTouch&&!/Android/i.test(ua) && (/^(Win|Mac)/i.test(platform)||/Windows NT/i.test(ua)||matchMedia("(any-hover:hover) and (any-pointer:fine)").matches))
    document.documentElement.classList.add("rdm-desktop-device");
 })();
+</script>
+<script id="rdm-v80-capture-upgrade-anchor">
+if(document.documentElement.classList.contains("rdm-desktop-device")){
+ try{window.__rdmManualUpgradeAnchor=JSON.parse(localStorage.getItem("ironSharpenerUnified.lastRef")||"null")||JSON.parse(localStorage.getItem("iron-sharpener.lastRef")||"null");}catch(_){}
+}
 </script>
 <script id="rdm-android-device">if(/Android/i.test(navigator.userAgent)||(navigator.userAgentData&&navigator.userAgentData.platform==="Android"))document.documentElement.classList.add("rdm-android-device");if(document.documentElement.classList.contains("rdm-android-device")&&Math.min(screen.width||innerWidth,screen.height||innerHeight)>=600)document.documentElement.classList.add("rdm-android-large-screen");</script>
 <script>
@@ -30216,6 +30221,7 @@ html.obs body.dark #rdmScriptureHistoryBack:focus-visible {
     return true;
   }
   function restorePersonalCrossReferences(){
+    if(window.__RDM_V182_SECTION_NOTES_API?.manualDraftMode?.())return;
     if (!personalCrossRefVisit) return;
     var field=get("crossRefs");
     if (!field) return;
@@ -30706,7 +30712,7 @@ html.obs body.dark #rdmScriptureHistoryBack:focus-visible {
     focusState=null;
     committedState=fullStateFromControls();
     try {
-      var savedFocus=JSON.parse(localStorage.getItem("ironSharpenerUnified.lastRef")||"null");
+      var savedFocus=(document.documentElement.classList.contains("rdm-desktop-device")&&window.__rdmManualUpgradeAnchor)||JSON.parse(localStorage.getItem("ironSharpenerUnified.lastRef")||"null");
       if(savedFocus&&savedFocus.range==="custom"&&savedFocus.book===committedState?.book&&String(savedFocus.chapter)===committedState.chapter){
         committedState=normalize(savedFocus);focusState=committedState;
       }
@@ -31016,6 +31022,154 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
   var fieldOwnerKey = Object.create(null);
   var rerenderTimer = 0;
   var crossRefVisit = null;
+  // v80: independent, privately recoverable draft vs intentionally saved history.
+  // Keep the legacy per-passage records and their IndexedDB keys unchanged.
+  var MANUAL_DRAFT_KEY=PREFIX+"manualTeachingDraft.v80";
+  var MANUAL_INIT_KEY=PREFIX+"manualTeachingDraftInitialized.v80";
+  var manualDraft=null, manualInitialized=false, manualSaving=false;
+    function manualDraftMode(){
+    return document.documentElement.classList.contains("rdm-desktop-device") &&
+      !document.documentElement.classList.contains("obs") &&
+      !document.body.classList.contains("rdm-mobile-app-shell");
+  }
+  function draftValues(raw){
+    var values={}; NOTE_IDS.forEach(function(id){values[id]=text(raw&&raw[id]);}); return values;
+  }
+  function draftHasText(d){return !!(d&&NOTE_IDS.some(function(id){return hasText(d.values[id]);}));}
+  function draftSignature(d){return d?JSON.stringify(draftValues(d.values)):"";}
+  function draftUnsaved(d){return draftHasText(d)&&draftSignature(d)!==d.savedSignature;}
+  var draftStorageOK=true;
+  function saveDraftLocally(){
+    if(!manualDraft)return true;
+    draftStorageOK=safeJsonSet(MANUAL_DRAFT_KEY,manualDraft);return draftStorageOK;
+  }
+  function createDraft(state,values){
+    state=normalizeState(state);
+    return {state:state,values:draftValues(values),archiveKey:"",savedSignature:""};
+  }
+  // On the first upgrade, lift the exact currently-open record into the working
+  // draft without removing or altering any pre-existing archive entry.
+  function initManualDraft(state){
+    if(manualInitialized)return;
+    manualInitialized=true;
+    var raw=safeJsonGet(MANUAL_DRAFT_KEY);
+    if(raw&&normalizeState(raw.state)&&raw.values){
+      manualDraft={state:normalizeState(raw.state),values:draftValues(raw.values),
+        archiveKey:text(raw.archiveKey),savedSignature:text(raw.savedSignature)};
+      return;
+    }
+    if(safeGet(MANUAL_INIT_KEY)!=="1"){
+      var origin=normalizeState(window.__rdmManualUpgradeAnchor)||savedAnchorState()||state, existing=records[stateKey(origin)];
+      if(recordHasVisibleNotes(existing)){
+        var values={};NOTE_IDS.forEach(function(id){values[id]=text(existing.fields[id]?.value);});
+        manualDraft=createDraft(origin,values);manualDraft.savedSignature=draftSignature(manualDraft);
+      }
+      // Mark only after the IndexedDB startup merge, so a disk-only record can
+      // still be recovered. Avoid treating a later navigation as a migration.
+    }
+  }
+  function finalizeManualMigration(){
+    if(!manualDraftMode()||safeGet(MANUAL_INIT_KEY)==="1")return;
+    if(!manualInitialized)initManualDraft(controlsState());
+    if(!manualDraft){
+      var origin=normalizeState(window.__rdmManualUpgradeAnchor)||savedAnchorState(), existing=records[stateKey(origin)];
+      if(recordHasVisibleNotes(existing)){
+        var values={};NOTE_IDS.forEach(function(id){values[id]=text(existing.fields[id]?.value);});
+        manualDraft=createDraft(origin,values);manualDraft.savedSignature=draftSignature(manualDraft);
+      }
+    }
+    if(saveDraftLocally())safeSet(MANUAL_INIT_KEY,"1");
+  }
+  function manualOrigin(){return manualDraftMode()&&manualDraft&&draftHasText(manualDraft)?manualDraft.state:null;}
+  function manualStatus(state,notice){
+    var status=get("notesSaveStatus"), holder=get("rdmManualDraftStatus");
+    var d=manualDraft, label=referenceLabel(draftHasText(d)?d.state:state);
+    var msg=notice||(draftHasText(d)?(draftUnsaved(d)?"Working draft for ":"Saved lesson for ")+label+". ":"New lesson for "+label+". ")+(draftHasText(d)&&draftUnsaved(d)?"Draft is retained on this device. Save Lesson to add it to history.":"Use Save Lesson to add material to history.");
+    if(!draftStorageOK&&!notice)msg="Could not retain your working draft on this device. Save Lesson or copy your notes now.";
+    if(status)status.textContent=msg;
+    if(holder)holder.textContent=msg;
+    var btn=get("rdmManualSaveLesson");if(btn)btn.disabled=manualSaving||!draftHasText(d)||!draftUnsaved(d);
+    var fresh=get("rdmManualNewLesson");if(fresh)fresh.disabled=manualSaving||!draftHasText(d);
+  }
+  function ensureManualControls(){
+    if(!manualDraftMode())return;
+    var menu=get("rdmRegularSavedNotes");
+    if(!menu||get("rdmManualSaveLesson"))return;
+    var row=document.createElement("div");row.id="rdmManualDraftControls";
+    row.innerHTML='<div class="rdm-manual-draft-actions"><button type="button" id="rdmManualSaveLesson">Save Lesson</button><button type="button" class="secondary" id="rdmManualNewLesson">New Lesson</button></div><div id="rdmManualDraftStatus" role="status" aria-live="polite"></div>';
+    menu.insertAdjacentElement("afterend",row);
+    get("rdmManualSaveLesson").addEventListener("click",saveManualLesson);
+    get("rdmManualNewLesson").addEventListener("click",newManualLesson);
+  }
+  function renderManualDraft(state){
+    initManualDraft(state);ensureManualControls();
+    var d=manualDraft;
+    // A blank workspace follows the displayed passage until the first edit.
+    activeState=draftHasText(d)?d.state:state;
+    var values=draftHasText(d)?d.values:draftValues(null);
+    loadingFields=true;
+    try{
+      NOTE_IDS.forEach(function(id){
+        var field=get(id);if(!field)return;
+        var label=ensureCurrentLabel(field,id);
+        var caption=(draftHasText(d)?"Teaching draft: ":"Current passage: ")+referenceLabel(activeState);
+        if(label.textContent!==caption)label.textContent=caption;
+        // Never momentarily clear/repopulate a live editor on passage navigation.
+        if(field.value!==values[id])field.value=values[id];
+        field.oninput=null;
+        fieldOwnerKey[id]=stateKey(activeState);lastMainValue[id]=field.value;mainDirty[id]=false;
+        var related=get("rdmV182Related-"+id);if(related)related.style.display="none";
+      });
+    }finally{loadingFields=false;}
+    renderCrossReferenceLinksV182();manualStatus(state);
+  }
+  function saveManualField(id){
+    if(loadingFields)return;
+    var field=get(id);if(!field)return;
+    var displayed=controlsState()||activeState;
+    initManualDraft(displayed);
+    var next=text(field.value);
+    if(!manualDraft||!draftHasText(manualDraft)){
+      if(!hasText(next))return;
+      manualDraft=createDraft(displayed);
+    }
+    if(manualDraft.values[id]===next){mainDirty[id]=false;return;}
+    manualDraft.values[id]=next;
+    lastMainValue[id]=next;mainDirty[id]=false;
+    if(!saveDraftLocally()){manualStatus(displayed,"Draft could not be retained on this device. Save Lesson or copy your notes now.");return;}
+    if(id==="crossRefs")renderCrossReferenceLinksV182();
+    manualStatus(displayed);
+  }
+  async function saveManualLesson(){
+    if(!manualDraftMode()||manualSaving||!draftHasText(manualDraft)||!draftUnsaved(manualDraft))return;
+    var d=manualDraft, state=d.state, stamp=now();
+    var signature=draftSignature(d),savedValues=draftValues(d.values);
+    var key=d.archiveKey;
+    if(!key){key="archive|"+stateKey(state)+"|"+stamp;while(records[key])key="archive|"+stateKey(state)+"|"+(++stamp);}
+    var fields=emptyFields();
+    NOTE_IDS.forEach(function(id){fields[id]={value:savedValues[id],updatedAt:stamp,deleted:!hasText(savedValues[id])};});
+    manualSaving=true;manualStatus(state,"Saving lesson…");
+    var record=persistRecord({key:key,...state,fields:fields,updatedAt:stamp,build:BUILD,archived:true,archivedAt:Number(key.split("|").pop())});
+    var disk=record&&await idbPut(record);
+    var local=safeJsonGet(recordStorageKey(key));
+    var localOK=local&&local.key===key&&readIndex().indexOf(key)>=0;
+    manualSaving=false;
+    if(record&&(disk||localOK)){
+      d.archiveKey=key;d.savedSignature=signature;
+      saveDraftLocally();manualStatus(state);
+    }else manualStatus(state,"Could not save this lesson. Your working draft is still open.");
+  }
+  function newManualLesson(){
+    if(!manualDraftMode()||manualSaving)return;
+    if(draftUnsaved(manualDraft)&&!window.confirm("Start a new lesson without saving the current working draft? Your previously saved lessons will remain in history."))return;
+    var displayed=controlsState()||activeState;
+    var prior=manualDraft;
+    manualDraft=createDraft(displayed);
+    if(!saveDraftLocally()){manualDraft=prior;manualStatus(displayed,"Could not start a new lesson. Your working draft remains open.");return;}
+    renderManualDraft(displayed);
+    try{window.__RDM_V196_TEACHING_WORKSPACE?.restore();}catch(_){}
+    get("teachingNotes")?.focus();
+  }
 
   function get(id){ return document.getElementById(id); }
   function now(){ return Date.now ? Date.now() : new Date().getTime(); }
@@ -31599,7 +31753,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
   }
 
   function beginCrossRefVisit(){
-    if(!activeState)return;
+    if(manualDraftMode()||!activeState)return;
     var values=allVisibleValues("crossRefs");
     if(!values.length)return;
     crossRefVisit={
@@ -31629,6 +31783,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
 
   function renderStateNotes(state){
     state=normalizeState(state);if(!state)return;
+    if(manualDraftMode()){renderManualDraft(state);return;}
     loadingFields=true;
     activeState=state;
     var exact=ensureRecord(state), exactKey=exact.key;
@@ -31650,6 +31805,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
   }
 
   function saveMainField(id){
+    if(manualDraftMode()){saveManualField(id);return;}
     if(loadingFields||!activeState)return;
     var field=get(id);if(!field)return;
     var targetState=(id==="crossRefs"&&crossRefVisitAway())?crossRefVisit.originState:activeState;
@@ -31686,7 +31842,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
     var values=[];
     var field=get(id);if(field&&hasText(field.value))values.push({label:referenceLabel(activeState),value:field.value});
     var wrap=get("rdmV182Related-"+id);
-    if(wrap){
+    if(wrap&&!manualDraftMode()){
       Array.prototype.forEach.call(wrap.querySelectorAll(".rdm-v182-related-editor"),function(editor){
         if(!hasText(editor.value))return;
         var record=records[editor.getAttribute("data-rdm-v182-record")];
@@ -31800,6 +31956,11 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       controlsState:controlsState,
       stateKey:stateKey,
       archiveCurrentSession:archiveActiveTeachingSession,
+      manualDraftMode:manualDraftMode,
+      manualDraftOrigin:manualOrigin,
+      manualDraftReference:function(){var s=manualOrigin();return s?referenceLabel(s):"";},
+      manualDraftSnapshot:function(){return manualDraft?JSON.parse(JSON.stringify(manualDraft)):null;},
+      saveManualLesson:saveManualLesson,
       savedPresentationEntries:function(fieldId){
         if(["teachingNotes","crossRefs","applicationNotes"].indexOf(fieldId)<0)return Promise.resolve([]);
         return idbGetAll().then(function(disk){
@@ -31882,6 +32043,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
         });
       });
       Object.keys(records).forEach(function(key){persistRecord(records[key]);});
+      finalizeManualMigration();
       scheduleRender();
     });
 
@@ -32205,10 +32367,16 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       return '<p class="rdm-v71-paragraph rdm-c77-xref-item">'+safe+'</p>';
     }).join("");
   }
+  function manualPresentationReference(){
+    var api=window.__RDM_V182_SECTION_NOTES_API, anchor=api?.manualDraftOrigin?.();
+    if(!anchor)return "";
+    var displayed=api.controlsState?.();
+    return api.stateKey?.(anchor)!==api.stateKey?.(displayed)?api.manualDraftReference?.()||"":"";
+  }
   function teachingCrossRefsHtml(selected=currentAudienceView.selectedNote||null){
     var current=get("crossRefs");
     var currentOnly=liveMode==="single"||desktopDualCurrentOnly();
-    var values=selected?[selected]:currentOnly?(current&&hasText(current.value)?[{label:currentControlState().exactReference,value:current.value}]:[]):visibleFieldValues("crossRefs");
+    var values=selected?[selected]:currentOnly?(current&&hasText(current.value)?[{label:manualPresentationReference()||currentControlState().exactReference,value:current.value}]:[]):visibleFieldValues("crossRefs");
     var refs=[],seen=Object.create(null);
     var holder=get("crossRefLinks");
     if((selected||currentOnly)&&typeof parseScriptureReferences==="function"){
@@ -32492,7 +32660,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       var noteText = selected ? selected.value : liveMode==="single" ? text(get("teachingNotes")&&get("teachingNotes").value) : presentationTextFor("teachingNotes");
       if (!hasText(noteText)) return { type: "scripture" };
       var controls = currentControlState();
-      var label=selected?selected.label:liveMode==="single"?controls.exactReference:teachingNoteReference(controls);
+      var label=selected?selected.label:(manualPresentationReference()||(liveMode==="single"?controls.exactReference:teachingNoteReference(controls)));
       var html=selected ? rdmV71Card("note","Teaching Note",rdmV73Paragraphs(noteText)+singleSavedReferenceButtons(noteText),label,true) : teachingMessageHtml(noteText,label);
       return { type:type,title:"Message",html:html };
     }
@@ -35050,7 +35218,9 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
       if(field.value !== next) field.value = next;
     });
   }
-  function isAway(){ return !!(workspace && stateKey(controlState()) !== stateKey(workspace.teachingState)); }
+  function manualDraftEnabled(){return !!window.__RDM_V182_SECTION_NOTES_API?.manualDraftMode?.();}
+  function draftOrigin(){return window.__RDM_V182_SECTION_NOTES_API?.manualDraftOrigin?.()||null;}
+  function isAway(){ var anchor=manualDraftEnabled()?draftOrigin():workspace&&workspace.teachingState;return !!(anchor&&stateKey(controlState())!==stateKey(anchor)); }
   function displayedLabel(){ return refLabel(controlState()); }
 
   function canonicalNotesApi(){
@@ -35113,7 +35283,7 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
     if(workspace) return String(workspace.values.crossRefs||"");
     var field=get("crossRefs"); return field ? field.value : "";
   }
-  function currentTeachingState(){ return workspace ? workspace.teachingState : controlState(); }
+  function currentTeachingState(){ return manualDraftEnabled()?(draftOrigin()||controlState()):(workspace ? workspace.teachingState : controlState()); }
   function currentDisplayedRefText(){
     var title=get("refTitle");
     var state=controlState();
@@ -35133,13 +35303,19 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
     var bar=ensureReferenceBar(); if(!bar) return;
     var teaching=currentTeachingState();
     var teachLabel=get("rdmV196TeachingRefLabel"), displayLabel=get("rdmV196DisplayedRefLabel"), list=get("rdmV196ReferenceList"), ret=get("rdmV196ReturnTeachingPassage");
-    if(teachLabel) teachLabel.textContent=(workspace?"Teaching Passage: ":"Current Teaching Passage: ")+refLabel(teaching);
-    if(displayLabel) displayLabel.textContent=workspace ? "Displayed Passage: "+refLabel(controlState()) : "Reference buttons stay here while you teach.";
+    var anchored=manualDraftEnabled()?!!draftOrigin():!!workspace;
+    if(teachLabel) teachLabel.textContent=(anchored?"Teaching Passage: ":"Current Teaching Passage: ")+refLabel(teaching);
+    if(displayLabel) displayLabel.textContent=anchored ? "Displayed Passage: "+refLabel(controlState()) : "Reference buttons stay here while you teach.";
     bar.classList.toggle("rdm-v196-away",isAway());
     if(ret && teaching) ret.textContent="Return to "+refLabel(teaching).replace(" (Full Chapter)","");
     if(!list) return;
     var refs=[],seen=Object.create(null);
     safeParseRefs(sourceForRefs()).forEach(function(ref){ var k=normalizedRefText(ref); if(!seen[k]){seen[k]=1;refs.push(ref);} });
+    if(manualDraftEnabled()){
+      var signature=JSON.stringify(refs.map(function(ref){return [ref,activeButtonMatches(ref)];}));
+      if(list.dataset.manualRefSignature===signature)return;
+      list.dataset.manualRefSignature=signature;
+    }
     if(!refs.length){ list.innerHTML='<div class="rdm-v196-empty">No Scripture references detected in the Teaching Cross References note yet.</div>'; return; }
     list.innerHTML=refs.map(function(ref){
       var safe=String(ref).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -35157,6 +35333,7 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
   }
 
   function temporarilyLoadTeachingNotesIntoV182(){
+    if(manualDraftEnabled()){callCanonicalLoadCurrentNotes();renderReferenceBar();resizeAll();return;}
     if(!workspace || restoring) return;
     restoring=true;
     var displayed=controlState();
@@ -35235,6 +35412,11 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
   }
 
   function navigateToRef(ref){
+    if(manualDraftEnabled()){
+      var nav=window.goToScriptureReference;
+      if(nav)Promise.resolve(nav(ref)).then(function(){renderReferenceBar();publishDualDisplayedScriptureAfterReference();});
+      return;
+    }
     if(!startWorkspace()) return;
     /* Capture any source-note edit immediately before navigation. */
     workspace.values=snapshotFields();
@@ -35260,6 +35442,11 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
   }
 
   function returnToTeachingPassage(){
+    if(manualDraftEnabled()){
+      var anchor=draftOrigin(), nav=window.rdmReferenceRangeNavigationV163;
+      if(anchor&&nav)Promise.resolve(nav.restoreExactPassage({...anchor,mode:anchor.range==="custom"?"focus":anchor.range==="full"?"full":"section"})).then(function(){renderReferenceBar();publishDualDisplayedScriptureAfterReference();});
+      return;
+    }
     if(!workspace) return;
     var returningState=Object.assign({},workspace.teachingState);
     var returningValues=Object.assign({},workspace.values||snapshotFields());
@@ -35311,6 +35498,7 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
      teaching selectors (synchronously, without reloading Scripture) so all four
      note fields remain attached to the original passage for both reading and edits. */
   function loadCurrentNotesV196(){
+    if(manualDraftEnabled()){callCanonicalLoadCurrentNotes();renderReferenceBar();resizeAll();return;}
     if(!workspace) {
       if(legacyLoadCurrentNotes) callCanonicalLoadCurrentNotes();
       renderReferenceBar();
@@ -35374,6 +35562,7 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
     var field=get(id); if(!field) return;
     field.addEventListener("input",function(){
       if(workspace){ workspace.values[id]=field.value; if(id==="crossRefs") renderReferenceBar(); }
+      if(manualDraftEnabled())renderReferenceBar();
       resizeTeachingField(field);
     });
   });
@@ -35436,6 +35625,7 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
   }
 
   function syncAfterSectionStep(previousKey, previousValues){
+    if(manualDraftEnabled())return;
     var tries=0;
     function check(){
       tries+=1;
@@ -35538,6 +35728,7 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
     var h=g("crossRefLinks");if(h&&!mobileTabletSurface())h.innerHTML="";
   }
   function beginHandoff(){
+    if(window.__RDM_V182_SECTION_NOTES_API?.manualDraftMode?.())return;
     if(crossRefTravelActive()||workspaceActive())return;
     clearTimeout(timer); var observed=key(state()); if(!observed)return; var token=++generation;
     if(mobileTabletSurface()&&!(Date.now()<window.rdmArchiveReferenceTransitUntil)){
@@ -35557,7 +35748,7 @@ body #audienceRoot #audiencePanel.single-resource-palette #audiencePanelHtml :is
   }
   /* A real section-size/book/chapter/Next/Previous change is a teaching-workspace handoff.
      Cross-reference travel is excluded because the v196 workspace lock is active. */
-  setInterval(function(){if(crossRefTravelActive()||workspaceActive())return;var now=key(state());if(now&&lastKey&&now!==lastKey)beginHandoff();else if(now&&!lastKey)lastKey=now},150);
+  setInterval(function(){if(window.__RDM_V182_SECTION_NOTES_API?.manualDraftMode?.()||crossRefTravelActive()||workspaceActive())return;var now=key(state());if(now&&lastKey&&now!==lastKey)beginHandoff();else if(now&&!lastKey)lastKey=now},150);
   window.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest("#prevBtn,#nextBtn,#loadBtn,#rdmScriptureHistoryBack");if(t)setTimeout(beginHandoff,25)},false);
   window.addEventListener("change",function(e){if(e.target&&/^(book|chapter|rangeSize|start|end)$/.test(e.target.id||""))setTimeout(beginHandoff,25)},false);
   window.__IRON_SHARPENER_STABILITY_LOCK_VERSION="v204-full-chapter-related-notes-viewer";
@@ -44521,6 +44712,14 @@ body :is(#rdmLiveSingleScreenRoot,#audienceRoot,#rdmC77CrossRefsModal) .rdm-v71-
  font-family:"Segoe UI",Arial,sans-serif!important;font-size:max(15px,.72em)!important;font-weight:850!important;white-space:normal!important;
  opacity:1!important;visibility:visible!important;box-shadow:none!important;text-shadow:none!important;
 }
+</style>
+<style id="rdm-v80-manual-draft-controls">
+#rdmManualDraftControls{display:grid;gap:8px;margin:4px 0 8px}
+#rdmManualDraftControls .rdm-manual-draft-actions{display:flex;flex-wrap:wrap;gap:8px}
+#rdmManualDraftControls button{flex:1;white-space:normal}
+#rdmManualDraftStatus{font:700 13px/1.4 system-ui,sans-serif;color:#493828}
+body.dark #rdmManualDraftStatus{color:#C99B68}
+body.rdm-mobile-app-shell #rdmManualDraftControls, html.obs #rdmManualDraftControls{display:none!important}
 </style>
 </body>
 </html>

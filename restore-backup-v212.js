@@ -1,6 +1,8 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const sectionPrefix = 'ironSharpenerUnified.sectionNotes.v182.';
+const teachingDraftKey=sectionPrefix+'manualTeachingDraft.v80';
+const teachingDraftMarker=sectionPrefix+'manualTeachingDraftInitialized.v80';
 const teachingMarks = 'ironSharpenerUnified.marks.';
 const journal = 'ironSharpenerDiscipleJournal.';
 const pending = 'iron-restore-v212.pending';
@@ -69,6 +71,17 @@ function section(r) {
     int(r.updatedAt) && shape(r,['key','book','chapter','start','end','range','picks','fields','updatedAt','build','archived','archivedAt']) &&
     (r.archived === undefined || tf(r.archived)) && (r.archivedAt === undefined || int(r.archivedAt)) &&
     (r.build === undefined || str(r.build)) && (str(r.range) || int(r.range)), 'Unsupported Teaching note record.');
+  return r;
+}
+function teachingDraft(r) {
+  const fields=['teachingNotes','crossRefs','applicationNotes','clipNotes'];
+  const vals=x=>shape(x,fields)&&fields.every(k=>str(x[k]));
+  const t=r?.state, picks=t?.picks;
+  const validPicks=picks===undefined||(Array.isArray(picks)&&picks.length>=2&&picks.length<+t.end-+t.start+1&&picks[0]===+t.start&&picks.at(-1)===+t.end&&picks.every((n,i)=>Number.isInteger(n)&&n>0&&(!i||n>picks[i-1])));
+  requireThat(shape(r,['state','values','archiveKey','savedSignature'])&&ref(t)&&shape(t,['book','chapter','start','end','range','picks'])&&['5','10','full','custom'].includes(t.range)&&validPicks&&vals(r.values)&&str(r.archiveKey)&&str(r.savedSignature),'Unsupported Teaching working draft.');
+  const canonical=[t.book,t.chapter,t.start,t.end,...(Array.isArray(picks)?[picks.join(',')]:[])].join('|');
+  requireThat(!r.archiveKey||(r.archiveKey.startsWith('archive|'+canonical+'|')&&/^\d+$/.test(r.archiveKey.split('|').at(-1))&&int(Number(r.archiveKey.split('|').at(-1)))),'Invalid Teaching draft archive reference.');
+  if(r.savedSignature){const previous=JSON.parse(r.savedSignature);safeTree(previous);requireThat(vals(previous),'Invalid Teaching draft saved version.');}
   return r;
 }
 function entry(r,draft = false) {
@@ -159,6 +172,10 @@ async function prepare(file) {
       requireThat(k === sectionPrefix+'record.'+encodeURIComponent(r.key),'Teaching record key does not match.');
       local.set(k,v);
       if (!s.has(r.key)) s.set(r.key,r);
+    } else if (k === teachingDraftKey) {
+      const draft=teachingDraft(JSON.parse(v));safeTree(draft);local.set(k,JSON.stringify(draft));
+    } else if (k === teachingDraftMarker) {
+      requireThat(v==='1','Invalid Teaching draft initialization marker.');local.set(k,v);
     } else if (k === sectionPrefix+'index' || k === sectionPrefix+'migrationComplete') {
       continue; // Rebuild the index from recovered records.
     } else if (k.startsWith(teachingMarks)) {
@@ -195,7 +212,7 @@ async function prepare(file) {
     local.set(sectionPrefix+'index',JSON.stringify(index));
     local.set(sectionPrefix+'migrationComplete','1');
   }
-  const meaningful = s.size || j.size || [...local.keys()].some(k=>k.startsWith(teachingMarks)||k===journal+'draft'||k===journal+'verseMarks');
+  const meaningful = s.size || j.size || [...local.keys()].some(k=>k.startsWith(teachingMarks)||k===journal+'draft'||k===journal+'verseMarks'||k===teachingDraftKey&&Object.values(JSON.parse(local.get(k)).values).some(v=>v.trim()));
   requireThat(meaningful,'No recoverable notes, entries, draft, or marks found.');
   return {s,j,local,digest};
 }
@@ -244,6 +261,9 @@ function pristineLocal(key,value) {
   if (key.startsWith('ironSharpenerUnified.notes.')) return value === '';
   if (key.startsWith(sectionPrefix+'record.')) {
     try {return pristineSection(JSON.parse(value));} catch {return false;}
+  }
+  if (key === teachingDraftKey) {
+    try{return Object.values(teachingDraft(JSON.parse(value)).values).every(v=>!v.trim());}catch{return false;}
   }
   if (key === journal+'draft') {
     try {
@@ -347,6 +367,7 @@ if (!isAllowed || !navigator.locks || !indexedDB || !crypto.subtle) {
       if(stamp!==token)return;
       selected={file,digest:plan.digest};
       const summary='Backup checked. No data changed.\nTeaching sections: '+plan.s.size+'\nSaved Journal entries: '+plan.j.size+
+        '\nTeaching working draft: '+(plan.local.has(teachingDraftKey)&&Object.values(JSON.parse(plan.local.get(teachingDraftKey)).values).some(v=>v.trim())?'yes':'no')+
         '\nJournal draft: '+(plan.local.has(journal+'draft')?'yes':'no')+
         '\nTeaching passages with marks: '+[...plan.local.keys()].filter(k=>k.startsWith(teachingMarks)).length+
         '\nJournal marks: '+(plan.local.has(journal+'verseMarks')?'yes':'no');
