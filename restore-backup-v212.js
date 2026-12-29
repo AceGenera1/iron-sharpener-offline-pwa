@@ -68,9 +68,9 @@ function section(r) {
   requireThat(ref(r) && validPicks && validKey &&
     shape(r.fields,fields) && fields.every(k => shape(r.fields[k],['value','updatedAt','deleted']) &&
       str(r.fields[k].value) && int(r.fields[k].updatedAt) && tf(r.fields[k].deleted)) &&
-    int(r.updatedAt) && shape(r,['key','book','chapter','start','end','range','picks','fields','updatedAt','build','archived','archivedAt']) &&
+    int(r.updatedAt) && shape(r,['key','book','chapter','start','end','range','picks','fields','updatedAt','build','archived','archivedAt','superseded']) &&
     (r.archived === undefined || tf(r.archived)) && (r.archivedAt === undefined || int(r.archivedAt)) &&
-    (r.build === undefined || str(r.build)) && (str(r.range) || int(r.range)), 'Unsupported Teaching note record.');
+    (r.build === undefined || str(r.build)) && (r.superseded === undefined || (Array.isArray(r.superseded) && r.superseded.every(x => shape(x,['key','field','stamp']) && str(x.key) && x.key.length < 300 && fields.includes(x.field) && int(x.stamp)))) && (str(r.range) || int(r.range)), 'Unsupported Teaching note record.');
   return r;
 }
 function teachingDraft(r) {

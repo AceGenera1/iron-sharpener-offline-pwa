@@ -187,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v149-v212-release-80">
+<meta name="iron-preview-build" content="v149-v212-release-81">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -31144,12 +31144,18 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
     if(!manualDraftMode()||manualSaving||!draftHasText(manualDraft)||!draftUnsaved(manualDraft))return;
     var d=manualDraft, state=d.state, stamp=now();
     var signature=draftSignature(d),savedValues=draftValues(d.values);
-    var key=d.archiveKey;
-    if(!key){key="archive|"+stateKey(state)+"|"+stamp;while(records[key])key="archive|"+stateKey(state)+"|"+(++stamp);}
+    // A passage is one saved lesson, even after starting a new draft for it.
+    // Reuse the latest existing archived snapshot instead of making another.
+    var passageKey=stateKey(state);
+    var prior=Object.values(records).filter(function(r){return r.archived&&stateKey(r)===passageKey;})
+      .sort(function(a,b){return Number(b.updatedAt||b.archivedAt)-Number(a.updatedAt||a.archivedAt)||b.archivedAt-a.archivedAt;})[0];
+    var key=prior?.key||d.archiveKey;
+    if(!key){key="archive|"+passageKey+"|"+stamp;while(records[key])key="archive|"+passageKey+"|"+(++stamp);}
+    var superseded=captureSuperseded(state,prior,savedValues);
     var fields=emptyFields();
     NOTE_IDS.forEach(function(id){fields[id]={value:savedValues[id],updatedAt:stamp,deleted:!hasText(savedValues[id])};});
     manualSaving=true;manualStatus(state,"Saving lesson…");
-    var record=persistRecord({key:key,...state,fields:fields,updatedAt:stamp,build:BUILD,archived:true,archivedAt:Number(key.split("|").pop())});
+    var record=persistRecord({key:key,...state,fields:fields,updatedAt:stamp,build:"v81-manual-teaching-lesson",archived:true,archivedAt:Number(key.split("|").pop()),superseded:superseded});
     var disk=record&&await idbPut(record);
     var local=safeJsonGet(recordStorageKey(key));
     var localOK=local&&local.key===key&&readIndex().indexOf(key)>=0;
@@ -31256,7 +31262,8 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
     return {
       key:key, book:state.book, chapter:state.chapter, start:state.start, end:state.end,
       range:state.range, ...(state.picks?{picks:state.picks}:{}), fields:fields, updatedAt:Number(raw.updatedAt||0), build:raw.build||BUILD,
-      archived:archived, archivedAt:Number(raw.archivedAt||0)
+      archived:archived, archivedAt:Number(raw.archivedAt||0),
+      ...(Array.isArray(raw.superseded)?{superseded:raw.superseded.filter(function(x){return x&&typeof x.key==="string"&&NOTE_IDS.indexOf(x.field)>=0&&Number.isSafeInteger(x.stamp)&&x.stamp>=0;})}:{})
     };
   }
 
@@ -31282,6 +31289,9 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       if(Number(b.updatedAt||0)>Number(a.updatedAt||0)) current.fields[id]=b;
       else if(Number(b.updatedAt||0)===Number(a.updatedAt||0) && !hasText(a.value) && hasText(b.value)) current.fields[id]=b;
     });
+    if(Number(incoming.updatedAt||0)>=Number(current.updatedAt||0)&&incoming.build==="v81-manual-teaching-lesson"){
+      current.build=incoming.build;current.superseded=incoming.superseded||[];
+    }
     current.updatedAt=Math.max(Number(current.updatedAt||0),Number(incoming.updatedAt||0));
     records[current.key]=current;
     return current;
@@ -31947,7 +31957,74 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
     // Page-side fetches of HTML aliases follow host redirects. Never cache them here.
   }
 
+  function savedNormalized(v){return text(v).replace(/\r\n?/g,"\n").trim().replace(/[ \t]+/g," ");}
+  function savedSubset(a,b){
+        var x=savedNormalized(a),y=savedNormalized(b);
+        if(!x||!y)return false;
+        if(x===y)return true;
+        var lines=x.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean);
+        var other=new Set(y.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean));
+        return lines.every(function(l){return other.has(l);});
+      }
+  function savedOverlap(a,b){
+        return a.book===b.book&&a.chapter===b.chapter&&
+          Number(a.start)<=Number(b.end)&&Number(b.start)<=Number(a.end)&&
+          (!(a.picks||b.picks)||((a.picks||Array.from({length:a.end-a.start+1},function(_,i){return a.start+i;})).some(function(v){return b.picks?b.picks.includes(v):v>=b.start&&v<=b.end;})));
+      }
+  function isExplicitSavedRecord(r){
+    return r.build==="v81-manual-teaching-lesson"||!!(manualDraft&&manualDraft.archiveKey===r.key)||
+      !!(r.archived&&r.updatedAt>0&&NOTE_IDS.every(function(id){var field=r.fields[id];return field.updatedAt===r.updatedAt&&field.deleted===!hasText(field.value);}));
+  }
+  function captureSuperseded(state,prior,savedValues){
+    var matched=new Map();
+    (prior?.superseded||[]).forEach(function(x){matched.set(x.key+"|"+x.field,x);});
+    Object.values(records).forEach(function(r){
+      if(stateKey(r)===stateKey(state)||isExplicitSavedRecord(r)||!savedOverlap(r,state))return;
+      NOTE_IDS.slice(0,3).forEach(function(id){
+        var f=r.fields[id];
+        if(!f||f.deleted||!hasText(f.value))return;
+        if(savedSubset(f.value,savedValues[id])||savedSubset(f.value,prior?.fields[id]?.value)){
+          matched.set(r.key+"|"+id,{key:r.key,field:id,stamp:Number(f.updatedAt||r.updatedAt||0)});
+        }
+      });
+    });
+    return Array.from(matched.values());
+  }
   function installOverrides(){
+    // Presentation is a read-only projection of the stored lesson history.
+    // Keep old records intact; prefer intentional saves and collapse only
+    // identical passages or demonstrably redundant overlapping text.
+    function cleanSavedEntries(entries,fieldId){
+      var byPassage=Object.create(null);
+      function precedence(a,b){
+        return Number(b.explicit)-Number(a.explicit)||Number(b.stamp)-Number(a.stamp)||Number(b.archive)-Number(a.archive)||b.date-a.date||a.key.localeCompare(b.key);
+      }
+      entries.forEach(function(e){
+        // Legacy automatic archiving writes tombstones to the live record.
+        // Those are not deletions of the saved lesson. Only intentional saved
+        // snapshots can suppress a prior field with a blank value.
+        if(!e.explicit&&(e.deleted||!hasText(e.value)))return;
+        var selected=byPassage[e.passage];
+        if(!selected||precedence(e,selected)<0)byPassage[e.passage]=e;
+      });
+      var canonical=Object.values(byPassage), hidden=new Set();
+      canonical.filter(function(e){return e.explicit;}).forEach(function(e){
+        (e.superseded||[]).forEach(function(x){if(x.field===fieldId)hidden.add(x.key+"|"+x.stamp);});
+      });
+      var chosen=canonical.filter(function(e){return !e.deleted&&hasText(e.value)&&(e.explicit||!hidden.has(e.key+"|"+e.stamp));});
+      function rank(a,b){
+        return Number(b.explicit)-Number(a.explicit)||((a.state.end-a.state.start)-(b.state.end-b.state.start))||b.stamp-a.stamp||a.key.localeCompare(b.key);
+      }
+      var kept=[];
+      chosen.sort(rank).forEach(function(e){
+        // Explicitly saved distinct passages are never suppressed by another.
+        // Legacy full/partial-range copies only disappear when every line
+        // is already in a preferred overlapping lesson.
+        if(!e.explicit&&kept.some(function(k){return savedOverlap(e.state,k.state)&&savedSubset(e.value,k.value);}))return;
+        kept.push(e);
+      });
+      return kept;
+    }
     window.__RDM_V182_SECTION_NOTES_API={
       build:"v210-canonical-section-note-engine",
       load:loadCurrentNotesV182,
@@ -31969,6 +32046,8 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
             var r=normalizeRecord(raw), f=r&&r.fields[fieldId];
             if(!r||!f)return;
             var next={key:r.key,label:referenceLabel(r),value:f.value,deleted:f.deleted,
+              passage:stateKey(r),state:normalizeState(r),
+              explicit:isExplicitSavedRecord(r),superseded:r.superseded||[],
               stamp:Number(f.updatedAt||r.updatedAt||0),archive:r.archived,
               // The date in the desktop chooser belongs to this field (or
               // its explicit archive), never another field's last edit.
@@ -31976,8 +32055,8 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
             var prev=byKey[next.key];
             if(!prev||next.stamp>prev.stamp||next.stamp===prev.stamp&&(next.deleted||!prev.deleted))byKey[next.key]=next;
           });
-          return Object.keys(byKey).map(function(key){return byKey[key];})
-            .filter(function(entry){return !entry.deleted&&hasText(entry.value);})
+          var entries=Object.keys(byKey).map(function(key){return byKey[key];});
+          return (manualDraftMode()?cleanSavedEntries(entries,fieldId):entries.filter(function(entry){return !entry.deleted&&hasText(entry.value);}))
             .sort(function(a,b){return b.date-a.date||a.label.localeCompare(b.label)||a.key.localeCompare(b.key);});
         });
       },
@@ -33027,7 +33106,7 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
           // Desktop presentation chooser is a passage list, not lesson history.
           // Preserve all stored timestamps and ordering; omit dates from PC labels.
           var date=!document.documentElement.classList.contains("rdm-desktop-device")&&entry.date>0&&Number.isFinite(entry.date)?new Date(entry.date).toLocaleDateString():"";
-          button.textContent="Present "+entry.label+(date?" · "+date:"")+(entry.archive?" · Archived":"")+(labels[entry.label]>1?" ("+n+")":"");
+          button.textContent="Present "+entry.label+(document.documentElement.classList.contains("rdm-desktop-device")?"":(date?" · "+date:"")+(entry.archive?" · Archived":"")+(labels[entry.label]>1?" ("+n+")":""));
           button.addEventListener("click",function(){
             if(!dialog.open||dialog.rdmSavedRun!==run)return;
             if(!allowed()){dialog.close();return;}
