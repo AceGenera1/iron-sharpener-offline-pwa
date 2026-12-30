@@ -187,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v149-v212-release-95">
+<meta name="iron-preview-build" content="v149-v212-release-96">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -32188,6 +32188,26 @@ body.dark .rdm-v182-related-label { color: #fff0bf; }
       importSavedMaterial:importSavedMaterial,
       // Mobile retains the passage-based auto-save workflow. Viewing an archive
       // does not touch data. Only this explicit, append-only action writes.
+      // Explicit mobile confirmation without archiving, changing the lesson, or disabling autosave.
+      saveMobileNote:function(fieldId){
+        if(!document.body.classList.contains("rdm-mobile-app-shell")||document.documentElement.classList.contains("obs")||manualDraftMode()||loadingFields||!activeState||NOTE_IDS.indexOf(fieldId)<0)return Promise.resolve("unavailable");
+        var field=get(fieldId),displayed=controlsState();
+        if(!field||!displayed||stateKey(displayed)!==stateKey(activeState))return Promise.resolve("unavailable");
+        var targetState=(fieldId==="crossRefs"&&crossRefVisitAway())?crossRefVisit.originState:activeState;
+        var key=stateKey(targetState), value=text(field.value);
+        if(fieldOwnerKey[fieldId]!==key)return Promise.resolve("unavailable");
+        var record=ensureRecord(targetState);
+        if(!record.fields[fieldId]||text(record.fields[fieldId].value)!==value){mainDirty[fieldId]=true;saveMainField(fieldId);}
+        record=records[key];if(!record||text(record.fields[fieldId]?.value)!==value)return Promise.resolve("unavailable");
+        if(!hasText(value)&&!record.fields[fieldId]?.updatedAt)return Promise.resolve("empty");
+        function matches(r){return !!r&&r.key===key&&text(r.fields?.[fieldId]?.value)===value&&Number(r.fields?.[fieldId]?.updatedAt||0)>=Number(record.fields[fieldId]?.updatedAt||0);}
+        savePosition();
+        if(matches(safeJsonGet(recordStorageKey(key)))&&readIndex().includes(key))return Promise.resolve("saved");
+        // Retry durable storage only if the local copy could not be verified. No new timestamp or archive.
+        var snapshot=normalizeRecord(record);safeJsonSet(recordStorageKey(key),snapshot);writeIndex();
+        if(matches(safeJsonGet(recordStorageKey(key)))&&readIndex().includes(key))return Promise.resolve("saved");
+        return idbGetAll().then(function(rows){return rows.some(matches)?"saved":"failed";}).catch(function(){return "failed";});
+      },
       mobileSavedTarget:function(fieldId){
         if(!document.body.classList.contains("rdm-mobile-app-shell")||manualDraftMode()||loadingFields||
            NOTE_IDS.slice(0,3).indexOf(fieldId)<0||!activeState)return null;
@@ -51553,3 +51573,27 @@ html:not(.obs) body.rdm-mobile-app-shell.rdm-mobile-notes-open.rdm-mobile-keyboa
 }
 html:not(.obs) body.rdm-mobile-app-shell.rdm-mobile-notes-open.rdm-mobile-keyboard:not(#rdm95KeyboardGuard0):not(#rdm95KeyboardGuard1):not(#rdm95KeyboardGuard2):not(#rdm95KeyboardGuard3):not(#rdm95KeyboardGuard4):not(#rdm95KeyboardGuard5):not(#rdm95KeyboardGuard6):not(#rdm95KeyboardGuard7):not(#rdm95KeyboardGuard8):not(#rdm95KeyboardGuard9):not(#rdm95KeyboardGuard10):not(#rdm95KeyboardGuard11):not(#rdm95KeyboardGuard12):not(#rdm95KeyboardGuard13):not(#rdm95KeyboardGuard14):not(#rdm95KeyboardGuard15) .scripture {opacity:0!important;pointer-events:none!important;}
 </style>
+
+<style id="rdm-v96-mobile-save-note">
+.rdm-v96-save-note{display:none!important;}
+html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell.rdm-mobile-notes-open:not(#rdm96SaveGuard0):not(#rdm96SaveGuard1):not(#rdm96SaveGuard2):not(#rdm96SaveGuard3):not(#rdm96SaveGuard4):not(#rdm96SaveGuard5):not(#rdm96SaveGuard6):not(#rdm96SaveGuard7):not(#rdm96SaveGuard8):not(#rdm96SaveGuard9):not(#rdm96SaveGuard10):not(#rdm96SaveGuard11) .side > .panel.rdm-mobile-note-card.rdm-mobile-note-open > .rdm-v96-save-note{
+ display:flex!important;flex-direction:column!important;gap:6px!important;width:calc(100% - 24px)!important;margin:12px 12px!important;padding:0!important;box-sizing:border-box!important;
+}
+html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell.rdm-mobile-notes-open:not(#rdm96SaveGuard0):not(#rdm96SaveGuard1):not(#rdm96SaveGuard2):not(#rdm96SaveGuard3):not(#rdm96SaveGuard4):not(#rdm96SaveGuard5):not(#rdm96SaveGuard6):not(#rdm96SaveGuard7):not(#rdm96SaveGuard8):not(#rdm96SaveGuard9):not(#rdm96SaveGuard10):not(#rdm96SaveGuard11) .rdm-v96-save-note button{
+ display:block!important;min-height:49px!important;width:100%!important;padding:12px!important;border-radius:10px!important;border:1px solid #99775A!important;background:#634633!important;color:#F5E5C9!important;-webkit-text-fill-color:#F5E5C9!important;font:700 16px/1.3 "Segoe UI",Arial,sans-serif!important;box-shadow:none!important;text-shadow:none!important;
+}
+html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell.rdm-mobile-notes-open:not(#rdm96SaveGuard0):not(#rdm96SaveGuard1):not(#rdm96SaveGuard2):not(#rdm96SaveGuard3):not(#rdm96SaveGuard4):not(#rdm96SaveGuard5):not(#rdm96SaveGuard6):not(#rdm96SaveGuard7):not(#rdm96SaveGuard8):not(#rdm96SaveGuard9):not(#rdm96SaveGuard10):not(#rdm96SaveGuard11).dark .rdm-v96-save-note button{background:#B98559!important;color:#0B202F!important;-webkit-text-fill-color:#0B202F!important;}
+html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell.rdm-mobile-notes-open:not(#rdm96SaveGuard0):not(#rdm96SaveGuard1):not(#rdm96SaveGuard2):not(#rdm96SaveGuard3):not(#rdm96SaveGuard4):not(#rdm96SaveGuard5):not(#rdm96SaveGuard6):not(#rdm96SaveGuard7):not(#rdm96SaveGuard8):not(#rdm96SaveGuard9):not(#rdm96SaveGuard10):not(#rdm96SaveGuard11) .rdm-v96-save-note span{font:700 14px/1.4 "Segoe UI",Arial,sans-serif!important;text-align:center!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+</style>
+<script id="rdm-v96-mobile-save-note-js">(()=>{
+const ids=['teachingNotes','crossRefs','applicationNotes','clipNotes'];
+const mobile=()=>document.body?.classList.contains('rdm-mobile-app-shell')&&!document.documentElement.classList.contains('obs')&&!document.documentElement.classList.contains('rdm-desktop-device');
+function install(){if(!mobile())return;for(const id of ids){const field=document.getElementById(id);if(!field||document.getElementById('rdmV96Save-'+id))continue;
+const wrap=document.createElement('div');wrap.className='rdm-v96-save-note';wrap.id='rdmV96Save-'+id;
+const button=document.createElement('button');button.type='button';button.textContent='Save Notes';const status=document.createElement('span');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+wrap.append(button,status);field.insertAdjacentElement('afterend',wrap);let serial=0;
+const reset=()=>{serial++;button.disabled=false;status.textContent='';};field.addEventListener('input',reset);field.addEventListener('focus',reset);
+button.addEventListener('click',async()=>{if(!mobile())return;const n=++serial;button.disabled=true;status.textContent='Saving…';let result='unavailable';try{result=await window.__RDM_V182_SECTION_NOTES_API?.saveMobileNote?.(id);}catch(_){result='failed';}if(n!==serial)return;button.disabled=false;status.textContent=result==='saved'?'Saved on this device.':result==='empty'?'No notes to save.':result==='failed'?'Could not verify save. Keep this page open and try again.':'Save unavailable. Return to your note and try again.';});
+}}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;install();});}new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});window.addEventListener('resize',schedule);install();
+})();</script>
