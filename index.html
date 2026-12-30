@@ -187,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v149-v212-release-96">
+<meta name="iron-preview-build" content="v149-v212-release-97">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -50839,7 +50839,7 @@ html.rdm-apple-tablet:not(.obs) body.rdm-mobile-app-shell.dark :is(#rdmC78Teachi
 }
 html.rdm-apple-tablet:not(.obs) body.rdm-mobile-app-shell.dark .side .rdm-mobile-note-card textarea,
 html.rdm-apple-tablet:not(.obs) body.rdm-mobile-app-shell.dark .side .rdm-mobile-note-card textarea::placeholder {
-  font-weight:800!important;
+  font-weight:700!important;
 }
 
 /* iPad Teaching: preserve the bold black annotation color badge. */
@@ -51597,3 +51597,10 @@ button.addEventListener('click',async()=>{if(!mobile())return;const n=++serial;b
 }}
 let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;install();});}new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});window.addEventListener('resize',schedule);install();
 })();</script>
+
+<style id="rdm-v97-mobile-note-family-parity">
+/* Keep dark note editor glyph metrics identical to the approved light editor. */
+html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell.dark:not(#rdm97NoteFamilyGuard0):not(#rdm97NoteFamilyGuard1):not(#rdm97NoteFamilyGuard2):not(#rdm97NoteFamilyGuard3):not(#rdm97NoteFamilyGuard4):not(#rdm97NoteFamilyGuard5):not(#rdm97NoteFamilyGuard6):not(#rdm97NoteFamilyGuard7):not(#rdm97NoteFamilyGuard8):not(#rdm97NoteFamilyGuard9):not(#rdm97NoteFamilyGuard10):not(#rdm97NoteFamilyGuard11):not(#rdm97NoteFamilyGuard12):not(#rdm97NoteFamilyGuard13):not(#rdm97NoteFamilyGuard14):not(#rdm97NoteFamilyGuard15):not(#rdm97NoteFamilyGuard16):not(#rdm97NoteFamilyGuard17):not(#rdm97NoteFamilyGuard18):not(#rdm97NoteFamilyGuard19):not(#rdm97NoteFamilyGuard20):not(#rdm97NoteFamilyGuard21):not(#rdm97NoteFamilyGuard22):not(#rdm97NoteFamilyGuard23):not(#rdm97NoteFamilyGuard24):not(#rdm97NoteFamilyGuard25):not(#rdm97NoteFamilyGuard26):not(#rdm97NoteFamilyGuard27):not(#rdm97NoteFamilyGuard28):not(#rdm97NoteFamilyGuard29):not(#rdm97NoteFamilyGuard30):not(#rdm97NoteFamilyGuard31):not(#rdm97NoteFamilyGuard32):not(#rdm97NoteFamilyGuard33):not(#rdm97NoteFamilyGuard34):not(#rdm97NoteFamilyGuard35):not(#rdm97NoteFamilyGuard36):not(#rdm97NoteFamilyGuard37):not(#rdm97NoteFamilyGuard38):not(#rdm97NoteFamilyGuard39):not(#rdm97NoteFamilyGuard40):not(#rdm97NoteFamilyGuard41):not(#rdm97NoteFamilyGuard42):not(#rdm97NoteFamilyGuard43):not(#rdm97NoteFamilyGuard44):not(#rdm97NoteFamilyGuard45):not(#rdm97NoteFamilyGuard46):not(#rdm97NoteFamilyGuard47):not(#rdm97NoteFamilyGuard48):not(#rdm97NoteFamilyGuard49):not(#rdm97NoteFamilyGuard50):not(#rdm97NoteFamilyGuard51):not(#rdm97NoteFamilyGuard52):not(#rdm97NoteFamilyGuard53):not(#rdm97NoteFamilyGuard54):not(#rdm97NoteFamilyGuard55):not(#rdm97NoteFamilyGuard56):not(#rdm97NoteFamilyGuard57):not(#rdm97NoteFamilyGuard58):not(#rdm97NoteFamilyGuard59):not(#rdm97NoteFamilyGuard60):not(#rdm97NoteFamilyGuard61):not(#rdm97NoteFamilyGuard62):not(#rdm97NoteFamilyGuard63):not(#rdm97NoteFamilyGuard64):not(#rdm97NoteFamilyGuard65):not(#rdm97NoteFamilyGuard66):not(#rdm97NoteFamilyGuard67):not(#rdm97NoteFamilyGuard68):not(#rdm97NoteFamilyGuard69):not(#rdm97NoteFamilyGuard70):not(#rdm97NoteFamilyGuard71):not(#rdm97NoteFamilyGuard72):not(#rdm97NoteFamilyGuard73):not(#rdm97NoteFamilyGuard74):not(#rdm97NoteFamilyGuard75):not(#rdm97NoteFamilyGuard76):not(#rdm97NoteFamilyGuard77):not(#rdm97NoteFamilyGuard78):not(#rdm97NoteFamilyGuard79):not(#rdm97NoteFamilyGuard80):not(#rdm97NoteFamilyGuard81):not(#rdm97NoteFamilyGuard82):not(#rdm97NoteFamilyGuard83):not(#rdm97NoteFamilyGuard84):not(#rdm97NoteFamilyGuard85):not(#rdm97NoteFamilyGuard86):not(#rdm97NoteFamilyGuard87):not(#rdm97NoteFamilyGuard88):not(#rdm97NoteFamilyGuard89):not(#rdm97NoteFamilyGuard90):not(#rdm97NoteFamilyGuard91):not(#rdm97NoteFamilyGuard92):not(#rdm97NoteFamilyGuard93):not(#rdm97NoteFamilyGuard94):not(#rdm97NoteFamilyGuard95):not(#rdm97NoteFamilyGuard96):not(#rdm97NoteFamilyGuard97):not(#rdm97NoteFamilyGuard98):not(#rdm97NoteFamilyGuard99):not(#rdm97NoteFamilyGuard100):not(#rdm97NoteFamilyGuard101):not(#rdm97NoteFamilyGuard102):not(#rdm97NoteFamilyGuard103):not(#rdm97NoteFamilyGuard104):not(#rdm97NoteFamilyGuard105):not(#rdm97NoteFamilyGuard106):not(#rdm97NoteFamilyGuard107):not(#rdm97NoteFamilyGuard108):not(#rdm97NoteFamilyGuard109):not(#rdm97NoteFamilyGuard110):not(#rdm97NoteFamilyGuard111):not(#rdm97NoteFamilyGuard112):not(#rdm97NoteFamilyGuard113):not(#rdm97NoteFamilyGuard114):not(#rdm97NoteFamilyGuard115):not(#rdm97NoteFamilyGuard116):not(#rdm97NoteFamilyGuard117):not(#rdm97NoteFamilyGuard118):not(#rdm97NoteFamilyGuard119) .side :is(#teachingNotes,#crossRefs,#applicationNotes,#clipNotes){
+ font-family:"Segoe UI",Arial,sans-serif!important;font-weight:700!important;
+}
+</style>
