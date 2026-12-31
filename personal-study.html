@@ -135,7 +135,7 @@ html.rdm-android-device[data-rdm-journal-boot] body{visibility:hidden!important;
   }, {once:true});
 })();
 </script>
-<meta name="iron-preview-build" content="v149-v212-release-97">
+<meta name="iron-preview-build" content="v149-v212-release-98-word-study-candidate">
 <script src="web-scripture-v65.js"></script>
 <script>
 /* If an interrupted update cannot load the new asset, the previous offline
@@ -10953,6 +10953,8 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
   function setStudyToolsResult(title, html) {
     openResourceInstancePanel(title, html);
   }
+  window.rdmWordStudyJournalBridge = Object.freeze({openPanel:openResourceInstancePanel,closeChooser:closeStudyTools});
+
 
   function focusLookupInputForTitle(title, selectText = false) {
     const panel = document.getElementById(resourcePanelId(title));
@@ -23127,3 +23129,6 @@ html.rdm-journal-desktop:not(.obs) body:not(.rdm-dj-mobile-shell).dark:not(#rdm9
 
 html.rdm-journal-desktop:not(.obs) body:not(.rdm-dj-mobile-shell).dark:not(#rdm92ReadingGuard0):not(#rdm92ReadingGuard1):not(#rdm92ReadingGuard2):not(#rdm92ReadingGuard3):not(#rdm92ReadingGuard4):not(#rdm92ReadingGuard5):not(#rdm92ReadingGuard6):not(#rdm92ReadingGuard7):not(#rdm92ReadingGuard8):not(#rdm92ReadingGuard9):not(#rdm92ReadingGuard10):not(#rdm92ReadingGuard11):not(#rdm92ReadingGuard12):not(#rdm92ReadingGuard13):not(#rdm92ReadingGuard14):not(#rdm92ReadingGuard15):not(#rdm92ReadingGuard16):not(#rdm92ReadingGuard17):not(#rdm92ReadingGuard18):not(#rdm92ReadingGuard19):not(#rdm92ReadingGuard20):not(#rdm92ReadingGuard21):not(#rdm92ReadingGuard22):not(#rdm92ReadingGuard23):not(#rdm92ReadingGuard24):not(#rdm92ReadingGuard25):not(#rdm92ReadingGuard26):not(#rdm92ReadingGuard27):not(#rdm92ReadingGuard28):not(#rdm92ReadingGuard29):not(#rdm92ReadingGuard30):not(#rdm92ReadingGuard31):not(#rdm92ReadingGuard32):not(#rdm92ReadingGuard33):not(#rdm92ReadingGuard34):not(#rdm92ReadingGuard35):not(#rdm92ReadingGuard36):not(#rdm92ReadingGuard37):not(#rdm92ReadingGuard38):not(#rdm92ReadingGuard39):not(#rdm92ReadingGuard40):not(#rdm92ReadingGuard41):not(#rdm92ReadingGuard42):not(#rdm92ReadingGuard43):not(#rdm92ReadingGuard44):not(#rdm92ReadingGuard45):not(#rdm92ReadingGuard46):not(#rdm92ReadingGuard47):not(#rdm92ReadingGuard48):not(#rdm92ReadingGuard49):not(#rdm92ReadingGuard50):not(#rdm92ReadingGuard51):not(#rdm92ReadingGuard52):not(#rdm92ReadingGuard53):not(#rdm92ReadingGuard54):not(#rdm92ReadingGuard55):not(#rdm92ReadingGuard56):not(#rdm92ReadingGuard57):not(#rdm92ReadingGuard58):not(#rdm92ReadingGuard59):not(#rdm92ReadingGuard60):not(#rdm92ReadingGuard61):not(#rdm92ReadingGuard62):not(#rdm92ReadingGuard63):not(#rdm92ReadingGuard64):not(#rdm92ReadingGuard65):not(#rdm92ReadingGuard66):not(#rdm92ReadingGuard67):not(#rdm92ReadingGuard68):not(#rdm92ReadingGuard69):not(#rdm92ReadingGuard70):not(#rdm92ReadingGuard71):not(#rdm92ReadingGuard72):not(#rdm92ReadingGuard73):not(#rdm92ReadingGuard74):not(#rdm92ReadingGuard75):not(#rdm92ReadingGuard76):not(#rdm92ReadingGuard77):not(#rdm92ReadingGuard78):not(#rdm92ReadingGuard79):not(#rdm92ReadingGuard80):not(#rdm92ReadingGuard81):not(#rdm92ReadingGuard82):not(#rdm92ReadingGuard83):not(#rdm92ReadingGuard84):not(#rdm92ReadingGuard85):not(#rdm92ReadingGuard86):not(#rdm92ReadingGuard87):not(#rdm92ReadingGuard88):not(#rdm92ReadingGuard89):not(#rdm92ReadingGuard90):not(#rdm92ReadingGuard91):not(#rdm92ReadingGuard92):not(#rdm92ReadingGuard93):not(#rdm92ReadingGuard94):not(#rdm92ReadingGuard95):not(#rdm92ReadingGuard96):not(#rdm92ReadingGuard97):not(#rdm92ReadingGuard98):not(#rdm92ReadingGuard99):not(#rdm92ReadingGuard100):not(#rdm92ReadingGuard101):not(#rdm92ReadingGuard102):not(#rdm92ReadingGuard103):not(#rdm92ReadingGuard104):not(#rdm92ReadingGuard105):not(#rdm92ReadingGuard106):not(#rdm92ReadingGuard107):not(#rdm92ReadingGuard108):not(#rdm92ReadingGuard109):not(#rdm92ReadingGuard110):not(#rdm92ReadingGuard111):not(#rdm92ReadingGuard112):not(#rdm92ReadingGuard113):not(#rdm92ReadingGuard114):not(#rdm92ReadingGuard115):not(#rdm92ReadingGuard116):not(#rdm92ReadingGuard117):not(#rdm92ReadingGuard118):not(#rdm92ReadingGuard119):not(#rdm92ReadingGuard120):not(#rdm92ReadingGuard121):not(#rdm92ReadingGuard122):not(#rdm92ReadingGuard123):not(#rdm92ReadingGuard124):not(#rdm92ReadingGuard125):not(#rdm92ReadingGuard126):not(#rdm92ReadingGuard127):not(#rdm92ReadingGuard128):not(#rdm92ReadingGuard129):not(#rdm92ReadingGuard130):not(#rdm92ReadingGuard131):not(#rdm92ReadingGuard132):not(#rdm92ReadingGuard133):not(#rdm92ReadingGuard134):not(#rdm92ReadingGuard135):not(#rdm92ReadingGuard136):not(#rdm92ReadingGuard137) .scriptureCard #passage{background-color:#1E3A4D!important;background-image:none!important;}
 </style>
+
+<script src="word-study-core-v98.js"></script>
+<script src="word-study-ui-v98.js"></script>

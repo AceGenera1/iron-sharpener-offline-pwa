@@ -13,9 +13,9 @@
      preserving those exact locked-page compatibility values.
 */
 
-const SW_BUILD = "v149-v212-release-97";
+const SW_BUILD = "v149-v212-release-98-word-study-candidate";
 const SW_VERSION = "v72-pc-controls-journal-mechanics";
-const SHELL_TOKEN = "v149-v212-release-97";
+const SHELL_TOKEN = "v149-v212-release-98-word-study-candidate";
 const LAUNCH_CACHE = "iron-sharpener-launch-v72-pc-controls-journal-mechanics-20260704";
 const LAUNCH_CACHE_PREFIX = "iron-sharpener-launch-";
 const RESOURCE_DB = "iron-sharpener-offline-resource-indexeddb-v1";
@@ -28,7 +28,7 @@ const CORE_ASSETS = [
   "index.html", "personal-study.html", "manifest.json",
   "assets/iron-sharpener-logo.png", "assets/disciple-journal-logo.png",
   "assets/journal-hero-mountains.png", "assets/iron-sharpener-logo-192.png", "assets/iron-sharpener-logo-512.png",
-  "restore-lease-v212.js", "web-scripture-v65.js"
+  "restore-lease-v212.js", "web-scripture-v65.js", "word-study-core-v98.js", "word-study-ui-v98.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -108,7 +108,7 @@ function isBible(request){
 }
 function isLaunchAsset(request){
   const path = canonicalPath(request);
-  return path === "web-scripture-v65.js" || path === "restore-lease-v212.js" || path === "assets/journal-hero-mountains.png" || path === "manifest.json" || path === "manifest-maker.json" || path === "manifest-journal.json" ||
+  return path === "web-scripture-v65.js" || path === "restore-lease-v212.js" || path === "word-study-core-v98.js" || path === "word-study-ui-v98.js" || path === "assets/journal-hero-mountains.png" || path === "manifest.json" || path === "manifest-maker.json" || path === "manifest-journal.json" ||
     /^assets\/(iron-sharpener-logo|disciple-journal-logo)(?:-\d+)?\.(png|jpg|jpeg|webp|svg)$/i.test(path);
 }
 function validResponse(path, response){
