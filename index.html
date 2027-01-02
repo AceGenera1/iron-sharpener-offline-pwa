@@ -187,7 +187,7 @@ html body .verse .rdm-web-note:focus-visible{outline:2px solid currentColor!impo
 
 <meta name="iron-preview-shell" content="teaching">
 <meta name="theme-color" id="rdmTeachingChromeColor" content="#102535">
-<meta name="iron-preview-build" content="v149-v212-release-97">
+<meta name="iron-preview-build" content="v149-v212-release-98">
 <style id="rdm-teaching-first-paint">
 html[data-rdm-teaching-boot="light"] {background:#CDAF86;color-scheme:light}
 html[data-rdm-teaching-boot="dark"] {background:#0B202F;color-scheme:dark}
@@ -7246,7 +7246,7 @@ function goToScriptureReference(ref) {
 
 function refreshActiveResourcePanel() {
   const obsPanelIsOpen = $("obsCrossRefsPanel")?.classList.contains("open");
-  const resourcePanels = Array.from(document.querySelectorAll(".resource-instance-panel"));
+  const resourcePanels = Array.from(document.querySelectorAll(".resource-instance-panel")).filter(panel=>!panel.matches(".rdm-os-panel,.rdm-ws-panel,.rdm-os-lookup-panel") && panel.dataset.resourceKey!=="one-story" && !String(panel.dataset.resourceKey||"").startsWith("scripture-word-study"));
   const studyResourcePanelIsOpen = resourcePanels.length > 0;
 
   if (!obsPanelIsOpen && !studyResourcePanelIsOpen) return;
@@ -11658,7 +11658,7 @@ body:not(.dark) #obsCrossRefsPanel #obsCrossRefsContent button:not(.secondary):n
       : ["matthew henry commentary"];
 
     document.querySelectorAll(".resource-instance-panel").forEach(panel => {
-      if (panel.dataset.commentaryKind === kind) return;
+      if (panel.dataset.commentaryKind === kind || panel.matches(".rdm-os-panel,.rdm-ws-panel")) return;
 
       const text = norm(panel.textContent || "");
       if (needles.some(needle => text.includes(needle))) {
@@ -11667,28 +11667,27 @@ body:not(.dark) #obsCrossRefsPanel #obsCrossRefsContent button:not(.secondary):n
     });
   }
 
-  async function openCleanCommentaryPanel(kind) {
+  window.rdmOneStoryNative=window.rdmOneStoryNative||{};
+  window.rdmOneStoryNative.openCommentary=(kind,groups)=>openCleanCommentaryPanel(kind,groups);
+  async function openCleanCommentaryPanel(kind,groups) {
     safeActiveResource(commentaryActiveValue(kind));
-
-    const book = get("book")?.value || "";
-    const chapter = get("chapter")?.value || "";
-    const start = parseInt(get("start")?.value, 10) || 1;
-    const end = parseInt(get("end")?.value, 10) || start;
-
-    const commentary = await getCommentaryData(kind, book);
-    const matches = [];
-
-    for (let v = start; v <= end; v++) {
-      const key = `${book} ${chapter}:${v}`;
-      addUniqueMatch(matches, commentary[key], v);
-    }
-
+    const book=get("book")?.value||"", chapter=get("chapter")?.value||"";
+    const start=parseInt(get("start")?.value,10)||1,end=parseInt(get("end")?.value,10)||start;
+    const matches=[];let commentary={};
+    if(groups){
+      for(const [file,keys] of Object.entries(groups)){
+        const selectedBook=file.split("/").pop().replace(/\.json$/,"");
+        const data=await getCommentaryData(kind,selectedBook);if(!data)continue;
+        for(const key of keys){const n=matches.length;addUniqueMatch(matches,data[key],Number(key.split(":").pop()));for(let i=n;i<matches.length;i++)matches[i]._label=getSectionLabel(matches[i],data,selectedBook,key.match(/ (\d+):/)[1]);}
+      }
+      if(!matches.length)return false;
+    }else{commentary=await getCommentaryData(kind,book);for(let v=start;v<=end;v++)addUniqueMatch(matches,commentary[`${book} ${chapter}:${v}`],v);}
     const title = commentaryName(kind);
 
     const html = matches.length
       ? matches.map(item => `
           <div style="margin-bottom:14px;border-bottom:1px solid rgba(215,168,79,.45);padding-bottom:12px;">
-            <h4>${esc(getSectionLabel(item, commentary, book, chapter))}</h4>
+            <h4>${esc(item._label || getSectionLabel(item, commentary, book, chapter))}</h4>
             <p style="font:700 14px Arial,sans-serif;line-height:1.45;">${esc(item.content || "")}</p>
           </div>
         `).join("")
@@ -12070,6 +12069,16 @@ bindButton("openBookOverviewResource", async () => {
     );
   });
 
+  function openNativeDictionaryItem(folder,key,item){
+    if(!item)return false;
+    return openCleanResourcePanel(item.title || "Entry",`<h4>${esc(item.title || "Entry")}</h4><p>${item.content || ""}</p>`,`${folder}-entry-${key}`,{updateExisting:true});
+  }
+  window.rdmOneStoryNative=window.rdmOneStoryNative||{};
+  window.rdmOneStoryNative.openDictionary=async function(folder,key){
+    if(!["eastons","smiths"].includes(folder)||!key)return false;
+    const dict=await (folder==="eastons"?loadEastonsDictionary:loadSmithsDictionary)(key.charAt(0).toUpperCase());
+    return openNativeDictionaryItem(folder,key,dict?.[key]);
+  };
   bindButton("openEastonsResource", async () => {
     closeSharedResourcePanel();
     activeResourcePanel = "eastons";
@@ -12145,11 +12154,7 @@ bindButton("openBookOverviewResource", async () => {
           const item = dict[btn.dataset.term];
           if (!item) return;
 
-          openCleanResourcePanel(
-            item.title || "Entry",
-            `<h4>${esc(item.title || "Entry")}</h4><p>${item.content || ""}</p>`,
-            `eastons-entry-${btn.dataset.term}`
-          );
+          openNativeDictionaryItem("eastons",btn.dataset.term,item);
         };
       });
     }
@@ -12235,11 +12240,7 @@ bindButton("openBookOverviewResource", async () => {
           const item = dict[btn.dataset.term];
           if (!item) return;
 
-          openCleanResourcePanel(
-            item.title || "Entry",
-            `<h4>${esc(item.title || "Entry")}</h4><p>${item.content || ""}</p>`,
-            `smiths-entry-${btn.dataset.term}`
-          );
+          openNativeDictionaryItem("smiths",btn.dataset.term,item);
         };
       });
     }
@@ -13289,7 +13290,10 @@ body.dark .backgrounds-back-btn {
     `;
   }
 
-  async function openBookOverviewSafe(event) {
+  // Explicit book uses the same native panel and renderer, without moving the reader.
+  window.rdmOneStoryNative=window.rdmOneStoryNative||{};
+  window.rdmOneStoryNative.openOverview=async function(book){return openBookOverviewSafe(null,book);};
+  async function openBookOverviewSafe(event, explicitBook) {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -13298,8 +13302,9 @@ body.dark .backgrounds-back-btn {
     window.activeResourcePanel = "bookOverview";
     try { activeResourcePanel = "bookOverview"; } catch (_) {}
 
-    const book = currentState().book;
+    const book = explicitBook || currentState().book;
     const overview = await loadBookOverviewSafe(book);
+    if(explicitBook&&!overview)return false;
 
     if (typeof window.openResourceInstancePanel !== "function") return;
 
@@ -13321,7 +13326,8 @@ body.dark .backgrounds-back-btn {
       "bible/resources/backgrounds/bible/resources/backgrounds/index.json"
     ], []);
 
-    return Array.isArray(data) ? data.map(normalizeBackgroundIndexItem) : [];
+    const rows = Array.isArray(data) ? data : [];
+    return [{"id":"ancient-world","title":"Ancient World: Genesis 1-2","category":"Historical and Cultural Context","summary":"Genesis 1-2 introduces the ancient biblical world through creation, human identity, work, rest, and the relationship between God and humanity.","tags":["ancient world","creation","Genesis","Eden","garden","rivers","humanity","work","rest"],"file":"topics/ancient-world.json","searchTerms":["ancient world","creation","Genesis","Eden","garden","rivers","humanity","work","rest","ancient world genesis 1 2","creation context","garden of eden"]}, ...rows.filter(item=>item.id!=="ancient-world")].map(normalizeBackgroundIndexItem);
   }
 
   async function loadBackgroundMap(bookName) {
@@ -13378,6 +13384,7 @@ body.dark .backgrounds-back-btn {
   function findBackgroundMatches(index, query) {
     const q = String(query || "").toLowerCase().trim();
     if (!q) return [];
+    const rank = item => { const title=String(item.title||"").toLowerCase(), id=String(item.id||"").replace(/-/g," "); return title===q||id===q?3:title.startsWith(q)||id.startsWith(q)?2:0; };
 
     return index.filter(item => [
       item.title,
@@ -13386,7 +13393,7 @@ body.dark .backgrounds-back-btn {
       item.summary,
       ...(Array.isArray(item.tags) ? item.tags : []),
       ...(Array.isArray(item.searchTerms) ? item.searchTerms : [])
-    ].join(" ").toLowerCase().includes(q)).slice(0, 30);
+    ].join(" ").toLowerCase().includes(q)).sort((a,b)=>rank(b)-rank(a)).slice(0, 30);
   }
 
   function renderBackgroundTopicButtons(items) {
@@ -13427,6 +13434,7 @@ body.dark .backgrounds-back-btn {
     `;
   }
 
+  window.rdmOneStoryNative.openBackground=async id=>{const topic=await loadBackgroundTopic(id);if(!topic)return false;return openBackgroundTopic(id);};
   async function openBackgroundTopic(idOrFile) {
     const topic = await loadBackgroundTopic(idOrFile);
     const title = topic?.title || String(idOrFile || "Background Topic").replace(/-/g, " ");
@@ -13800,6 +13808,7 @@ body.dark .backgrounds-back-btn {
 
   function hasPanel(resourceKey, textNeedle = "") {
     return Array.from(document.querySelectorAll(".resource-instance-panel")).some(panel => {
+      if (panel.matches(".rdm-os-panel,.rdm-ws-panel,.rdm-os-lookup-panel") || panel.dataset.resourceKey === "one-story" || String(panel.dataset.resourceKey||"").startsWith("scripture-word-study")) return false;
       return panel.dataset.resourceKey === resourceKey || (textNeedle && panelText(panel).includes(textNeedle));
     });
   }
@@ -14093,6 +14102,7 @@ body.dark .internal-xref-verse h4 { color: #F0C260 !important; }
   let renderToken = 0;
   let zIndex = 88000;
   let openOrigin = "scripture";
+  let studyReference=null;
 
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -14367,7 +14377,7 @@ body.dark .internal-xref-verse h4 { color: #F0C260 !important; }
     if (!summary || !results || !moreWrap) return;
 
     setActiveMode();
-    const scopedPassage = state(), scope = mode;
+    const scopedPassage = studyReference || state(), scope = mode;
     summary.textContent = `Checking Built-In Cross References for ${stateLabel(scopedPassage, scope)}…`;
     results.innerHTML = "";
     moreWrap.innerHTML = "";
@@ -14432,7 +14442,9 @@ body.dark .internal-xref-verse h4 { color: #F0C260 !important; }
     try { $("scriptureBox")?.scrollIntoView({ behavior: "auto", block: "start" }); } catch (_) {}
   }
 
-  async function openPanel(scope = "passage", origin = "scripture") {
+  async function openPanel(scope = "passage", origin = "scripture", reference=null) {
+    studyReference=reference;
+    if(reference&&$("internalXrefSearch"))$("internalXrefSearch").value="";
     mode = scope || "passage";
     openOrigin = origin === "resources" ? "resources" : "scripture";
     visibleLimit = CHUNK_SIZE;
@@ -14491,6 +14503,7 @@ body.dark .internal-xref-verse h4 { color: #F0C260 !important; }
   }
 
   window.openInternalCrossReferences = function(scope){ return openPanel(scope || "passage", "scripture"); };
+  window.rdmOpenNativeCrossRefs=async function(ref){const parsed=parseRef(ref);if(!parsed)return false;await openPanel("passage","scripture",parsed);return true;};
   window.renderInternalCrossReferences = render;
   window.closeInternalCrossReferences = closePanel;
   window.auditBuiltInCrossReferencesInternal = async function () {
@@ -15412,6 +15425,9 @@ body.dark #studyResourcesKey .study-resource-back-btn {
     };
   }
 
+  function openNativeNaveTopic(file,topic){if(!topic)return false;return safePanel(topic.title||file,renderNavesTopicHtml(topic),`naves-topic-full-v13-${file}`,{updateExisting:true});}
+  window.rdmOneStoryNative=window.rdmOneStoryNative||{};
+  window.rdmOneStoryNative.openNave=async(file,sections)=>{const panel=openNativeNaveTopic(file,await loadNavesTopicV13(file));if(!panel)return false;if(sections?.length){let first=null;panel.querySelectorAll("details").forEach(el=>{const title=el.querySelector("summary")?.textContent||"";if(sections.some(k=>title.startsWith(k+" (")||title.trim()===k)){el.open=true;first||=el;}});first?.scrollIntoView({block:"nearest"});}return panel;};
   async function openNavesResourceFullV13(event) {
     if (event) {
       event.preventDefault();
@@ -15503,12 +15519,7 @@ body.dark #studyResourcesKey .study-resource-back-btn {
           status.hidden = true;
           status.textContent = "";
 
-          safePanel(
-            topic.title || button.textContent.trim(),
-            renderNavesTopicHtml(topic),
-            `naves-topic-full-v13-${button.dataset.file}`,
-            { updateExisting: true }
-          );
+          openNativeNaveTopic(button.dataset.file,topic);
         };
       });
     }
@@ -27883,9 +27894,13 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
   function bestStatus(){
     var best = null;
     var compact = null;
+    var latestVerified = null;
     STATUS_KEYS.forEach(function(key){
       var status = read(key);
       if (!status) return;
+      if (status.wordStudyReady === true && status.ancientWorldReady === true && status.complete === true && status.criticalReady === true && Number(status.failed || 0) === 0) {
+        if (!latestVerified || Number(status.updatedAtMs || Date.parse(status.updatedAt || 0) || 0) > Number(latestVerified.status.updatedAtMs || Date.parse(latestVerified.status.updatedAt || 0) || 0)) latestVerified = { key:key,status:status };
+      }
       if (isCompactStatus(status)) {
         if (!compact || Number(status.updatedAtMs || Date.parse(status.updatedAt || 0) || 0) > Number(compact.status.updatedAtMs || Date.parse(compact.status.updatedAt || 0) || 0)) {
           compact = { key: key, status: status };
@@ -27893,11 +27908,11 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
       }
       if (!best || count(status) > count(best.status)) best = { key: key, status: status };
     });
-    return compact || best;
+    return latestVerified || compact || best;
   }
   function readyFromStorage(){
     var best = bestStatus();
-    return !!(best && best.status && best.status.complete === true && best.status.criticalReady === true && Number(best.status.failed || 0) === 0 && (isCompactStatus(best.status) || (best.status.indexedResourceReady === true && Number(best.status.indexedResourceCount || 0) > 0 && best.status.indexedBibleReady === true && Number(best.status.indexedBibleCount || 0) > 0 && best.status.launchShellReady === true)));
+    return !!(best && best.status && best.status.wordStudyReady === true && best.status.ancientWorldReady === true && best.status.complete === true && best.status.criticalReady === true && Number(best.status.failed || 0) === 0 && (isCompactStatus(best.status) || (best.status.indexedResourceReady === true && Number(best.status.indexedResourceCount || 0) > 0 && best.status.indexedBibleReady === true && Number(best.status.indexedBibleCount || 0) > 0 && best.status.launchShellReady === true)));
   }
   function normalizeReadyStatus(source){
     var best = bestStatus();
@@ -28021,7 +28036,7 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
       var prep = window.rdmPrepareOfflineFilesV97 || window.rdmPrepareOfflineFilesV34;
       if (typeof prep === "function") await prep(false);
       var best = bestStatus();
-      if (best && best.status && (best.status.complete || best.status.criticalReady || count(best.status) > 100)) {
+      if (readyFromStorage()) {
         normalizeReadyStatus(best.status);
         await warmLaunchShellCache();
         stopProgress(true, "Offline setup complete. This device is ready.");
@@ -28030,7 +28045,7 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
       }
     } catch (_) {
       var bestAfterError = bestStatus();
-      if (bestAfterError && bestAfterError.status && (bestAfterError.status.complete || bestAfterError.status.criticalReady || count(bestAfterError.status) > 100)) {
+      if (readyFromStorage()) {
         normalizeReadyStatus(bestAfterError.status);
         await warmLaunchShellCache();
         stopProgress(true, "Offline setup complete. This device is ready.");
@@ -28297,7 +28312,14 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
       if (doctrineData) { resources.add(doctrinePath); addIndexedFiles(resources, "bible/resources/doctrine", doctrineData); }
     }
     resources.add("bible/resources/backgrounds/index.json");
+    resources.add("bible/resources/backgrounds/topics/ancient-world.json");
     addIndexedFiles(resources, "bible/resources/backgrounds/topics", await fetchIndex("bible/resources/backgrounds/index.json"));
+    ["webster1828","webster1913"].forEach(function(source){
+      "abcdefghijklmnopqrstuvwxyz".split("").forEach(function(letter){resources.add("bible/resources/word-study/"+source+"/"+letter+".json");});
+    });
+    resources.add("bible/resources/word-study/wright1884/reviewed.json");
+    resources.add("bible/resources/word-study/wright1884/index.json");
+    resources.add("bible/resources/word-study/manifest.json");
     var manifest = await fetchIndex("offline-manifest.json");
     var extra = Array.isArray(manifest) ? manifest : (manifest && Array.isArray(manifest.files) ? manifest.files : []);
     extra.forEach(function(value){
@@ -29197,12 +29219,69 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
     "bible/resources/doctrine/doctrine-registry.json",
     "bible/resources/topics/index.json",
     "bible/resources/backgrounds/index.json",
+    "bible/resources/backgrounds/topics/ancient-world.json",
+    "bible/resources/backgrounds/by-reference/Genesis.json",
     "bible/resources/internal-cross-references/Genesis.json",
     "bible/resources/book-overviews/Genesis.json",
     "bible/resources/commentaries/jfb/Genesis.json",
     "bible/resources/commentaries/matthew-henry/Genesis.json",
     "bible/resources/eastons/A.json",
-    "bible/resources/smiths/A.json"
+    "bible/resources/smiths/A.json",
+    "bible/resources/word-study/manifest.json",
+    "bible/resources/word-study/webster1828/a.json",
+    "bible/resources/word-study/webster1828/b.json",
+    "bible/resources/word-study/webster1828/c.json",
+    "bible/resources/word-study/webster1828/d.json",
+    "bible/resources/word-study/webster1828/e.json",
+    "bible/resources/word-study/webster1828/f.json",
+    "bible/resources/word-study/webster1828/g.json",
+    "bible/resources/word-study/webster1828/h.json",
+    "bible/resources/word-study/webster1828/i.json",
+    "bible/resources/word-study/webster1828/j.json",
+    "bible/resources/word-study/webster1828/k.json",
+    "bible/resources/word-study/webster1828/l.json",
+    "bible/resources/word-study/webster1828/m.json",
+    "bible/resources/word-study/webster1828/n.json",
+    "bible/resources/word-study/webster1828/o.json",
+    "bible/resources/word-study/webster1828/p.json",
+    "bible/resources/word-study/webster1828/q.json",
+    "bible/resources/word-study/webster1828/r.json",
+    "bible/resources/word-study/webster1828/s.json",
+    "bible/resources/word-study/webster1828/t.json",
+    "bible/resources/word-study/webster1828/u.json",
+    "bible/resources/word-study/webster1828/v.json",
+    "bible/resources/word-study/webster1828/w.json",
+    "bible/resources/word-study/webster1828/x.json",
+    "bible/resources/word-study/webster1828/y.json",
+    "bible/resources/word-study/webster1828/z.json",
+    "bible/resources/word-study/webster1913/a.json",
+    "bible/resources/word-study/webster1913/b.json",
+    "bible/resources/word-study/webster1913/c.json",
+    "bible/resources/word-study/webster1913/d.json",
+    "bible/resources/word-study/webster1913/e.json",
+    "bible/resources/word-study/webster1913/f.json",
+    "bible/resources/word-study/webster1913/g.json",
+    "bible/resources/word-study/webster1913/h.json",
+    "bible/resources/word-study/webster1913/i.json",
+    "bible/resources/word-study/webster1913/j.json",
+    "bible/resources/word-study/webster1913/k.json",
+    "bible/resources/word-study/webster1913/l.json",
+    "bible/resources/word-study/webster1913/m.json",
+    "bible/resources/word-study/webster1913/n.json",
+    "bible/resources/word-study/webster1913/o.json",
+    "bible/resources/word-study/webster1913/p.json",
+    "bible/resources/word-study/webster1913/q.json",
+    "bible/resources/word-study/webster1913/r.json",
+    "bible/resources/word-study/webster1913/s.json",
+    "bible/resources/word-study/webster1913/t.json",
+    "bible/resources/word-study/webster1913/u.json",
+    "bible/resources/word-study/webster1913/v.json",
+    "bible/resources/word-study/webster1913/w.json",
+    "bible/resources/word-study/webster1913/x.json",
+    "bible/resources/word-study/webster1913/y.json",
+    "bible/resources/word-study/webster1913/z.json",
+    "bible/resources/word-study/wright1884/index.json",
+    "bible/resources/word-study/wright1884/reviewed.json"
   ];
 
   var running = false;
@@ -29526,6 +29605,7 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
     return covered;
   }
 
+  var freshBackgroundFiles=new Set(["bible/resources/backgrounds/index.json","bible/resources/backgrounds/by-reference/Genesis.json","bible/resources/backgrounds/topics/ancient-world.json"]);
   async function installResourcePacks(lists, packManifest, checkpoint, force){
     var desiredSet = new Set((lists.resources || []).map(canonicalPath));
     var stagedSet = await getCurrentKeySet(STAGING_STORE);
@@ -29539,7 +29619,7 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
 
     for (var p = 0; p < packManifest.packs.length; p++) {
       var pack = packManifest.packs[p];
-      var packEntries = (pack.entries || []).map(canonicalPath).filter(function(path){ return desiredSet.has(path); });
+      var packEntries = (pack.entries || []).map(canonicalPath).filter(function(path){ return desiredSet.has(path) && !freshBackgroundFiles.has(path); });
       var missing = packEntries.filter(function(path){ return !stagedSet.has(path); });
 
       if (!missing.length) continue;
@@ -29622,7 +29702,7 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
     if (stagedSet && stagedSet.has(canonical)) return { status: "resumed" };
 
     // Reuse only a v168 active record during a non-forced preparation.
-    if (!force) {
+    if (!force && !freshBackgroundFiles.has(canonical)) {
       try {
         var active = await idbGet(ACTIVE_STORE, canonical);
         if (validCurrentRecord(active)) {
@@ -29881,6 +29961,8 @@ html:not(.obs) body.rdm-mobile-app-shell #rdmOfflinePanelV107 {
         cached: totalReady,
         ready: totalReady,
         skipped: 0,
+        wordStudyReady: true,
+        ancientWorldReady: true,
         indexedResourceCount: Number(resourceCount || 0),
         indexedResourceReady: true,
         indexedBibleCount: Number(bibleCount || 0),
@@ -51604,3 +51686,10 @@ html:not(.obs):not(.rdm-desktop-device) body.rdm-mobile-app-shell.dark:not(#rdm9
  font-family:"Segoe UI",Arial,sans-serif!important;font-weight:700!important;
 }
 </style>
+
+<script src="word-study-core-v98.js"></script>
+<script src="word-study-ui-v98.js"></script>
+<link rel="stylesheet" href="one-story-v98.css">
+<script src="one-story-plan-v98.js"></script>
+<script>window.rdmOpenOneStoryDoctrine=async function(item){if(!item||!/^[-a-z0-9]+\.json$/.test(item.file))return false;const d=await loadDoctrineTopic(item.file.replace(/\.json$/i,""));if(!d)return false;openDoctrineTopicInNewPanel(d);return true;};</script>
+<script src="one-story-ui-v98.js"></script>

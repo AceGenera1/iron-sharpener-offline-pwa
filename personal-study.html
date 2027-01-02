@@ -135,7 +135,7 @@ html.rdm-android-device[data-rdm-journal-boot] body{visibility:hidden!important;
   }, {once:true});
 })();
 </script>
-<meta name="iron-preview-build" content="v149-v212-release-97">
+<meta name="iron-preview-build" content="v149-v212-release-98">
 <script src="web-scripture-v65.js"></script>
 <script>
 /* If an interrupted update cannot load the new asset, the previous offline
@@ -10953,6 +10953,15 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
   function setStudyToolsResult(title, html) {
     openResourceInstancePanel(title, html);
   }
+  window.rdmWordStudyJournalBridge = Object.freeze({
+    openPanel:openResourceInstancePanel,closeChooser:closeStudyTools,wireLinks:wireResourceScriptureLinks,openDoctrine:openDoctrineTopicFromRegistry,
+    openBackground:async id=>{const topic=await loadBackgroundTopicDJ(id);if(!topic)return false;return openBackgroundTopicDJ(id);},
+    openDictionary:async(folder,key)=>{if(!["eastons","smiths"].includes(folder)||!key)return false;const data=await loadDictionaryLetter(folder,key.charAt(0));const item=data?.data?.[key];if(!item)return false;return openResourceInstancePanel(item.title||key,normalizeDictionaryEntry(item,key));},
+    openNave:async(file,sections)=>{const topic=await loadNaveTopicFile(file);if(!topic)return false;const panel=openResourceInstancePanel(topic.title||topic.topic||file,renderNaveTopic(topic));if(sections?.length){let first=null;panel?.querySelectorAll("details").forEach(el=>{const title=el.querySelector("summary")?.textContent||"";if(sections.some(k=>title.startsWith(k+" (")||title.trim()===k)){el.open=true;first||=el;}});first?.scrollIntoView({block:"nearest"});}return panel;},
+    openOverview:book=>openBookOverviewTool(null,book),
+    openCommentary:(kind,groups)=>openOneStoryNativeCommentaryDJ(kind,groups)
+  });
+
 
   function focusLookupInputForTitle(title, selectText = false) {
     const panel = document.getElementById(resourcePanelId(title));
@@ -12367,6 +12376,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
   let internalXrefVisibleLimit = INTERNAL_XREF_CHUNK_SIZE;
   let internalXrefRenderToken = 0;
   let internalXrefZ = 88000;
+  let internalStudyReference=null;
 
   function internalState() {
     const start = $("start")?.value || "1";
@@ -12375,7 +12385,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
 
   function internalStateLabel(s = internalState(), scope = "passage") {
     if (scope === "chapter") return `${s.book} ${s.chapter}`;
-    const focus=journalMobilePassageFocus();
+    const focus=internalStudyReference?[]:journalMobilePassageFocus();
     if (focus.length) return selectedReference(focus);
     return String(s.start) === String(s.end) ? `${s.book} ${s.chapter}:${s.start}` : `${s.book} ${s.chapter}:${s.start}-${s.end}`;
   }
@@ -12453,9 +12463,8 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
     return journalUsesMobileVersePicker() && window.rdmJournalReferenceRangeNavigationV163?.state()?.mode !== "focus" ? journalFocusNumbers() : [];
   }
 
-  function internalVerseKeys(scope = internalXrefMode) {
-    const s = internalState();
-    const focus=scope === "chapter" ? [] : journalMobilePassageFocus();
+  function internalVerseKeys(scope = internalXrefMode, s=internalStudyReference||internalState()) {
+    const focus=scope === "chapter" || internalStudyReference ? [] : journalMobilePassageFocus();
     if (focus.length) return focus.map(v=>`${s.book} ${s.chapter}:${v}`);
     const start = scope === "chapter" ? 1 : (parseInt(s.start, 10) || 1);
     const end = scope === "chapter" ? internalMaxVerse(s.book, s.chapter) : (parseInt(s.end, 10) || start);
@@ -12465,11 +12474,11 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
   }
 
   async function internalCollectRows(scope = internalXrefMode, filterText = "") {
-    const s = internalState();
+    const s = internalStudyReference || internalState();
     const data = await internalLoadBookData(s.book);
     if (data === null) return null;
     const filter = String(filterText || "").toLowerCase().trim();
-    return internalVerseKeys(scope).map(key => {
+    return internalVerseKeys(scope,s).map(key => {
       let refs = internalValidRefs(data[key]);
       if (filter) refs = refs.filter(ref => ref.toLowerCase().includes(filter) || key.toLowerCase().includes(filter));
       return { key, refs };
@@ -12543,7 +12552,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
     const search = $("internalXrefSearch")?.value || "";
     if (!summary || !results || !moreWrap) return;
     setInternalActiveMode();
-    summary.textContent = `Checking Built-In Cross References for ${internalStateLabel(internalState(), internalXrefMode)}…`;
+    summary.textContent = `Checking Built-In Cross References for ${internalStateLabel(internalStudyReference||internalState(), internalXrefMode)}…`;
     results.innerHTML = "";
     moreWrap.innerHTML = "";
     const rows = await internalCollectRows(internalXrefMode, search);
@@ -12556,7 +12565,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
     const total = internalCountRows(rows);
     const shownRows = internalLimitedRows(rows);
     const shown = internalCountRows(shownRows);
-    summary.textContent = `${internalStateLabel(internalState(), internalXrefMode)} — ${total} built-in cross reference${total === 1 ? "" : "s"} across ${rows.length} verse${rows.length === 1 ? "" : "s"}.` + (shown < total ? ` Showing ${shown}.` : "");
+    summary.textContent = `${internalStateLabel(internalStudyReference||internalState(), internalXrefMode)} — ${total} built-in cross reference${total === 1 ? "" : "s"} across ${rows.length} verse${rows.length === 1 ? "" : "s"}.` + (shown < total ? ` Showing ${shown}.` : "");
     if (!rows.length) { results.innerHTML = `<div class="internal-xref-empty">${search ? "No Built-In Cross References matched that filter." : "No Built-In Cross References are available for this selected range."}</div>`; return; }
     results.innerHTML = shownRows.map(row => `
       <section class="internal-xref-verse">
@@ -12566,7 +12575,9 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
     if (shown < total) moreWrap.innerHTML = `<button type="button" id="internalXrefsShowMore">Show More References (${shown} of ${total})</button>`;
   }
 
-  async function openInternalCrossReferences(scope = "passage") {
+  async function openInternalCrossReferences(scope = "passage", reference=null) {
+    internalStudyReference=reference;
+    if(reference&&$("internalXrefSearch"))$("internalXrefSearch").value="";
     internalXrefMode = scope || "passage";
     internalXrefVisibleLimit = INTERNAL_XREF_CHUNK_SIZE;
     const panel = ensureInternalCrossRefsPanel();
@@ -12592,6 +12603,7 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
   }
 
   window.openInternalCrossReferences = openInternalCrossReferences;
+  window.rdmOpenNativeCrossRefs=async function(ref){const parsed=internalParseRef(ref);if(!parsed)return false;await window.openInternalCrossReferences("passage",parsed);return true;};
   window.renderInternalCrossReferences = renderInternalCrossReferences;
   window.closeInternalCrossReferences = closeInternalCrossReferences;
   window.goToScriptureReference = goToScriptureReference;
@@ -13160,7 +13172,8 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
       "bible/resources/backgrounds/backgrounds-registry.json",
       "bible/resources/backgrounds/bible/resources/backgrounds/index.json"
     ]);
-    return normalizeBackgroundIndexDataV51(data);
+    const rows=normalizeBackgroundIndexDataV51(data);
+    return [normalizeBackgroundIndexItemV51({"id":"ancient-world","title":"Ancient World: Genesis 1-2","category":"Historical and Cultural Context","summary":"Genesis 1-2 introduces the ancient biblical world through creation, human identity, work, rest, and the relationship between God and humanity.","tags":["ancient world","creation","Genesis","Eden","garden","rivers","humanity","work","rest"],"file":"topics/ancient-world.json","searchTerms":["ancient world","creation","Genesis","Eden","garden","rivers","humanity","work","rest","ancient world genesis 1 2","creation context","garden of eden"]}), ...rows.filter(item=>item.id!=="ancient-world")];
   };
 
   loadBackgroundMapDJ = async function loadBackgroundMapDJV51(bookName) {
@@ -13711,6 +13724,16 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
     `;
   }
 
+  async function openOneStoryNativeCommentaryDJ(kind,groups){
+    const title=kind==="mh"?"Matthew Henry Commentary":"Jamieson-Fausset-Brown Commentary";
+    const entries=[],seen=new Set();
+    for(const [file,keys] of Object.entries(groups)){
+      const data=await fetchJsonAny(["bible/resources/"+file]);if(!data)continue;
+      for(const key of keys){const item=djCommentaryItemFromValue(data[key],key);if(!item||seen.has(item.content))continue;seen.add(item.content);entries.push(item);}
+    }
+    if(!entries.length)return false;
+    return openResourceInstancePanel(title,djRenderCommentaryPanel(title,entries));
+  }
   openCommentarySource = async function openCommentarySourceV53(title, paths) {
     const book = $("book").value;
     const data = await fetchJsonAny(paths);
@@ -13774,8 +13797,8 @@ ${entryList.map(entryToHtmlBlock).join("\n")}
     `;
   }
 
-  openBookOverviewTool = async function openBookOverviewToolV53() {
-    const book = $("book").value;
+  openBookOverviewTool = async function openBookOverviewToolV53(event,explicitBook) {
+    const book = explicitBook || $("book").value;
     const encoded = encodeURIComponent(book);
     const slug = slugify(book);
     const data = await fetchJsonAny([
@@ -23127,3 +23150,9 @@ html.rdm-journal-desktop:not(.obs) body:not(.rdm-dj-mobile-shell).dark:not(#rdm9
 
 html.rdm-journal-desktop:not(.obs) body:not(.rdm-dj-mobile-shell).dark:not(#rdm92ReadingGuard0):not(#rdm92ReadingGuard1):not(#rdm92ReadingGuard2):not(#rdm92ReadingGuard3):not(#rdm92ReadingGuard4):not(#rdm92ReadingGuard5):not(#rdm92ReadingGuard6):not(#rdm92ReadingGuard7):not(#rdm92ReadingGuard8):not(#rdm92ReadingGuard9):not(#rdm92ReadingGuard10):not(#rdm92ReadingGuard11):not(#rdm92ReadingGuard12):not(#rdm92ReadingGuard13):not(#rdm92ReadingGuard14):not(#rdm92ReadingGuard15):not(#rdm92ReadingGuard16):not(#rdm92ReadingGuard17):not(#rdm92ReadingGuard18):not(#rdm92ReadingGuard19):not(#rdm92ReadingGuard20):not(#rdm92ReadingGuard21):not(#rdm92ReadingGuard22):not(#rdm92ReadingGuard23):not(#rdm92ReadingGuard24):not(#rdm92ReadingGuard25):not(#rdm92ReadingGuard26):not(#rdm92ReadingGuard27):not(#rdm92ReadingGuard28):not(#rdm92ReadingGuard29):not(#rdm92ReadingGuard30):not(#rdm92ReadingGuard31):not(#rdm92ReadingGuard32):not(#rdm92ReadingGuard33):not(#rdm92ReadingGuard34):not(#rdm92ReadingGuard35):not(#rdm92ReadingGuard36):not(#rdm92ReadingGuard37):not(#rdm92ReadingGuard38):not(#rdm92ReadingGuard39):not(#rdm92ReadingGuard40):not(#rdm92ReadingGuard41):not(#rdm92ReadingGuard42):not(#rdm92ReadingGuard43):not(#rdm92ReadingGuard44):not(#rdm92ReadingGuard45):not(#rdm92ReadingGuard46):not(#rdm92ReadingGuard47):not(#rdm92ReadingGuard48):not(#rdm92ReadingGuard49):not(#rdm92ReadingGuard50):not(#rdm92ReadingGuard51):not(#rdm92ReadingGuard52):not(#rdm92ReadingGuard53):not(#rdm92ReadingGuard54):not(#rdm92ReadingGuard55):not(#rdm92ReadingGuard56):not(#rdm92ReadingGuard57):not(#rdm92ReadingGuard58):not(#rdm92ReadingGuard59):not(#rdm92ReadingGuard60):not(#rdm92ReadingGuard61):not(#rdm92ReadingGuard62):not(#rdm92ReadingGuard63):not(#rdm92ReadingGuard64):not(#rdm92ReadingGuard65):not(#rdm92ReadingGuard66):not(#rdm92ReadingGuard67):not(#rdm92ReadingGuard68):not(#rdm92ReadingGuard69):not(#rdm92ReadingGuard70):not(#rdm92ReadingGuard71):not(#rdm92ReadingGuard72):not(#rdm92ReadingGuard73):not(#rdm92ReadingGuard74):not(#rdm92ReadingGuard75):not(#rdm92ReadingGuard76):not(#rdm92ReadingGuard77):not(#rdm92ReadingGuard78):not(#rdm92ReadingGuard79):not(#rdm92ReadingGuard80):not(#rdm92ReadingGuard81):not(#rdm92ReadingGuard82):not(#rdm92ReadingGuard83):not(#rdm92ReadingGuard84):not(#rdm92ReadingGuard85):not(#rdm92ReadingGuard86):not(#rdm92ReadingGuard87):not(#rdm92ReadingGuard88):not(#rdm92ReadingGuard89):not(#rdm92ReadingGuard90):not(#rdm92ReadingGuard91):not(#rdm92ReadingGuard92):not(#rdm92ReadingGuard93):not(#rdm92ReadingGuard94):not(#rdm92ReadingGuard95):not(#rdm92ReadingGuard96):not(#rdm92ReadingGuard97):not(#rdm92ReadingGuard98):not(#rdm92ReadingGuard99):not(#rdm92ReadingGuard100):not(#rdm92ReadingGuard101):not(#rdm92ReadingGuard102):not(#rdm92ReadingGuard103):not(#rdm92ReadingGuard104):not(#rdm92ReadingGuard105):not(#rdm92ReadingGuard106):not(#rdm92ReadingGuard107):not(#rdm92ReadingGuard108):not(#rdm92ReadingGuard109):not(#rdm92ReadingGuard110):not(#rdm92ReadingGuard111):not(#rdm92ReadingGuard112):not(#rdm92ReadingGuard113):not(#rdm92ReadingGuard114):not(#rdm92ReadingGuard115):not(#rdm92ReadingGuard116):not(#rdm92ReadingGuard117):not(#rdm92ReadingGuard118):not(#rdm92ReadingGuard119):not(#rdm92ReadingGuard120):not(#rdm92ReadingGuard121):not(#rdm92ReadingGuard122):not(#rdm92ReadingGuard123):not(#rdm92ReadingGuard124):not(#rdm92ReadingGuard125):not(#rdm92ReadingGuard126):not(#rdm92ReadingGuard127):not(#rdm92ReadingGuard128):not(#rdm92ReadingGuard129):not(#rdm92ReadingGuard130):not(#rdm92ReadingGuard131):not(#rdm92ReadingGuard132):not(#rdm92ReadingGuard133):not(#rdm92ReadingGuard134):not(#rdm92ReadingGuard135):not(#rdm92ReadingGuard136):not(#rdm92ReadingGuard137) .scriptureCard #passage{background-color:#1E3A4D!important;background-image:none!important;}
 </style>
+
+<script src="word-study-core-v98.js"></script>
+<script src="word-study-ui-v98.js"></script>
+<link rel="stylesheet" href="one-story-v98.css">
+<script src="one-story-plan-v98.js"></script>
+<script src="one-story-ui-v98.js"></script>

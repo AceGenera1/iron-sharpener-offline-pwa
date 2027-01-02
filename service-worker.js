@@ -13,9 +13,9 @@
      preserving those exact locked-page compatibility values.
 */
 
-const SW_BUILD = "v149-v212-release-97";
+const SW_BUILD = "v149-v212-release-98";
 const SW_VERSION = "v72-pc-controls-journal-mechanics";
-const SHELL_TOKEN = "v149-v212-release-97";
+const SHELL_TOKEN = "v149-v212-release-98";
 const LAUNCH_CACHE = "iron-sharpener-launch-v72-pc-controls-journal-mechanics-20260704";
 const LAUNCH_CACHE_PREFIX = "iron-sharpener-launch-";
 const RESOURCE_DB = "iron-sharpener-offline-resource-indexeddb-v1";
@@ -28,7 +28,7 @@ const CORE_ASSETS = [
   "index.html", "personal-study.html", "manifest.json",
   "assets/iron-sharpener-logo.png", "assets/disciple-journal-logo.png",
   "assets/journal-hero-mountains.png", "assets/iron-sharpener-logo-192.png", "assets/iron-sharpener-logo-512.png",
-  "restore-lease-v212.js", "web-scripture-v65.js"
+  "restore-lease-v212.js", "web-scripture-v65.js", "word-study-core-v98.js", "word-study-ui-v98.js", "one-story-plan-v98.js", "one-story-ui-v98.js", "one-story-v98.css"
 ];
 
 self.addEventListener("install", (event) => {
@@ -108,7 +108,7 @@ function isBible(request){
 }
 function isLaunchAsset(request){
   const path = canonicalPath(request);
-  return path === "web-scripture-v65.js" || path === "restore-lease-v212.js" || path === "assets/journal-hero-mountains.png" || path === "manifest.json" || path === "manifest-maker.json" || path === "manifest-journal.json" ||
+  return path === "web-scripture-v65.js" || path === "restore-lease-v212.js" || path === "word-study-core-v98.js" || path === "word-study-ui-v98.js" || path === "one-story-plan-v98.js" || path === "one-story-ui-v98.js" || path === "one-story-v98.css" || path === "assets/journal-hero-mountains.png" || path === "manifest.json" || path === "manifest-maker.json" || path === "manifest-journal.json" ||
     /^assets\/(iron-sharpener-logo|disciple-journal-logo)(?:-\d+)?\.(png|jpg|jpeg|webp|svg)$/i.test(path);
 }
 function validResponse(path, response){
@@ -169,7 +169,7 @@ async function seedLaunchFiles(){
       }
       await putLaunch(staging, path, response);
     } catch (error) {
-      if (path === "index.html" || path === "personal-study.html" || path === "web-scripture-v65.js") { try { await caches.delete(stagingName); } catch (_) {} throw error; }
+      if (path === "index.html" || path === "personal-study.html" || path === "web-scripture-v65.js" || /^one-story-/.test(path) || /^word-study-/.test(path)) { try { await caches.delete(stagingName); } catch (_) {} throw error; }
     }
   }
   const maker = await staging.match(canonicalUrl("index.html"), { ignoreSearch: true });
@@ -319,6 +319,11 @@ async function resourceRequest(request){
       if (validResponse(path, response)) return response;
     } catch (_) {}
     return new Response("Live offline-build resource unavailable.", { status: 504, headers: { "content-type": /\.json$/i.test(path) ? "application/json; charset=utf-8" : "text/plain; charset=utf-8" } });
+  }
+  // These two legacy resource files and the new topic changed in v98.
+  // Prefer the current edition while connected; retain the stored copy offline.
+  if (["bible/resources/backgrounds/index.json","bible/resources/backgrounds/by-reference/Genesis.json","bible/resources/backgrounds/topics/ancient-world.json"].includes(path)) {
+    try { const fresh = await fetch(new Request(request,{cache:"reload"})); if(validResponse(path,fresh))return fresh; }catch(_){}
   }
   const local = await getResource(path);
   if (resourceRecordHasBody(local)) return responseFromResource(local);
